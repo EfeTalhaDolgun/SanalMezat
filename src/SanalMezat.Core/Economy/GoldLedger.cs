@@ -17,6 +17,13 @@ public sealed class GoldLedger
     public long GetBalance(string userId) =>
         _balances.TryGetValue(userId, out var balance) ? balance : _startingBalance;
 
+    /// <summary>Adds free Altın (bonuses, quests). Never called in response to gifts.</summary>
+    public void Credit(string userId, long amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        _balances[userId] = GetBalance(userId) + amount;
+    }
+
     public bool TryDebit(string userId, long amount)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);

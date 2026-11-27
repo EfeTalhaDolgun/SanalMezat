@@ -14,7 +14,7 @@ public sealed record AuctionOutcome(string ItemId, Bid? WinningBid);
 
 public enum AuctionStatus { Running, Finished, Cancelled }
 
-public enum BidRejection { None, NotRunning, BelowMinimum, InsufficientGold, Cooldown, AlreadyLeading }
+public enum BidRejection { None, NotRunning, BelowMinimum, InsufficientGold, Cooldown, AlreadyLeading, Paused }
 
 /// <summary>
 /// A single highest-bid-wins auction. No randomness: the highest valid bid at the end wins.
@@ -37,13 +37,37 @@ public sealed class Auction
     public DateTimeOffset EndsAt { get; private set; }
     public Bid? HighestBid { get; private set; }
 
+    private DateTimeOffset? _pausedAt;
+
+    public bool IsPaused => _pausedAt is not null;
+
+    /// <summary>Freezes the clock: no bids, no ending, until <see cref="Resume"/>.</summary>
+    public void Pause(DateTimeOffset now)
+    {
+        if (Status == AuctionStatus.Running && _pausedAt is null)
+            _pausedAt = now;
+    }
+
+    /// <summary>Unfreezes the clock; the paused time is added to the end time.</summary>
+    public void Resume(DateTimeOffset now)
+    {
+        if (_pausedAt is not { } pausedAt)
+            return;
+        EndsAt += now - pausedAt;
+        _pausedAt = null;
+    }
+
     public long MinimumNextBid => HighestBid is null
         ? _rules.StartingPrice
         : HighestBid.Amount + _rules.MinIncrement;
 
     public BidRejection PlaceBid(string userId, long amount, long availableGold, DateTimeOffset now)
     {
-        if (Status != AuctionStatus.Running || now >= EndsAt)
+        if (Status != AuctionStatus.Running)
+            return BidRejection.NotRunning;
+        if (IsPaused)
+            return BidRejection.Paused;
+        if (now >= EndsAt)
             return BidRejection.NotRunning;
         if (HighestBid?.UserId == userId)
             return BidRejection.AlreadyLeading;
@@ -70,7 +94,7 @@ public sealed class Auction
     /// <summary>Advances time. Returns the outcome exactly once, when the auction ends.</summary>
     public AuctionOutcome? Tick(DateTimeOffset now)
     {
-        if (Status != AuctionStatus.Running || now < EndsAt)
+        if (Status != AuctionStatus.Running || IsPaused || now < EndsAt)
             return null;
 
         Status = AuctionStatus.Finished;

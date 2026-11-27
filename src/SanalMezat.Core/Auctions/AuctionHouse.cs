@@ -9,6 +9,8 @@ public sealed class AuctionHouse
 
     public AuctionHouse(GoldLedger ledger) => _ledger = ledger;
 
+    public GoldLedger Ledger => _ledger;
+
     public Auction? Current { get; private set; }
 
     public Auction Start(string itemId, AuctionRules rules, DateTimeOffset now)

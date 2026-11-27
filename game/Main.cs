@@ -7,21 +7,24 @@ using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
 using SanalMezat.Core.Live;
+using SanalMezat.Core.Moderation;
 using SanalMezat.Simulation;
 
 namespace SanalMezat.Game;
 
 /// <summary>
-/// Mechanics-first auction screen. Visual design comes later; this wires
-/// live events -> GameSession -> on-screen text, fully testable without TikTok.
+/// The stream screen (what viewers see). Mechanics-first; visual design comes later.
+/// Host controls live in <see cref="HostPanel"/>, a separate window that is not captured.
 /// </summary>
 public partial class Main : Control
 {
     private const string LocalUser = "sen";
-    private const int MaxLogLines = 14;
+    private const string BlocklistPath = "res://moderation/blocklist.txt";
+    private const int MaxLogLines = 12;
     private static readonly TimeSpan Intermission = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan HostMessageDuration = TimeSpan.FromSeconds(12);
 
-    // StartingPrice and Duration are overridden per item by its rarity.
+    // StartingPrice and Duration are overridden per item by its rarity and the round mode.
     private static readonly AuctionRules Rules = new(
         StartingPrice: 100,
         MinIncrement: 50,
@@ -37,26 +40,33 @@ public partial class Main : Control
     private GameSession _session = null!;
     private SimulatedLiveEventSource _source = null!;
     private ItemGenerator _items = null!;
-    private AuctionItem? _nextItem;
-    private DateTimeOffset? _nextAuctionAt;
+    private HostPanel _panel = null!;
 
+    private AuctionItem? _nextItem;
+    private AuctionMode _nextMode = AuctionMode.Normal;
+    private AuctionMode _currentMode = AuctionMode.Normal;
+    private DateTimeOffset? _nextAuctionAt;
+    private DateTimeOffset? _pausedAt;
+    private DateTimeOffset _hostMessageUntil;
+
+    private Label _modeLabel = null!;
     private Label _rarityLabel = null!;
     private Label _itemLabel = null!;
     private Label _storyLabel = null!;
     private Label _bidLabel = null!;
     private Label _timerLabel = null!;
     private Label _minimumLabel = null!;
-    private Label _balanceLabel = null!;
     private Label _logLabel = null!;
-    private LineEdit _chatInput = null!;
-    private Button _crowdButton = null!;
+    private PanelContainer _hostBox = null!;
+    private Label _hostLabel = null!;
+    private Label _pausedLabel = null!;
 
     public override void _Ready()
     {
         BuildUi();
 
         _ledger = new GoldLedger(startingBalance: 1000);
-        _session = new GameSession(new AuctionHouse(_ledger), Rules);
+        _session = new GameSession(new AuctionHouse(_ledger), Rules, LoadFilter());
         _items = new ItemGenerator(seed: System.Environment.TickCount); // persisted names come in step 4
 
         _source = new SimulatedLiveEventSource(seed: System.Environment.TickCount, interval: TimeSpan.FromMilliseconds(1500));
@@ -64,22 +74,19 @@ public partial class Main : Control
         _source.EventReceived += e => _incoming.Enqueue(e); // may be raised off the main thread
         _ = _source.StartAsync();
 
+        CreateHostPanel();
         PreviewNextItem(DateTimeOffset.UtcNow);
-    }
-
-    /// <summary>Every item is shown in full before its bidding opens.</summary>
-    private void PreviewNextItem(DateTimeOffset now)
-    {
-        _nextItem = _items.Next();
-        ShowItem(_nextItem, prefix: "SIRADAKİ · ");
-        _bidLabel.Text = "Teklifler birazdan açılıyor";
-        _minimumLabel.Text = "";
-        _nextAuctionAt = now + Intermission;
     }
 
     public override void _ExitTree()
     {
         _source.StopAsync().GetAwaiter().GetResult();
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventKey { Pressed: true, Keycode: Key.F1 })
+            _panel.Show();
     }
 
     public override void _Process(double delta)
@@ -91,36 +98,85 @@ public partial class Main : Control
 
         Present(_session.Tick(now));
 
-        if (_nextAuctionAt is { } startAt && now >= startAt)
+        if (_pausedAt is null && _nextAuctionAt is { } startAt && now >= startAt)
             StartNextAuction(now);
 
+        _hostBox.Visible = now < _hostMessageUntil;
         RefreshStatus(now);
+    }
+
+    // ---- Round flow -------------------------------------------------------------
+
+    /// <summary>Every item is shown in full before its bidding opens.</summary>
+    private void PreviewNextItem(DateTimeOffset now)
+    {
+        _nextItem ??= _items.Next();
+        ShowItem(_nextItem, _nextMode, upcoming: true);
+        _bidLabel.Text = "Teklifler birazdan açılıyor";
+        _minimumLabel.Text = "";
+        _nextAuctionAt = now + Intermission;
     }
 
     private void StartNextAuction(DateTimeOffset now)
     {
-        _nextAuctionAt = null;
         var item = _nextItem!;
         _nextItem = null;
-        Present(_session.StartAuction(item, now));
+        _nextAuctionAt = null;
+        _currentMode = _nextMode;
+        _nextMode = AuctionMode.Normal;
+        Present(_session.StartAuction(item, now, _currentMode));
     }
 
-    /// <summary>Shows every property of an item (before bidding opens, and while it runs).</summary>
-    private void ShowItem(AuctionItem item, string prefix = "")
+    private bool InIntermission => _nextAuctionAt is not null;
+
+    // ---- Host actions -----------------------------------------------------------
+
+    private void CreateHostPanel()
     {
-        _rarityLabel.Text = $"{prefix}{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} · başlangıç {item.StartingPrice} Altın · {item.Duration.TotalSeconds:0} sn";
-        _rarityLabel.AddThemeColorOverride("font_color", RarityColor(item.Rarity));
-        _itemLabel.Text = item.Name;
-        _storyLabel.Text = item.Story;
+        _panel = new HostPanel();
+        AddChild(_panel);
+        _panel.MessageSubmitted += text => Present(_session.HostMessage(text));
+        _panel.PauseToggled += TogglePause;
+        _panel.CancelRequested += () => Present(_session.CancelAuction());
+        _panel.NextModeChosen += ChooseNextMode;
+        _panel.BonusRequested += amount => Present(_session.GrantBonus(amount));
+        _panel.TestChatSubmitted += text =>
+        {
+            AddLog($"💬 @{LocalUser}: {text}");
+            _source.InjectChat(LocalUser, text);
+        };
+        _panel.TestGiftRequested += () => _source.InjectGift(LocalUser, "Rose", 1);
+        _panel.CrowdToggled += on => _source.CrowdEnabled = on;
     }
 
-    private static Color RarityColor(Rarity rarity) => rarity switch
+    private void TogglePause()
     {
-        Rarity.Rare => new Color("4da3ff"),
-        Rarity.Epic => new Color("b46bff"),
-        Rarity.Legendary => new Color("ffb020"),
-        _ => new Color("c8c8c8"),
-    };
+        var now = DateTimeOffset.UtcNow;
+        if (_session.IsPaused)
+        {
+            // Intermission countdown is frozen too.
+            if (_pausedAt is { } pausedAt && _nextAuctionAt is { } startAt)
+                _nextAuctionAt = startAt + (now - pausedAt);
+            _pausedAt = null;
+            Present(_session.Resume(now));
+        }
+        else
+        {
+            _pausedAt = now;
+            Present(_session.Pause(now));
+        }
+    }
+
+    private void ChooseNextMode(AuctionMode mode)
+    {
+        _nextMode = mode;
+        if (mode != AuctionMode.Normal)
+            AddLog($"📢 Yayıncı sıradaki tur için {AuctionModes.DisplayName(mode)} seçti!");
+        if (InIntermission && _nextItem is not null)
+            ShowItem(_nextItem, _nextMode, upcoming: true);
+    }
+
+    // ---- Presentation -----------------------------------------------------------
 
     private void Present(IReadOnlyList<GameNotification> notifications)
     {
@@ -129,8 +185,8 @@ public partial class Main : Control
             switch (note)
             {
                 case AuctionStarted s:
-                    ShowItem(s.Item);
-                    AddLog($"🔨 Teklifler açıldı: {s.Item.Name} ({RarityTable.DisplayName(s.Item.Rarity)}) — başlangıç {s.Item.StartingPrice} Altın");
+                    ShowItem(s.Item, s.Mode, upcoming: false);
+                    AddLog($"🔨 {AuctionModes.DisplayName(s.Mode)} açıldı: {s.Item.Name} ({RarityTable.DisplayName(s.Item.Rarity)})");
                     break;
                 case BidAccepted b:
                     AddLog(b.Extended
@@ -149,9 +205,48 @@ public partial class Main : Control
                         : $"— {e.Item.Name} için teklif gelmedi.");
                     PreviewNextItem(DateTimeOffset.UtcNow);
                     break;
+                case AuctionCancelled c:
+                    AddLog($"✖ Yayıncı {c.Item.Name} turunu iptal etti. Kimseden Altın kesilmedi.");
+                    PreviewNextItem(DateTimeOffset.UtcNow);
+                    break;
+                case HostAnnouncement h:
+                    _hostLabel.Text = $"📢 Sunucu: {h.Text}";
+                    _hostMessageUntil = DateTimeOffset.UtcNow + HostMessageDuration;
+                    AddLog($"📢 Sunucu: {h.Text}");
+                    break;
+                case GamePaused:
+                    AddLog("⏸ Yayıncı oyunu duraklattı.");
+                    break;
+                case GameResumed:
+                    AddLog("▶ Yayıncı oyunu devam ettirdi.");
+                    break;
+                case BonusGranted bonus:
+                    AddLog(bonus.PlayerCount > 0
+                        ? $"🎉 Yayıncı bonus verdi: teklif veren {bonus.PlayerCount} oyuncuya +{bonus.Amount} Altın!"
+                        : "🎉 Bonus için henüz teklif veren oyuncu yok.");
+                    break;
             }
         }
     }
+
+    /// <summary>Shows every property of an item (before bidding opens, and while it runs).</summary>
+    private void ShowItem(AuctionItem item, AuctionMode mode, bool upcoming)
+    {
+        var (price, duration) = AuctionModes.Shape(mode, item.StartingPrice, item.Duration);
+        _modeLabel.Text = (upcoming ? "SIRADAKİ · " : "") + AuctionModes.DisplayName(mode).ToUpperInvariant();
+        _rarityLabel.Text = $"{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} · başlangıç {price} Altın · {duration.TotalSeconds:0} sn";
+        _rarityLabel.AddThemeColorOverride("font_color", RarityColor(item.Rarity));
+        _itemLabel.Text = item.Name;
+        _storyLabel.Text = item.Story;
+    }
+
+    private static Color RarityColor(Rarity rarity) => rarity switch
+    {
+        Rarity.Rare => new Color("4da3ff"),
+        Rarity.Epic => new Color("b46bff"),
+        Rarity.Legendary => new Color("ffb020"),
+        _ => new Color("c8c8c8"),
+    };
 
     private static string Describe(BidRejection reason) => reason switch
     {
@@ -160,28 +255,38 @@ public partial class Main : Control
         BidRejection.Cooldown => "çok hızlı, biraz bekle",
         BidRejection.AlreadyLeading => "zaten öndesin",
         BidRejection.NotRunning => "şu an açık mezat yok",
+        BidRejection.Paused => "oyun duraklatıldı",
         _ => reason.ToString(),
     };
 
     private void RefreshStatus(DateTimeOffset now)
     {
+        var paused = _session.IsPaused;
+        _pausedLabel.Visible = paused;
         var auction = _session.Auctions.Current;
-        _balanceLabel.Text = $"Senin bakiyen: {_ledger.GetBalance(LocalUser)} Altın";
+        var running = auction is { Status: AuctionStatus.Running };
 
-        if (auction is null || auction.Status != AuctionStatus.Running)
+        _panel.SetStatus(
+            $"Durum: {(paused ? "⏸ DURAKLATILDI" : running ? "Mezat açık" : "Ara")} · " +
+            $"Sıradaki tur: {AuctionModes.DisplayName(_nextMode)} · Senin bakiyen: {_ledger.GetBalance(LocalUser)} Altın",
+            paused);
+
+        if (!running)
         {
+            var effectiveNow = _pausedAt ?? now;
             _timerLabel.Text = _nextAuctionAt is { } next
-                ? $"Sıradaki mezat {Math.Max(0, (next - now).TotalSeconds):0} sn içinde"
+                ? $"Teklifler {Math.Max(0, (next - effectiveNow).TotalSeconds):0} sn içinde açılıyor"
                 : "";
             return;
         }
 
-        _source.SetMinimumNextBid(auction.MinimumNextBid);
+        _source.SetMinimumNextBid(auction!.MinimumNextBid);
         _bidLabel.Text = auction.HighestBid is { } bid
             ? $"En yüksek: {bid.Amount} Altın — @{_session.DisplayNameOf(bid.UserId)}"
             : "Henüz teklif yok";
-        _timerLabel.Text = $"Kalan süre: {Math.Max(0, (auction.EndsAt - now).TotalSeconds):0.0} sn";
-        _minimumLabel.Text = $"Minimum teklif: !{auction.MinimumNextBid}";
+        var remaining = (paused ? auction.EndsAt - _pausedAt!.Value : auction.EndsAt - now).TotalSeconds;
+        _timerLabel.Text = $"Kalan süre: {Math.Max(0, remaining):0.0} sn";
+        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}";
     }
 
     private void AddLog(string line)
@@ -193,69 +298,49 @@ public partial class Main : Control
         _logLabel.Text = string.Join("\n", _log);
     }
 
-    private void OnChatSubmitted(string text)
+    private static ContentFilter LoadFilter()
     {
-        if (string.IsNullOrWhiteSpace(text))
-            return;
-        AddLog($"💬 @{LocalUser}: {text}");
-        if (!text.TrimStart().StartsWith('!'))
-            AddLog("ℹ Teklif vermek için başına ! koy, örn. !" + (_session.Auctions.Current?.MinimumNextBid ?? 100));
-        _source.InjectChat(LocalUser, text);
-        _chatInput.Clear();
-        _chatInput.GrabFocus();
+        if (!FileAccess.FileExists(BlocklistPath))
+        {
+            GD.PushWarning($"{BlocklistPath} bulunamadı; sadece link filtresi aktif.");
+            return ContentFilter.Empty;
+        }
+        var text = FileAccess.GetFileAsString(BlocklistPath);
+        return ContentFilter.FromLines(text.Split('\n'));
     }
 
     private void BuildUi()
     {
-        var root = new VBoxContainer();
-        root.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        root.AddThemeConstantOverride("separation", 24);
-        AddChild(root);
-
         var margin = new MarginContainer();
-        margin.SizeFlagsVertical = SizeFlags.ExpandFill;
+        margin.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         foreach (var side in new[] { "left", "right", "top", "bottom" })
             margin.AddThemeConstantOverride($"margin_{side}", 48);
-        root.AddChild(margin);
+        AddChild(margin);
 
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 20);
         margin.AddChild(column);
 
+        _pausedLabel = MakeLabel(column, 48);
+        _pausedLabel.Text = "⏸ Oyun kısa bir süreliğine duraklatıldı";
+        _pausedLabel.AddThemeColorOverride("font_color", new Color("ffcc33"));
+        _pausedLabel.Visible = false;
+
+        _modeLabel = MakeLabel(column, 30);
         _rarityLabel = MakeLabel(column, 30);
         _itemLabel = MakeLabel(column, 64);
         _storyLabel = MakeLabel(column, 30);
         _bidLabel = MakeLabel(column, 44);
         _timerLabel = MakeLabel(column, 44);
         _minimumLabel = MakeLabel(column, 36);
-        _balanceLabel = MakeLabel(column, 32);
+
+        _hostBox = new PanelContainer { Visible = false };
+        column.AddChild(_hostBox);
+        _hostLabel = MakeLabel(_hostBox, 38);
 
         _logLabel = MakeLabel(column, 30);
         _logLabel.SizeFlagsVertical = SizeFlags.ExpandFill;
         _logLabel.VerticalAlignment = VerticalAlignment.Bottom;
-
-        // Dev controls: stand in for TikTok chat until an integration exists.
-        var controls = new HBoxContainer();
-        controls.AddThemeConstantOverride("separation", 12);
-        column.AddChild(controls);
-
-        _chatInput = new LineEdit { PlaceholderText = "Chat'e yaz (örn. !500) + Enter", SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        _chatInput.AddThemeFontSizeOverride("font_size", 32);
-        _chatInput.TextSubmitted += OnChatSubmitted;
-        controls.AddChild(_chatInput);
-
-        var sendButton = MakeButton(controls, "Gönder");
-        sendButton.Pressed += () => OnChatSubmitted(_chatInput.Text);
-
-        var giftButton = MakeButton(controls, "Test hediyesi");
-        giftButton.Pressed += () => _source.InjectGift(LocalUser, "Rose", 1);
-
-        _crowdButton = MakeButton(controls, "Kalabalık: Kapalı");
-        _crowdButton.Pressed += () =>
-        {
-            _source.CrowdEnabled = !_source.CrowdEnabled;
-            _crowdButton.Text = _source.CrowdEnabled ? "Kalabalık: Açık" : "Kalabalık: Kapalı";
-        };
 
         var footer = MakeLabel(column, 22);
         footer.Text = "Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur. " +
@@ -268,13 +353,5 @@ public partial class Main : Control
         label.AddThemeFontSizeOverride("font_size", fontSize);
         parent.AddChild(label);
         return label;
-    }
-
-    private static Button MakeButton(Container parent, string text)
-    {
-        var button = new Button { Text = text };
-        button.AddThemeFontSizeOverride("font_size", 28);
-        parent.AddChild(button);
-        return button;
     }
 }

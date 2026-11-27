@@ -1,0 +1,33 @@
+# Sanal Mezat — yasaklı kelime listesi
+# Her satıra bir kelime. '#' ile başlayan satırlar yorumdur.
+# Eşleşme büyük/küçük harf, Türkçe karakter, leetspeak (0→o, 1→i, 3→e, 4→a, 5→s),
+# araya konan nokta/boşluk ve uzatılmış harflerden etkilenmez; kelime ismin
+# herhangi bir yerinde geçerse isim maskelenir. Kısa ve masum kelimelerin içinde
+# geçebilecek kökler eklemeyin (yanlış pozitif olur).
+#
+# Başlangıç listesi; yayın deneyimine göre genişletin.
+
+amk
+aq
+siktir
+sikerim
+sikim
+sikik
+amina
+aminakoy
+amcik
+orospu
+orosbu
+pezevenk
+yarrak
+gavat
+kahpe
+ibne
+gotveren
+gotunu
+surtuk
+kaltak
+anani
+fuck
+shit
+bitch
