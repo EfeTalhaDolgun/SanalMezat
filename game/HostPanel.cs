@@ -10,7 +10,10 @@ namespace SanalMezat.Game;
 /// </summary>
 public partial class HostPanel : Window
 {
-    public event Action<string>? MessageSubmitted;
+    /// <summary>Text, and whether the announcer should also read it aloud.</summary>
+    public event Action<string, bool>? MessageSubmitted;
+    public event Action<bool>? AnnouncerMuteToggled;
+    public event Action? AnnouncerSkipRequested;
     public event Action? PauseToggled;
     public event Action? CancelRequested;
     public event Action<AuctionMode>? NextModeChosen;
@@ -28,12 +31,14 @@ public partial class HostPanel : Window
     private Button _pauseButton = null!;
     private LineEdit _messageInput = null!;
     private LineEdit _chatInput = null!;
+    private CheckBox _speakMessage = null!;
     private bool _crowdOn;
+    private bool _announcerMuted;
 
     public override void _Ready()
     {
         Title = "Sanal Mezat — Sunucu Paneli";
-        Size = new Vector2I(520, 860);
+        Size = new Vector2I(560, 960);
         CloseRequested += Hide; // F1 in the game window brings it back
 
         var margin = new MarginContainer();
@@ -59,6 +64,19 @@ public partial class HostPanel : Window
         _messageInput.TextSubmitted += SubmitMessage;
         messageRow.AddChild(_messageInput);
         Button(messageRow, "Göster", () => SubmitMessage(_messageInput.Text));
+        _speakMessage = new CheckBox { Text = "Spikere okut", ButtonPressed = true };
+        column.AddChild(_speakMessage);
+
+        Section(column, "🎙 AI spiker");
+        var announcerRow = Row(column);
+        Button muteButton = null!;
+        muteButton = Button(announcerRow, "🔇 Sustur", () =>
+        {
+            _announcerMuted = !_announcerMuted;
+            muteButton.Text = _announcerMuted ? "🔊 Sesi aç" : "🔇 Sustur";
+            AnnouncerMuteToggled?.Invoke(_announcerMuted);
+        });
+        Button(announcerRow, "⏭ Bu cümleyi atla", () => AnnouncerSkipRequested?.Invoke());
 
         Section(column, "Oyun akışı");
         var flowRow = Row(column);
@@ -118,7 +136,7 @@ public partial class HostPanel : Window
     {
         if (string.IsNullOrWhiteSpace(text))
             return;
-        MessageSubmitted?.Invoke(text);
+        MessageSubmitted?.Invoke(text, _speakMessage.ButtonPressed);
         _messageInput.Clear();
     }
 

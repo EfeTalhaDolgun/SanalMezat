@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using SanalMezat.Core.Announcing;
 using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
@@ -46,6 +47,9 @@ public partial class Main : Control
     private SimulatedLiveEventSource _source = null!;
     private ItemGenerator _items = null!;
     private HostPanel _panel = null!;
+    private readonly Announcer _announcer = new();
+    private ISpeechService _speech = new SilentSpeechService();
+    private DateTimeOffset _captionUntil;
 
     private AuctionItem? _nextItem;
     private AuctionMode _nextMode = AuctionMode.Normal;
@@ -66,10 +70,12 @@ public partial class Main : Control
     private PanelContainer _hostBox = null!;
     private Label _hostLabel = null!;
     private Label _pausedLabel = null!;
+    private Label _captionLabel = null!;
 
     public override void _Ready()
     {
         BuildUi();
+        _speech = new GodotSpeechService();
 
         // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
         var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
@@ -92,6 +98,7 @@ public partial class Main : Control
 
     public override void _ExitTree()
     {
+        _speech.StopAll();
         _source.StopAsync().GetAwaiter().GetResult();
         _store.Dispose();
     }
@@ -115,7 +122,21 @@ public partial class Main : Control
             StartNextAuction(now);
 
         _hostBox.Visible = now < _hostMessageUntil;
+        SpeakNext(now);
         RefreshStatus(now);
+    }
+
+    /// <summary>One line at a time, so the announcer's queue rules (collapse, bound) stay effective.</summary>
+    private void SpeakNext(DateTimeOffset now)
+    {
+        if (!_speech.IsSpeaking && _announcer.TryDequeue(out var line))
+        {
+            _speech.Speak(line);
+            _captionLabel.Text = $"🎙 {line}";
+            // Captions also cover the no-voice case; roughly reading speed.
+            _captionUntil = now + TimeSpan.FromSeconds(Math.Clamp(line.Length / 14.0, 2.5, 9));
+        }
+        _captionLabel.Visible = now < _captionUntil || _speech.IsSpeaking;
     }
 
     // ---- Round flow -------------------------------------------------------------
@@ -148,7 +169,19 @@ public partial class Main : Control
     {
         _panel = new HostPanel();
         AddChild(_panel);
-        _panel.MessageSubmitted += text => Present(_session.HostMessage(text));
+        _panel.MessageSubmitted += (text, speak) =>
+        {
+            Present(_session.HostMessage(text));
+            if (speak)
+                _announcer.SayHost(text); // host-typed text only; chat is never read aloud
+        };
+        _panel.AnnouncerMuteToggled += muted =>
+        {
+            _announcer.Muted = muted;
+            if (muted)
+                _speech.StopAll();
+        };
+        _panel.AnnouncerSkipRequested += () => _speech.StopAll();
         _panel.PauseToggled += TogglePause;
         _panel.CancelRequested += () => Present(_session.CancelAuction());
         _panel.NextModeChosen += ChooseNextMode;
@@ -194,8 +227,10 @@ public partial class Main : Control
 
     private void Present(IReadOnlyList<GameNotification> notifications)
     {
+        var now = DateTimeOffset.UtcNow;
         foreach (var note in notifications)
         {
+            _announcer.Enqueue(note, now);
             switch (note)
             {
                 case AuctionStarted s:
@@ -393,6 +428,10 @@ public partial class Main : Control
         column.AddChild(_hostBox);
         _hostLabel = MakeLabel(_hostBox, 38);
 
+        _captionLabel = MakeLabel(column, 32);
+        _captionLabel.AddThemeColorOverride("font_color", new Color("a8e6ff"));
+        _captionLabel.Visible = false;
+
         _logLabel = MakeLabel(column, 30);
         _logLabel.SizeFlagsVertical = SizeFlags.ExpandFill;
         _logLabel.VerticalAlignment = VerticalAlignment.Bottom;
@@ -400,6 +439,10 @@ public partial class Main : Control
         var footer = MakeLabel(column, 22);
         footer.Text = "Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur. " +
                       "TikTok hediyeleri oyun sonucunu etkilemez. Yayın gerçek bir yayıncı tarafından yönetilir ve AI oyun spikeri kullanılır.";
+
+        var aiLabel = MakeLabel(column, 24);
+        aiLabel.Text = "🎙 AI Destekli Oyun Spikeri — Canlı Yayıncı Yönetiminde";
+        aiLabel.AddThemeColorOverride("font_color", new Color("9aa4b2"));
     }
 
     private static Label MakeLabel(Container parent, int fontSize)
