@@ -23,6 +23,9 @@ public interface IGameStore
 
     bool PlayerExists(string userId);
 
+    /// <summary>User ids starting with <paramref name="prefix"/> (ordinal, case-sensitive).</summary>
+    IReadOnlyList<string> FindUserIdsWithPrefix(string prefix);
+
     DateOnly? GetLastDailyBonus(string userId);
     void SetLastDailyBonus(string userId, DateOnly day);
 

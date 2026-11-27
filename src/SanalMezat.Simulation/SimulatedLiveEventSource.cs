@@ -1,3 +1,4 @@
+using SanalMezat.Core.Game;
 using SanalMezat.Core.Live;
 
 namespace SanalMezat.Simulation;
@@ -29,11 +30,12 @@ public sealed class SimulatedLiveEventSource : ILiveEventSource
     /// <summary>Hint so fake bids stay realistic. Safe to call from any thread.</summary>
     public void SetMinimumNextBid(long amount) => Interlocked.Exchange(ref _minimumNextBid, amount);
 
-    public void InjectChat(string userId, string text) =>
-        EventReceived?.Invoke(new ChatMessageEvent(NextManualId(), userId, userId, text));
+    /// <summary>A message from the local tester; it plays as the test player "test:&lt;name&gt;".</summary>
+    public void InjectChat(string name, string text) =>
+        EventReceived?.Invoke(new ChatMessageEvent(NextManualId(), TestPlayers.IdFor(name), name, text));
 
-    public void InjectGift(string userId, string giftName, int count) =>
-        EventReceived?.Invoke(new GiftEvent(NextManualId(), userId, userId, giftName, count));
+    public void InjectGift(string name, string giftName, int count) =>
+        EventReceived?.Invoke(new GiftEvent(NextManualId(), TestPlayers.IdFor(name), name, giftName, count));
 
     public Task StartAsync(CancellationToken cancellationToken = default)
     {

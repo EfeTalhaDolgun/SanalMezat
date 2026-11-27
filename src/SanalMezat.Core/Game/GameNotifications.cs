@@ -38,6 +38,9 @@ public sealed record PlayerDataDeleted(string DisplayName) : GameNotification;
 /// <summary>The player leads the running round; delete after it ends so the win isn't re-recorded.</summary>
 public sealed record PlayerDeletionBlocked(string DisplayName) : GameNotification;
 
+/// <summary>Every "test:" player was removed (count may be 0).</summary>
+public sealed record TestDataDeleted(int PlayerCount) : GameNotification;
+
 public sealed record PlayerNotFound(string DisplayName) : GameNotification;
 
 /// <summary>Several players share this name; the host must delete by one of these user ids.</summary>

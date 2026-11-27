@@ -51,6 +51,14 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
             PRIMARY KEY (user_id, scope, key)
         );
         """,
+        // Before test players had the "test:" prefix, the local tester was "sen" and the simulated
+        // crowd used its display names as user ids. No real viewer was ever stored, so drop them.
+        """
+        DELETE FROM owned_items   WHERE user_id IN (SELECT id FROM legacy_test_ids);
+        DELETE FROM progress_keys WHERE user_id IN (SELECT id FROM legacy_test_ids);
+        DELETE FROM players       WHERE user_id IN (SELECT id FROM legacy_test_ids);
+        DROP TABLE legacy_test_ids;
+        """,
     ];
 
     public bool AddProgressKey(string userId, string scope, string key) =>
@@ -235,6 +243,28 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
         _connection.Dispose();
     }
 
+    private const string LegacyTestIds = """
+        CREATE TEMP TABLE legacy_test_ids (id TEXT PRIMARY KEY);
+        INSERT INTO legacy_test_ids VALUES
+            ('sen'), ('kartal34'), ('mavi_bulut'), ('gece_kusu'), ('cayci_hasan'), ('pixel_ayse'),
+            ('ruzgar'), ('kedi_sever'), ('zeytin'), ('yildiz_tozu'), ('efsane_mert');
+        """;
+
+    public IReadOnlyList<string> FindUserIdsWithPrefix(string prefix)
+    {
+        // substr instead of LIKE: no wildcard escaping, and case-sensitive.
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var table in new[] { "players", "owned_items", "progress_keys" })
+        {
+            using var command = Command(
+                $"SELECT DISTINCT user_id FROM {table} WHERE substr(user_id, 1, length($p)) = $p", ("$p", prefix));
+            using var reader = command.ExecuteReader();
+            while (reader.Read())
+                ids.Add(reader.GetString(0));
+        }
+        return ids.ToList();
+    }
+
     private void Migrate()
     {
         var version = (int)Scalar<long>("PRAGMA user_version");
@@ -243,6 +273,8 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
             var target = i + 1;
             InTransaction(() =>
             {
+                if (target == 3)
+                    Execute(LegacyTestIds);
                 Execute(Migrations[i]);
                 Execute($"PRAGMA user_version = {target}");
             });

@@ -248,12 +248,44 @@ public sealed class GameSession
             return [new PlayerDeletionBlocked(displayName)];
 
         Store.DeletePlayer(userId);
-        // Forget every in-memory reference too, so no later payout (bonus, team win) recreates the row.
+        Forget(userId);
+        return [new PlayerDataDeleted(displayName)];
+    }
+
+    /// <summary>
+    /// Removes every player created by the test tools ("test:" ids), e.g. right before going live.
+    /// Waits if a test player leads the running round, like <see cref="DeletePlayerData"/>.
+    /// </summary>
+    public IReadOnlyList<GameNotification> DeleteTestData()
+    {
+        if (Auctions.Current is { Status: AuctionStatus.Running, HighestBid: { } lead } && TestPlayers.IsTest(lead.UserId))
+            return [new PlayerDeletionBlocked(DisplayNameOf(lead.UserId))];
+
+        var ids = Store.FindUserIdsWithPrefix(TestPlayers.Prefix)
+            .Concat(_players).Concat(_roundBidders).Concat(_teams.Keys)
+            .Where(TestPlayers.IsTest)
+            .ToHashSet();
+        var stored = 0;
+        Store.InTransaction(() =>
+        {
+            foreach (var userId in ids)
+            {
+                if (Store.DeletePlayer(userId))
+                    stored++;
+            }
+        });
+        foreach (var userId in ids)
+            Forget(userId);
+        return [new TestDataDeleted(stored)];
+    }
+
+    /// <summary>Forgets every in-memory reference, so no later payout (bonus, team win) recreates the row.</summary>
+    private void Forget(string userId)
+    {
         _players.Remove(userId);
         _displayNames.Remove(userId);
         _roundBidders.Remove(userId);
         _teams.Remove(userId);
-        return [new PlayerDataDeleted(displayName)];
     }
 
     // ---- Internals ----------------------------------------------------------------

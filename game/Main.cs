@@ -22,6 +22,7 @@ namespace SanalMezat.Game;
 public partial class Main : Control
 {
     private const string LocalUser = "sen";
+    private static readonly string LocalUserId = TestPlayers.IdFor(LocalUser);
     private const string BlocklistPath = "res://moderation/blocklist.txt";
     private const int MaxLogLines = 12;
     private static readonly TimeSpan PreviewLength = TimeSpan.FromSeconds(5);
@@ -90,6 +91,8 @@ public partial class Main : Control
 
         _ledger = new GoldLedger(startingBalance: 1000, _store);
         _session = new GameSession(new AuctionHouse(_ledger), Rules, LoadFilter(), new EconomyOptions(DailyBonus: 200));
+        // Test players never survive a restart, so a stream always starts with real viewers only.
+        _session.DeleteTestData();
         _items = new ItemGenerator(seed: System.Environment.TickCount, existingNames: _store.GetUsedItemNames());
 
         _source = new SimulatedLiveEventSource(seed: System.Environment.TickCount, interval: TimeSpan.FromMilliseconds(1500));
@@ -254,6 +257,7 @@ public partial class Main : Control
             Present(_session.OpenPoll(options, DateTimeOffset.UtcNow, PollDuration));
         };
         _panel.DeletePlayerRequested += name => Present(_session.DeletePlayerData(name));
+        _panel.DeleteTestDataRequested += () => Present(_session.DeleteTestData());
         _panel.TestChatSubmitted += text =>
         {
             AddLog($"💬 @{LocalUser}: {text}");
@@ -308,7 +312,7 @@ public partial class Main : Control
                         ? $"⏱ @{b.DisplayName} son saniyede {b.Amount} verdi! Süre uzadı."
                         : $"💰 @{b.DisplayName}: {b.Amount} Altın");
                     break;
-                case BidRejected r when r.UserId == LocalUser:
+                case BidRejected r when r.UserId == LocalUserId:
                     AddLog($"✖ Teklifin geçersiz: {Describe(r.Reason)}");
                     break;
                 case GiftReceived g:
@@ -369,6 +373,10 @@ public partial class Main : Control
                     break;
                 case PlayerDataDeleted del:
                     AddLog($"🗑 {del.DisplayName} oyuncusunun verileri silindi.");
+                    RefreshLeaderboard();
+                    break;
+                case TestDataDeleted test:
+                    _panel.ShowNotice($"🧹 {test.PlayerCount} test oyuncusu silindi.");
                     RefreshLeaderboard();
                     break;
                 case PlayerDeletionBlocked blocked:
@@ -452,7 +460,7 @@ public partial class Main : Control
 
         _panel.SetStatus(
             $"Durum: {(paused ? "⏸ DURAKLATILDI" : running ? "Mezat açık" : "Ara")} · " +
-            $"Sıradaki tur: {AuctionModes.DisplayName(_nextMode)} · Senin bakiyen: {_ledger.GetBalance(LocalUser)} Altın",
+            $"Sıradaki tur: {AuctionModes.DisplayName(_nextMode)} · Senin bakiyen: {_ledger.GetBalance(LocalUserId)} Altın",
             paused);
 
         if (!running)

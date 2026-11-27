@@ -1,4 +1,5 @@
 using SanalMezat.Core.Commands;
+using SanalMezat.Core.Game;
 using SanalMezat.Core.Live;
 using SanalMezat.Simulation;
 
@@ -44,5 +45,18 @@ public class SimulatedCrowdTests
         Assert.Contains(events, e => e is GiftEvent);
         Assert.Contains(events, e => e is ChatMessageEvent c && !c.Text.StartsWith('!'));
         Assert.Equal(events.Count, events.Select(e => e.EventId).Distinct().Count());
+    }
+
+    [Fact]
+    public void Simulated_viewers_are_test_players_shown_without_the_prefix()
+    {
+        var crowd = new SimulatedCrowd(seed: 3);
+        var events = Enumerable.Range(0, 100).Select(_ => crowd.Next(100)).ToList();
+
+        Assert.All(events, e =>
+        {
+            Assert.True(TestPlayers.IsTest(e.UserId), e.UserId);
+            Assert.Equal(TestPlayers.Prefix + e.DisplayName, e.UserId);
+        });
     }
 }

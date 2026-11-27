@@ -37,6 +37,12 @@ public sealed class InMemoryGameStore : IGameStore
 
     public bool PlayerExists(string userId) => _players.ContainsKey(userId) || _items.Any(i => i.UserId == userId);
 
+    public IReadOnlyList<string> FindUserIdsWithPrefix(string prefix) =>
+        _players.Keys.Concat(_items.Select(i => i.UserId)).Concat(_progress.Select(p => p.UserId))
+            .Where(id => id.StartsWith(prefix, StringComparison.Ordinal))
+            .Distinct()
+            .ToList();
+
     public DateOnly? GetLastDailyBonus(string userId) => _players.GetValueOrDefault(userId)?.LastDailyBonus;
 
     public void SetLastDailyBonus(string userId, DateOnly day) => PlayerFor(userId).LastDailyBonus = day;

@@ -47,4 +47,22 @@ public class SimulatedLiveEventSourceTests
         var first = await received.Task.WaitAsync(TimeSpan.FromSeconds(2));
         Assert.StartsWith("sim-", first.EventId);
     }
+
+    [Fact]
+    public async Task Injected_messages_come_from_a_test_player()
+    {
+        await using var source = new SimulatedLiveEventSource(seed: 1, interval: TimeSpan.FromHours(1));
+        var received = new List<LiveEvent>();
+        source.EventReceived += received.Add;
+
+        source.InjectChat("sen", "!500");
+        source.InjectGift("sen", "Rose", 1);
+
+        Assert.All(received, e =>
+        {
+            Assert.Equal("test:sen", e.UserId);
+            Assert.Equal("sen", e.DisplayName);
+        });
+        Assert.Equal(2, received.Count);
+    }
 }

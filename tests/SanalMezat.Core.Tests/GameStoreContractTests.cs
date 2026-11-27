@@ -160,6 +160,20 @@ public abstract class GameStoreContractTests : IDisposable
         Assert.Equal(400, Store.GetBalance("ali"));
         Assert.Single(Store.GetInventory("ali"));
     }
+
+    [Fact]
+    public void Finds_user_ids_by_exact_case_sensitive_prefix()
+    {
+        Store.SetBalance("test:ali", 1);
+        Store.SetDisplayName("test:ayse", "ayse");
+        Store.SetBalance("ali", 1);
+        Store.SetBalance("TEST:veli", 1);
+        Store.SetBalance("test_x", 1);
+        Store.SetBalance("test%", 1);
+
+        Assert.Equal(["test:ali", "test:ayse"], Store.FindUserIdsWithPrefix("test:").Order());
+        Assert.Empty(Store.FindUserIdsWithPrefix("yok:"));
+    }
 }
 
 public sealed class InMemoryGameStoreTests : GameStoreContractTests
@@ -210,5 +224,38 @@ public sealed class SqliteGameStoreTests : GameStoreContractTests
         }));
 
         Assert.Equal(1000, _store.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Upgrading_removes_players_left_by_the_old_test_tools()
+    {
+        // Before test players had the "test:" prefix, the local tester was "sen" and the
+        // simulated crowd used its display names as user ids.
+        _store.SetBalance("sen", 900);
+        _store.AddOwnedItem(Owned("sen", "Eski Test Eşyası"));
+        _store.AddProgressKey("kartal34", "ach", "first-item");
+        _store.SetBalance("kartal34", 1200);
+        _store.SetBalance("12345678", 700); // a real viewer id stays
+        _store.MarkItemNameUsed("Eski Test Eşyası");
+        RewindSchemaVersion(2);
+
+        _store = new SqliteGameStore(_path);
+
+        Assert.False(_store.PlayerExists("sen"));
+        Assert.Empty(_store.GetInventory("sen"));
+        Assert.False(_store.PlayerExists("kartal34"));
+        Assert.False(_store.HasProgressKey("kartal34", "ach", "first-item"));
+        Assert.Equal(700, _store.GetBalance("12345678"));
+        Assert.Contains("Eski Test Eşyası", _store.GetUsedItemNames()); // names stay burned
+    }
+
+    private void RewindSchemaVersion(int version)
+    {
+        _store.Dispose();
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={_path};Pooling=False");
+        connection.Open();
+        using var command = connection.CreateCommand();
+        command.CommandText = $"PRAGMA user_version = {version}";
+        command.ExecuteNonQuery();
     }
 }

@@ -1,3 +1,4 @@
+using SanalMezat.Core.Game;
 using SanalMezat.Core.Live;
 
 namespace SanalMezat.Simulation;
@@ -27,18 +28,19 @@ public sealed class SimulatedCrowd
     {
         var name = Names[_random.Next(Names.Length)];
         var id = $"sim-{_counter++}";
+        var userId = TestPlayers.IdFor(name);
         var roll = _random.Next(100);
 
         if (roll < 75)
         {
             // Mostly bid at the minimum, sometimes jump ahead in steps of 50.
             var amount = minimumNextBid + 50L * _random.Next(0, 4);
-            return new ChatMessageEvent(id, name, name, $"!{amount}");
+            return new ChatMessageEvent(id, userId, name, $"!{amount}");
         }
 
         if (roll < 92)
-            return new ChatMessageEvent(id, name, name, ChatLines[_random.Next(ChatLines.Length)]);
+            return new ChatMessageEvent(id, userId, name, ChatLines[_random.Next(ChatLines.Length)]);
 
-        return new GiftEvent(id, name, name, Gifts[_random.Next(Gifts.Length)], _random.Next(1, 6));
+        return new GiftEvent(id, userId, name, Gifts[_random.Next(Gifts.Length)], _random.Next(1, 6));
     }
 }

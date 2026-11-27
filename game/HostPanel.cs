@@ -23,6 +23,7 @@ public partial class HostPanel : Window
     /// <summary>Any click or key press in the panel: proof that the host is at the computer.</summary>
     public event Action? HostActivity;
     public event Action<string>? DeletePlayerRequested;
+    public event Action? DeleteTestDataRequested;
 
     // Test tools (stand in for TikTok until an integration exists)
     public event Action<string>? TestChatSubmitted;
@@ -38,12 +39,19 @@ public partial class HostPanel : Window
     private CheckBox _speakMessage = null!;
     private bool _crowdOn;
     private bool _announcerMuted;
+    private ConfirmationDialog _confirm = null!;
+    private Action? _onConfirmed;
 
     public override void _Ready()
     {
         Title = "Sanal Mezat — Sunucu Paneli";
         Size = new Vector2I(560, 760); // Main fits it to the screen
         CloseRequested += Hide; // F1 in the game window brings it back
+
+        // Irreversible actions ask first.
+        _confirm = new ConfirmationDialog { Title = "Emin misin?", OkButtonText = "Evet, sil", CancelButtonText = "Vazgeç" };
+        _confirm.Confirmed += () => _onConfirmed?.Invoke();
+        AddChild(_confirm);
 
         var margin = new MarginContainer();
         margin.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
@@ -109,10 +117,14 @@ public partial class HostPanel : Window
         deleteRow.AddChild(_deleteInput);
         Button(deleteRow, "Sil", () =>
         {
-            if (string.IsNullOrWhiteSpace(_deleteInput.Text))
+            var name = _deleteInput.Text.Trim().TrimStart('@');
+            if (name.Length == 0)
                 return;
-            DeletePlayerRequested?.Invoke(_deleteInput.Text.Trim().TrimStart('@'));
-            _deleteInput.Clear();
+            Confirm($"\"{name}\" oyuncusunun tüm verileri (Altın, eşyalar, görevler) kalıcı olarak silinecek. Bu geri alınamaz.", () =>
+            {
+                DeletePlayerRequested?.Invoke(name);
+                _deleteInput.Clear();
+            });
         });
 
         Section(column, "🧪 Test araçları (TikTok bağlantısı yerine)");
@@ -131,12 +143,24 @@ public partial class HostPanel : Window
             crowd.Text = _crowdOn ? "Kalabalık: Açık" : "Kalabalık: Kapalı";
             CrowdToggled?.Invoke(_crowdOn);
         });
+        Button(column, "🧹 Test verilerini temizle (\"sen\" ve sahte kalabalık)", () =>
+            Confirm("Test araçlarıyla oluşan tüm oyuncular silinecek. Gerçek izleyicilere dokunulmaz. " +
+                    "Canlıya geçmeden önce kullan; oyun her açılışta bunu kendisi de yapar.",
+                () => DeleteTestDataRequested?.Invoke()));
     }
 
     public override void _Input(InputEvent @event)
     {
         if (@event is InputEventMouseButton { Pressed: true } or InputEventKey { Pressed: true })
             HostActivity?.Invoke();
+    }
+
+    private void Confirm(string text, Action onConfirmed)
+    {
+        _onConfirmed = onConfirmed;
+        _confirm.DialogText = text;
+        _confirm.DialogAutowrap = true;
+        _confirm.PopupCentered(new Vector2I(Math.Min(460, Size.X - 40), 0));
     }
 
     /// <summary>Short message for the host only (never shown on stream).</summary>
