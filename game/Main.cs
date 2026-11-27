@@ -41,6 +41,7 @@ public partial class Main : Control
     private readonly Queue<string> _log = new();
 
     private const int LeaderboardSize = 5;
+    private const int BackupsKept = 10;
 
     private SqliteGameStore _store = null!;
     private GoldLedger _ledger = null!;
@@ -86,6 +87,7 @@ public partial class Main : Control
 
         // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
         var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
+        var backupWarning = BackUpDatabase(databasePath);
         _store = new SqliteGameStore(databasePath);
         GD.Print($"Veritabanı: {databasePath}");
 
@@ -102,8 +104,28 @@ public partial class Main : Control
 
         _presence = new HostPresence(HostAwayTimeout, DateTimeOffset.UtcNow);
         CreateHostPanel();
+        if (backupWarning is not null)
+            _panel.ShowNotice(backupWarning);
         RefreshLeaderboard();
         PreviewNextItem(DateTimeOffset.UtcNow);
+    }
+
+    /// <summary>A copy per start (newest 10 kept), so a broken or wrongly edited database can be restored.</summary>
+    private static string? BackUpDatabase(string databasePath)
+    {
+        var directory = System.IO.Path.Combine(OS.GetUserDataDir(), "yedekler");
+        try
+        {
+            var backup = DatabaseBackup.Create(databasePath, directory, DateTimeOffset.Now, keep: BackupsKept);
+            if (backup is not null)
+                GD.Print($"Yedek: {backup}");
+            return null;
+        }
+        catch (Exception e)
+        {
+            GD.PushWarning($"Veritabanı yedeği alınamadı: {e}");
+            return $"⚠ Veritabanı yedeği alınamadı ({e.Message}). Oyun çalışır ama yedek klasörünü kontrol et: {directory}";
+        }
     }
 
     public override void _ExitTree()
