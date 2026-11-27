@@ -20,6 +20,8 @@ koleksiyonuna alır. Godot 4.7 (C#) ile Windows EXE olarak çalışır.
 - **Oyun penceresi** (1080×1920 dikey, yarı boyutta gösterilir): izleyicilerin göreceği ekran.
 - **Sunucu Paneli**: sadece yayıncı içindir. Kapanırsa oyun penceresinde **F1** ile geri gelir.
 
+Oyun aynı anda yalnızca bir kez açılabilir; ikinci kopya "zaten açık" uyarısı verip hiçbir veriye dokunmadan kapanır.
+
 ## Yayın kurulumu (OBS / TikTok LIVE Studio)
 
 1. Kaynak olarak **Pencere Yakalama → "Sanal Mezat"** oyun penceresini ekleyin. Sunucu panelini **eklemeyin**.

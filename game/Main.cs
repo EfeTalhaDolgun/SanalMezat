@@ -43,6 +43,7 @@ public partial class Main : Control
     private const int LeaderboardSize = 5;
     private const int BackupsKept = 10;
 
+    private DatabaseLock? _databaseLock;
     private SqliteGameStore _store = null!;
     private GoldLedger _ledger = null!;
     private GameSession _session = null!;
@@ -96,11 +97,23 @@ public partial class Main : Control
             args.SetObserved();
         };
 
+        // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
+        var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
+
+        // A second copy would run its own rounds on the same players: it must not touch anything.
+        _databaseLock = DatabaseLock.TryAcquire(databasePath);
+        if (_databaseLock is null)
+        {
+            GD.PushWarning("Sanal Mezat zaten açık; ikinci kopya kapatılıyor.");
+            OS.Alert("Sanal Mezat zaten açık.\n\nAçık olan pencereyi kullan (görev çubuğuna bak). " +
+                     "Aynı anda iki kopya çalışırsa aynı oyuncular üzerinde iki ayrı mezat döner.", "Sanal Mezat");
+            GetTree().Quit();
+            return;
+        }
+
         BuildUi();
         _speech = new GodotSpeechService();
 
-        // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
-        var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
         var backupWarning = BackUpDatabase(databasePath);
         _store = new SqliteGameStore(databasePath);
         GD.Print($"Veritabanı: {databasePath}");
@@ -144,19 +157,27 @@ public partial class Main : Control
 
     public override void _ExitTree()
     {
+        if (!IsStarted)
+            return; // second copy that quit before starting
         _speech.StopAll();
         _source.StopAsync().GetAwaiter().GetResult();
         _store.Dispose();
+        _databaseLock!.Dispose(); // last: the database is closed now
     }
+
+    /// <summary>False only in a second copy that is quitting (see <see cref="DatabaseLock"/>).</summary>
+    private bool IsStarted => _databaseLock is not null;
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (@event is InputEventKey { Pressed: true, Keycode: Key.F1 })
+        if (IsStarted && @event is InputEventKey { Pressed: true, Keycode: Key.F1 })
             _panel.Show();
     }
 
     public override void _Process(double delta)
     {
+        if (!IsStarted)
+            return;
         try
         {
             ProcessFrame(DateTimeOffset.UtcNow);
