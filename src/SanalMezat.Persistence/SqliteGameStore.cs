@@ -77,8 +77,19 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
         ON CONFLICT(user_id) DO UPDATE SET display_name = excluded.display_name
         """, ("$u", userId), ("$n", displayName));
 
-    public string? FindUserIdByDisplayName(string displayName) =>
-        Scalar<string?>("SELECT user_id FROM players WHERE display_name = $n COLLATE NOCASE LIMIT 1", ("$n", displayName));
+    public IReadOnlyList<string> FindUserIdsByDisplayName(string displayName)
+    {
+        using var command = Command("SELECT user_id FROM players WHERE display_name = $n COLLATE NOCASE ORDER BY user_id",
+            ("$n", displayName));
+        using var reader = command.ExecuteReader();
+        var ids = new List<string>();
+        while (reader.Read())
+            ids.Add(reader.GetString(0));
+        return ids;
+    }
+
+    public bool PlayerExists(string userId) =>
+        Scalar<long>("SELECT EXISTS(SELECT 1 FROM players WHERE user_id = $u)", ("$u", userId)) == 1;
 
     public DateOnly? GetLastDailyBonus(string userId)
     {

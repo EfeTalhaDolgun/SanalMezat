@@ -40,6 +40,9 @@ public sealed record PlayerDeletionBlocked(string DisplayName) : GameNotificatio
 
 public sealed record PlayerNotFound(string DisplayName) : GameNotification;
 
+/// <summary>Several players share this name; the host must delete by one of these user ids.</summary>
+public sealed record PlayerNameAmbiguous(string DisplayName, IReadOnlyList<string> UserIds) : GameNotification;
+
 // Economy / viewer commands
 public sealed record DailyBonusGranted(string UserId, string DisplayName, long Amount) : GameNotification;
 

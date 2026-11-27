@@ -1,4 +1,4 @@
-using SanalMezat.Core.Auctions;
+﻿using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
@@ -9,14 +9,14 @@ namespace SanalMezat.Core.Tests;
 
 public class PersistentEconomyTests
 {
-    // 20:00 UTC = 23:00 in Türkiye; one hour later it is the next Turkish day.
+    // 20:00 UTC = 23:00 in TÃ¼rkiye; one hour later it is the next Turkish day.
     private static readonly DateTimeOffset T0 = new(2026, 11, 27, 20, 0, 0, TimeSpan.Zero);
 
     private static readonly AuctionRules Rules = new(100, 50, TimeSpan.FromSeconds(60),
         TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(3));
 
-    private static readonly AuctionItem Item = new("item-1", "Paslı Kılıç", Rarity.Legendary,
-        "Hikâye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
+    private static readonly AuctionItem Item = new("item-1", "PaslÄ± KÄ±lÄ±Ã§", Rarity.Legendary,
+        "HikÃ¢ye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
 
     private readonly InMemoryGameStore _store = new();
     private readonly GoldLedger _ledger;
@@ -59,7 +59,7 @@ public class PersistentEconomyTests
     public void Started_item_names_are_marked_used()
     {
         _session.StartAuction(Item, T0);
-        Assert.Contains("Paslı Kılıç", _store.GetUsedItemNames());
+        Assert.Contains("PaslÄ± KÄ±lÄ±Ã§", _store.GetUsedItemNames());
     }
 
     [Fact]
@@ -77,7 +77,7 @@ public class PersistentEconomyTests
     {
         Say("mert", "selam", T0);
 
-        Assert.Null(_store.FindUserIdByDisplayName("MERT"));
+        Assert.Empty(_store.FindUserIdsByDisplayName("MERT"));
         Assert.Null(_store.GetBalance("mert"));
     }
 
@@ -120,6 +120,46 @@ public class PersistentEconomyTests
     }
 
     [Fact]
+    public void Rejected_bid_writes_nothing_to_the_store()
+    {
+        _session.StartAuction(Item, T0);
+
+        Say("ali", "!1", T0.AddSeconds(1));
+
+        Assert.Null(_store.GetBalance("ali"));
+        Assert.Null(_store.GetLastDailyBonus("ali"));
+    }
+
+    [Fact]
+    public void Same_display_name_for_two_players_blocks_deletion_and_lists_ids()
+    {
+        _session.StartAuction(Item, T0);
+        _session.Handle(new ChatMessageEvent("x1", "u-1", "kartal", "!100"), T0.AddSeconds(1));
+        _session.Handle(new ChatMessageEvent("x2", "u-2", "kartal", "!150"), T0.AddSeconds(2));
+        _session.Tick(T0.AddSeconds(60));
+
+        var ambiguous = Assert.IsType<PlayerNameAmbiguous>(Assert.Single(_session.DeletePlayerData("kartal")));
+
+        Assert.Equal(["u-1", "u-2"], ambiguous.UserIds.Order());
+        Assert.NotNull(_store.GetBalance("u-1"));
+        Assert.NotNull(_store.GetBalance("u-2"));
+    }
+
+    [Fact]
+    public void Host_can_delete_by_user_id()
+    {
+        _session.StartAuction(Item, T0);
+        _session.Handle(new ChatMessageEvent("x1", "u-1", "kartal", "!100"), T0.AddSeconds(1));
+        _session.Handle(new ChatMessageEvent("x2", "u-2", "kartal", "!150"), T0.AddSeconds(2));
+        _session.Tick(T0.AddSeconds(60));
+
+        Assert.IsType<PlayerDataDeleted>(Assert.Single(_session.DeletePlayerData("u-1")));
+
+        Assert.Null(_store.GetBalance("u-1"));
+        Assert.NotNull(_store.GetBalance("u-2"));
+    }
+
+    [Fact]
     public void Balance_command_shows_balance()
     {
         var shown = Assert.IsType<BalanceShown>(Assert.Single(Say("ali", "!bakiye", T0)));
@@ -136,7 +176,7 @@ public class PersistentEconomyTests
         var shown = Assert.IsType<InventoryShown>(Assert.Single(Say("ali", "!ENVANTER", T0.AddSeconds(70))));
 
         Assert.Equal(("ALI", 1, 1), (shown.DisplayName, shown.ItemCount, shown.LegendaryCount));
-        Assert.Equal(["Paslı Kılıç"], shown.RecentItems);
+        Assert.Equal(["PaslÄ± KÄ±lÄ±Ã§"], shown.RecentItems);
     }
 
     [Fact]
@@ -161,7 +201,7 @@ public class PersistentEconomyTests
         Say("ali", "!100", T0.AddSeconds(1));
 
         Assert.IsType<PlayerDeletionBlocked>(Assert.Single(_session.DeletePlayerData("ALI")));
-        Assert.NotNull(_store.FindUserIdByDisplayName("ALI"));
+        Assert.NotEmpty(_store.FindUserIdsByDisplayName("ALI"));
     }
 
     [Fact]

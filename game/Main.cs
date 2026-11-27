@@ -238,7 +238,11 @@ public partial class Main : Control
                     _panel.ShowNotice($"{blocked.DisplayName} şu an mezatta önde. Tur bitince tekrar dene.");
                     break;
                 case PlayerNotFound missing:
-                    _panel.ShowNotice($"\"{missing.DisplayName}\" adında kayıtlı oyuncu yok.");
+                    _panel.ShowNotice($"\"{missing.DisplayName}\" adında/ID'sinde kayıtlı oyuncu yok.");
+                    break;
+                case PlayerNameAmbiguous many:
+                    _panel.ShowNotice($"\"{many.DisplayName}\" adını {many.UserIds.Count} oyuncu kullanıyor. " +
+                                      $"Silmek için ID yaz: {string.Join(", ", many.UserIds)}");
                     break;
                 case AuctionCancelled c:
                     AddLog($"✖ Yayıncı {c.Item.Name} turunu iptal etti. Kimseden Altın kesilmedi.");

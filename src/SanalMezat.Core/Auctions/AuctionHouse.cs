@@ -20,10 +20,11 @@ public sealed class AuctionHouse
         return Current;
     }
 
-    public BidRejection PlaceBid(string userId, long amount, DateTimeOffset now) =>
+    /// <param name="pendingCredit">Altın the player is about to receive (e.g. daily bonus) but that is not stored yet.</param>
+    public BidRejection PlaceBid(string userId, long amount, DateTimeOffset now, long pendingCredit = 0) =>
         Current is null
             ? BidRejection.NotRunning
-            : Current.PlaceBid(userId, amount, _ledger.GetBalance(userId), now);
+            : Current.PlaceBid(userId, amount, _ledger.GetBalance(userId) + pendingCredit, now);
 
     public AuctionOutcome? Tick(DateTimeOffset now)
     {

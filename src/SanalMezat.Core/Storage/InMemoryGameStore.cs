@@ -22,8 +22,12 @@ public sealed class InMemoryGameStore : IGameStore
 
     public void SetDisplayName(string userId, string displayName) => PlayerFor(userId).DisplayName = displayName;
 
-    public string? FindUserIdByDisplayName(string displayName) =>
-        _players.FirstOrDefault(p => string.Equals(p.Value.DisplayName, displayName, StringComparison.OrdinalIgnoreCase)).Key;
+    public IReadOnlyList<string> FindUserIdsByDisplayName(string displayName) =>
+        _players.Where(p => string.Equals(p.Value.DisplayName, displayName, StringComparison.OrdinalIgnoreCase))
+            .Select(p => p.Key)
+            .ToList();
+
+    public bool PlayerExists(string userId) => _players.ContainsKey(userId) || _items.Any(i => i.UserId == userId);
 
     public DateOnly? GetLastDailyBonus(string userId) => _players.GetValueOrDefault(userId)?.LastDailyBonus;
 

@@ -143,12 +143,28 @@ public sealed class GameSession
         return [new BonusGranted(amount, _players.Count)];
     }
 
-    /// <summary>Deletes everything stored about a player (by the name shown on screen).</summary>
-    public IReadOnlyList<GameNotification> DeletePlayerData(string displayName)
+    /// <summary>
+    /// Deletes everything stored about a player. Accepts a user id, or a display name when that
+    /// name belongs to exactly one player (names are not unique, so ambiguity is reported instead).
+    /// </summary>
+    public IReadOnlyList<GameNotification> DeletePlayerData(string nameOrUserId)
     {
-        var userId = Store.FindUserIdByDisplayName(displayName);
-        if (userId is null)
-            return [new PlayerNotFound(displayName)];
+        string userId;
+        if (Store.PlayerExists(nameOrUserId))
+        {
+            userId = nameOrUserId;
+        }
+        else
+        {
+            var matches = Store.FindUserIdsByDisplayName(nameOrUserId);
+            if (matches.Count == 0)
+                return [new PlayerNotFound(nameOrUserId)];
+            if (matches.Count > 1)
+                return [new PlayerNameAmbiguous(nameOrUserId, matches)];
+            userId = matches[0];
+        }
+
+        var displayName = _displayNames.GetValueOrDefault(userId, nameOrUserId);
         if (Auctions.Current is { Status: AuctionStatus.Running, HighestBid: { } lead } && lead.UserId == userId)
             return [new PlayerDeletionBlocked(displayName)];
 
@@ -176,30 +192,29 @@ public sealed class GameSession
         if (!BidCommandParser.TryParse(text, out var amount))
             return [];
 
-        // Daily bonus is credited first so it can be used for this bid, and undone if the bid fails:
-        // only a real, accepted bid counts as playing today.
+        // The daily bonus counts towards this bid's affordability, but nothing is written
+        // until the bid is accepted: a rejected bid leaves no trace in the store.
         var today = _economy.DayOf(now);
-        var bonusDue = _economy.DailyBonus > 0 && Store.GetLastDailyBonus(userId) != today;
-        if (bonusDue)
-            Ledger.Credit(userId, _economy.DailyBonus);
+        var bonus = _economy.DailyBonus > 0 && Store.GetLastDailyBonus(userId) != today ? _economy.DailyBonus : 0;
 
         var endsBefore = Auctions.Current?.EndsAt;
-        var result = Auctions.PlaceBid(userId, amount, now);
+        var result = Auctions.PlaceBid(userId, amount, now, pendingCredit: bonus);
         if (result != BidRejection.None)
-        {
-            if (bonusDue)
-                Ledger.TryDebit(userId, _economy.DailyBonus);
             return [new BidRejected(userId, name, amount, result)];
-        }
 
         _players.Add(userId); // only accepted bids count as playing (bonus eligibility)
-        Store.SetDisplayName(userId, name);
         var notes = new List<GameNotification>(2);
-        if (bonusDue)
+        Store.InTransaction(() =>
         {
-            Store.SetLastDailyBonus(userId, today);
-            notes.Add(new DailyBonusGranted(userId, name, _economy.DailyBonus));
-        }
+            Store.SetDisplayName(userId, name);
+            if (bonus > 0)
+            {
+                Ledger.Credit(userId, bonus);
+                Store.SetLastDailyBonus(userId, today);
+            }
+        });
+        if (bonus > 0)
+            notes.Add(new DailyBonusGranted(userId, name, bonus));
 
         var endsAt = Auctions.Current!.EndsAt;
         notes.Add(new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore));

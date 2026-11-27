@@ -89,12 +89,23 @@ public abstract class GameStoreContractTests : IDisposable
     }
 
     [Fact]
-    public void Player_can_be_found_by_display_name()
+    public void Players_can_be_found_by_display_name_including_duplicates()
     {
         Store.SetDisplayName("u-1", "kartal34");
+        Store.SetDisplayName("u-2", "KARTAL34");
+        Store.SetDisplayName("u-3", "baska");
 
-        Assert.Equal("u-1", Store.FindUserIdByDisplayName("kartal34"));
-        Assert.Null(Store.FindUserIdByDisplayName("yok"));
+        Assert.Equal(["u-1", "u-2"], Store.FindUserIdsByDisplayName("kartal34").Order());
+        Assert.Empty(Store.FindUserIdsByDisplayName("yok"));
+    }
+
+    [Fact]
+    public void Player_existence_is_known_by_user_id()
+    {
+        Store.SetBalance("u-1", 10);
+
+        Assert.True(Store.PlayerExists("u-1"));
+        Assert.False(Store.PlayerExists("u-2"));
     }
 
     [Fact]
@@ -110,7 +121,7 @@ public abstract class GameStoreContractTests : IDisposable
         Assert.Null(Store.GetBalance("ali"));
         Assert.Null(Store.GetLastDailyBonus("ali"));
         Assert.Empty(Store.GetInventory("ali"));
-        Assert.Null(Store.FindUserIdByDisplayName("Ali"));
+        Assert.Empty(Store.FindUserIdsByDisplayName("Ali"));
         Assert.False(Store.DeletePlayer("ali"));
     }
 

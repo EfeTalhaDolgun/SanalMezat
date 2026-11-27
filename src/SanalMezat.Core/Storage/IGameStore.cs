@@ -17,7 +17,11 @@ public interface IGameStore
     void SetBalance(string userId, long balance);
 
     void SetDisplayName(string userId, string displayName);
-    string? FindUserIdByDisplayName(string displayName);
+
+    /// <summary>Display names are not unique, so every matching user id is returned.</summary>
+    IReadOnlyList<string> FindUserIdsByDisplayName(string displayName);
+
+    bool PlayerExists(string userId);
 
     DateOnly? GetLastDailyBonus(string userId);
     void SetLastDailyBonus(string userId, DateOnly day);
