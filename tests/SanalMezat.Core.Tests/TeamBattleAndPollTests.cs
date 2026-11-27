@@ -204,4 +204,12 @@ public class TeamBattleAndPollTests
         Assert.Empty(_session.OpenPoll([Item(3), Item(4)], T0.AddSeconds(1), TimeSpan.FromSeconds(20)));
         Assert.True(_session.IsPollOpen);
     }
+
+    [Fact]
+    public void Every_poll_option_is_shown_on_stream_so_its_name_is_never_reused()
+    {
+        _session.OpenPoll([Item(1), Item(2), Item(3)], T0, TimeSpan.FromSeconds(20));
+
+        Assert.Equal(["Eşya 1", "Eşya 2", "Eşya 3"], _store.GetUsedItemNames().Order());
+    }
 }

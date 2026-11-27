@@ -156,6 +156,12 @@ public sealed class GameSession
         if (_poll is not null)
             return [];
         _poll = new Poll(options, now + duration);
+        // Every option is shown on stream, so none of these names may ever come back.
+        Store.InTransaction(() =>
+        {
+            foreach (var option in options)
+                Store.MarkItemNameUsed(option.Name);
+        });
         return [new PollOpened(options, _poll.EndsAt)];
     }
 
