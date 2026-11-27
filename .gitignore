@@ -483,5 +483,4 @@ $RECYCLE.BIN/
 # Godot
 .godot/
 *.translation
-export_presets.cfg
 builds/
