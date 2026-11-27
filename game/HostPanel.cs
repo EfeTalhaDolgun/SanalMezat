@@ -19,6 +19,9 @@ public partial class HostPanel : Window
     public event Action<AuctionMode>? NextModeChosen;
     public event Action<long>? BonusRequested;
     public event Action? PollRequested;
+
+    /// <summary>Any click or key press in the panel: proof that the host is at the computer.</summary>
+    public event Action? HostActivity;
     public event Action<string>? DeletePlayerRequested;
 
     // Test tools (stand in for TikTok until an integration exists)
@@ -58,6 +61,7 @@ public partial class HostPanel : Window
         _noticeLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         _noticeLabel.AddThemeColorOverride("font_color", new Color("ffcc33"));
         column.AddChild(_noticeLabel);
+        Button(column, "✋ Buradayım (otomatik duraklatmayı ertele)", () => ShowNotice(""));
 
         Section(column, "📢 Ekrana mesaj");
         var messageRow = Row(column);
@@ -123,6 +127,12 @@ public partial class HostPanel : Window
             crowd.Text = _crowdOn ? "Kalabalık: Açık" : "Kalabalık: Kapalı";
             CrowdToggled?.Invoke(_crowdOn);
         });
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton { Pressed: true } or InputEventKey { Pressed: true })
+            HostActivity?.Invoke();
     }
 
     /// <summary>Short message for the host only (never shown on stream).</summary>

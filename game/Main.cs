@@ -73,6 +73,9 @@ public partial class Main : Control
     private Label _captionLabel = null!;
     private Label _pollLabel = null!;
     private PollOpened? _openPoll;
+    private static readonly TimeSpan HostAwayTimeout = TimeSpan.FromMinutes(15);
+    private HostPresence _presence = null!;
+    private bool _autoPaused;
     private static readonly TimeSpan PollDuration = TimeSpan.FromSeconds(20);
 
     public override void _Ready()
@@ -94,6 +97,7 @@ public partial class Main : Control
         _source.EventReceived += e => _incoming.Enqueue(e); // may be raised off the main thread
         _ = _source.StartAsync();
 
+        _presence = new HostPresence(HostAwayTimeout, DateTimeOffset.UtcNow);
         CreateHostPanel();
         RefreshLeaderboard();
         PreviewNextItem(DateTimeOffset.UtcNow);
@@ -126,8 +130,26 @@ public partial class Main : Control
             StartNextAuction(now);
 
         _hostBox.Visible = now < _hostMessageUntil;
+        CheckHostPresence(now);
         SpeakNext(now);
         RefreshStatus(now);
+    }
+
+    /// <summary>The stream never runs unattended: no host activity for 15 minutes pauses the game.</summary>
+    private void CheckHostPresence(DateTimeOffset now)
+    {
+        if (_session.IsPaused)
+            return;
+        if (_presence.IsAway(now))
+        {
+            _autoPaused = true;
+            TogglePause();
+            _panel.ShowNotice("⏸ 15 dakikadır işlem yapılmadığı için oyun otomatik duraklatıldı. Dönünce \"Devam et\"e bas.");
+        }
+        else if (_presence.ShouldWarn(now))
+        {
+            _panel.ShowNotice("⚠ Birazdan otomatik duraklatılacak. Buradaysan \"Buradayım\"a bas.");
+        }
     }
 
     /// <summary>One line at a time, so the announcer's queue rules (collapse, bound) stay effective.</summary>
@@ -186,7 +208,14 @@ public partial class Main : Control
                 _speech.StopAll();
         };
         _panel.AnnouncerSkipRequested += () => _speech.StopAll();
-        _panel.PauseToggled += TogglePause;
+        _panel.HostActivity += () => _presence.Touch(DateTimeOffset.UtcNow);
+        _panel.PauseToggled += () =>
+        {
+            if (_autoPaused && _session.IsPaused)
+                _panel.ShowNotice("");
+            _autoPaused = false;
+            TogglePause();
+        };
         _panel.CancelRequested += () => Present(_session.CancelAuction());
         _panel.NextModeChosen += ChooseNextMode;
         _panel.BonusRequested += amount => Present(_session.GrantBonus(amount));
