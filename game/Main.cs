@@ -78,10 +78,24 @@ public partial class Main : Control
     private static readonly TimeSpan HostAwayTimeout = TimeSpan.FromMinutes(15);
     private HostPresence _presence = null!;
     private bool _autoPaused;
+    private static readonly TimeSpan ErrorNoticeInterval = TimeSpan.FromSeconds(10);
+    private DateTimeOffset _lastErrorShownAt = DateTimeOffset.MinValue;
     private static readonly TimeSpan PollDuration = TimeSpan.FromSeconds(20);
 
     public override void _Ready()
     {
+        // Errors on background threads (live event source) are logged too, never lost.
+        AppDomain.CurrentDomain.UnhandledException += (_, args) =>
+        {
+            if (args.ExceptionObject is Exception e)
+                LogError(e);
+        };
+        System.Threading.Tasks.TaskScheduler.UnobservedTaskException += (_, args) =>
+        {
+            LogError(args.Exception);
+            args.SetObserved();
+        };
+
         BuildUi();
         _speech = new GodotSpeechService();
 
@@ -143,7 +157,18 @@ public partial class Main : Control
 
     public override void _Process(double delta)
     {
-        var now = DateTimeOffset.UtcNow;
+        try
+        {
+            ProcessFrame(DateTimeOffset.UtcNow);
+        }
+        catch (Exception e)
+        {
+            OnUnexpectedError(e);
+        }
+    }
+
+    private void ProcessFrame(DateTimeOffset now)
+    {
 
         while (_incoming.TryDequeue(out var liveEvent))
             Present(_session.Handle(liveEvent, now));
@@ -153,6 +178,10 @@ public partial class Main : Control
         // The next round waits while viewers are still voting for its item.
         if (!_session.IsPollOpen && _intermission.IsDue(now))
             StartNextAuction(now);
+
+        // Self-heal: if an error cut a round change short, there is neither a round nor a preview.
+        if (!InIntermission && _session.Auctions.Current is not { Status: AuctionStatus.Running })
+            PreviewNextItem(now);
 
         _hostBox.Visible = now < _hostMessageUntil;
         CheckHostPresence(now);
@@ -181,6 +210,46 @@ public partial class Main : Control
         var panelWidth = Math.Min(560, usable.Size.X - gameWindow.Size.X - 3 * margin);
         _panel.Size = new Vector2I(panelWidth, gameHeight);
         _panel.Position = gameWindow.Position + new Vector2I(gameWindow.Size.X + margin, 0);
+    }
+
+    /// <summary>
+    /// The stream must not die on one bad frame: the error goes to hatalar.log, the game pauses
+    /// (so no round runs out unseen) and the host is told. Resuming stays manual.
+    /// </summary>
+    private void OnUnexpectedError(Exception e)
+    {
+        var now = DateTimeOffset.UtcNow;
+        LogError(e);
+        if (now - _lastErrorShownAt < ErrorNoticeInterval)
+            return; // a repeating error must not flood the panel
+        _lastErrorShownAt = now;
+        try
+        {
+            if (!_session.IsPaused)
+                TogglePause();
+            _panel.ShowNotice($"⚠ Beklenmeyen hata, oyun duraklatıldı: {e.Message}\n" +
+                              $"Ayrıntılar: {ErrorLogPath}. Sorun geçtiyse \"Devam et\"e bas.");
+        }
+        catch (Exception inner)
+        {
+            LogError(inner);
+        }
+    }
+
+    private static string ErrorLogPath => System.IO.Path.Combine(OS.GetUserDataDir(), "hatalar.log");
+
+    private static void LogError(Exception e)
+    {
+        GD.PushError(e.ToString());
+        try
+        {
+            System.IO.File.AppendAllText(ErrorLogPath,
+                $"[{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss zzz}] {e}{System.Environment.NewLine}{System.Environment.NewLine}");
+        }
+        catch
+        {
+            // Logging must never throw; Godot's own log still has the error.
+        }
     }
 
     /// <summary>The stream never runs unattended: no host activity for 15 minutes pauses the game.</summary>
@@ -410,6 +479,12 @@ public partial class Main : Control
                 case PlayerNameAmbiguous many:
                     _panel.ShowNotice($"\"{many.DisplayName}\" adını {many.UserIds.Count} oyuncu kullanıyor. " +
                                       $"Silmek için şunlardan birini yaz: {string.Join(", ", many.UserIds.Select(id => GameSession.UserIdPrefix + id))}");
+                    break;
+                case AuctionVoided v:
+                    AddLog($"⚠ Teknik bir sorun nedeniyle {v.Item.Name} turu geçersiz sayıldı. Kimseden Altın kesilmedi.");
+                    LogError(new InvalidOperationException($"Tur sonucu kaydedilemedi ({v.Item.Name}): {v.Reason}"));
+                    _panel.ShowNotice($"⚠ Tur sonucu kaydedilemedi, tur geçersiz sayıldı: {v.Reason}");
+                    PreviewNextItem(DateTimeOffset.UtcNow);
                     break;
                 case AuctionCancelled c:
                     AddLog($"✖ Yayıncı {c.Item.Name} turunu iptal etti. Kimseden Altın kesilmedi.");
