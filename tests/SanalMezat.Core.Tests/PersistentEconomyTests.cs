@@ -153,10 +153,31 @@ public class PersistentEconomyTests
         _session.Handle(new ChatMessageEvent("x2", "u-2", "kartal", "!150"), T0.AddSeconds(2));
         _session.Tick(T0.AddSeconds(60));
 
-        Assert.IsType<PlayerDataDeleted>(Assert.Single(_session.DeletePlayerData("u-1")));
+        Assert.IsType<PlayerDataDeleted>(Assert.Single(_session.DeletePlayerData("id:u-1")));
 
         Assert.Null(_store.GetBalance("u-1"));
         Assert.NotNull(_store.GetBalance("u-2"));
+    }
+
+    [Fact]
+    public void Plain_input_is_always_a_display_name_never_an_id()
+    {
+        // "u-2" is player A's id AND player B's display name: plain input means the name.
+        _session.StartAuction(Item, T0);
+        _session.Handle(new ChatMessageEvent("x1", "u-2", "ayse", "!100"), T0.AddSeconds(1));
+        _session.Handle(new ChatMessageEvent("x2", "u-9", "u-2", "!150"), T0.AddSeconds(2));
+        _session.Tick(T0.AddSeconds(60));
+
+        Assert.IsType<PlayerDataDeleted>(Assert.Single(_session.DeletePlayerData("u-2")));
+
+        Assert.NotNull(_store.GetBalance("u-2")); // ayse (id u-2) untouched
+        Assert.Null(_store.GetBalance("u-9"));    // the player named "u-2" was deleted
+    }
+
+    [Fact]
+    public void Unknown_id_reports_not_found()
+    {
+        Assert.IsType<PlayerNotFound>(Assert.Single(_session.DeletePlayerData("id:yok")));
     }
 
     [Fact]

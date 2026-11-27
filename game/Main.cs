@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
@@ -73,7 +74,7 @@ public partial class Main : Control
         // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
         var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
         _store = new SqliteGameStore(databasePath);
-        GD.Print($"Veritabanı: {databasePath}");
+        GD.Print($"VeritabanÄ±: {databasePath}");
 
         _ledger = new GoldLedger(startingBalance: 1000, _store);
         _session = new GameSession(new AuctionHouse(_ledger), Rules, LoadFilter(), new EconomyOptions(DailyBonus: 200));
@@ -124,7 +125,7 @@ public partial class Main : Control
     {
         _nextItem ??= _items.Next();
         ShowItem(_nextItem, _nextMode, upcoming: true);
-        _bidLabel.Text = "Teklifler birazdan açılıyor";
+        _bidLabel.Text = "Teklifler birazdan aÃ§Ä±lÄ±yor";
         _minimumLabel.Text = "";
         _nextAuctionAt = now + Intermission;
     }
@@ -155,7 +156,7 @@ public partial class Main : Control
         _panel.DeletePlayerRequested += name => Present(_session.DeletePlayerData(name));
         _panel.TestChatSubmitted += text =>
         {
-            AddLog($"💬 @{LocalUser}: {text}");
+            AddLog($"ğŸ’¬ @{LocalUser}: {text}");
             _source.InjectChat(LocalUser, text);
         };
         _panel.TestGiftRequested += () => _source.InjectGift(LocalUser, "Rose", 1);
@@ -184,7 +185,7 @@ public partial class Main : Control
     {
         _nextMode = mode;
         if (mode != AuctionMode.Normal)
-            AddLog($"📢 Yayıncı sıradaki tur için {AuctionModes.DisplayName(mode)} seçti!");
+            AddLog($"ğŸ“¢ YayÄ±ncÄ± sÄ±radaki tur iÃ§in {AuctionModes.DisplayName(mode)} seÃ§ti!");
         if (InIntermission && _nextItem is not null)
             ShowItem(_nextItem, _nextMode, upcoming: true);
     }
@@ -199,70 +200,70 @@ public partial class Main : Control
             {
                 case AuctionStarted s:
                     ShowItem(s.Item, s.Mode, upcoming: false);
-                    AddLog($"🔨 {AuctionModes.DisplayName(s.Mode)} açıldı: {s.Item.Name} ({RarityTable.DisplayName(s.Item.Rarity)})");
+                    AddLog($"ğŸ”¨ {AuctionModes.DisplayName(s.Mode)} aÃ§Ä±ldÄ±: {s.Item.Name} ({RarityTable.DisplayName(s.Item.Rarity)})");
                     break;
                 case BidAccepted b:
                     AddLog(b.Extended
-                        ? $"⏱ @{b.DisplayName} son saniyede {b.Amount} verdi! Süre uzadı."
-                        : $"💰 @{b.DisplayName}: {b.Amount} Altın");
+                        ? $"â± @{b.DisplayName} son saniyede {b.Amount} verdi! SÃ¼re uzadÄ±."
+                        : $"ğŸ’° @{b.DisplayName}: {b.Amount} AltÄ±n");
                     break;
                 case BidRejected r when r.UserId == LocalUser:
-                    AddLog($"✖ Teklifin geçersiz: {Describe(r.Reason)}");
+                    AddLog($"âœ– Teklifin geÃ§ersiz: {Describe(r.Reason)}");
                     break;
                 case GiftReceived g:
-                    AddLog($"🎁 @{g.DisplayName} {g.Count}x {g.GiftName} gönderdi, teşekkürler!");
+                    AddLog($"ğŸ @{g.DisplayName} {g.Count}x {g.GiftName} gÃ¶nderdi, teÅŸekkÃ¼rler!");
                     break;
                 case AuctionEnded e:
                     AddLog(e.Winner is { } w
-                        ? $"🏆 {e.Item.Name} → @{w.DisplayName} ({w.Amount} Altın) koleksiyonuna ekledi!"
-                        : $"— {e.Item.Name} için teklif gelmedi.");
+                        ? $"ğŸ† {e.Item.Name} â†’ @{w.DisplayName} ({w.Amount} AltÄ±n) koleksiyonuna ekledi!"
+                        : $"â€” {e.Item.Name} iÃ§in teklif gelmedi.");
                     RefreshLeaderboard();
                     PreviewNextItem(DateTimeOffset.UtcNow);
                     break;
                 case DailyBonusGranted d:
-                    AddLog($"☀ @{d.DisplayName} günün ilk teklifi için +{d.Amount} Altın aldı!");
+                    AddLog($"â˜€ @{d.DisplayName} gÃ¼nÃ¼n ilk teklifi iÃ§in +{d.Amount} AltÄ±n aldÄ±!");
                     break;
                 case BalanceShown bal:
-                    AddLog($"💼 @{bal.DisplayName}: {bal.Balance} Altın");
+                    AddLog($"ğŸ’¼ @{bal.DisplayName}: {bal.Balance} AltÄ±n");
                     break;
                 case InventoryShown inv:
                     AddLog(inv.ItemCount == 0
-                        ? $"🎒 @{inv.DisplayName} henüz eşya kazanmadı."
-                        : $"🎒 @{inv.DisplayName}: {inv.ItemCount} eşya ({inv.LegendaryCount} Efsanevi) · son: {string.Join(", ", inv.RecentItems)}");
+                        ? $"ğŸ’ @{inv.DisplayName} henÃ¼z eÅŸya kazanmadÄ±."
+                        : $"ğŸ’ @{inv.DisplayName}: {inv.ItemCount} eÅŸya ({inv.LegendaryCount} Efsanevi) Â· son: {string.Join(", ", inv.RecentItems)}");
                     break;
                 case PlayerDataDeleted del:
-                    AddLog($"🗑 {del.DisplayName} oyuncusunun verileri silindi.");
+                    AddLog($"ğŸ—‘ {del.DisplayName} oyuncusunun verileri silindi.");
                     RefreshLeaderboard();
                     break;
                 case PlayerDeletionBlocked blocked:
-                    _panel.ShowNotice($"{blocked.DisplayName} şu an mezatta önde. Tur bitince tekrar dene.");
+                    _panel.ShowNotice($"{blocked.DisplayName} ÅŸu an mezatta Ã¶nde. Tur bitince tekrar dene.");
                     break;
                 case PlayerNotFound missing:
-                    _panel.ShowNotice($"\"{missing.DisplayName}\" adında/ID'sinde kayıtlı oyuncu yok.");
+                    _panel.ShowNotice($"\"{missing.DisplayName}\" adÄ±nda/ID'sinde kayÄ±tlÄ± oyuncu yok.");
                     break;
                 case PlayerNameAmbiguous many:
-                    _panel.ShowNotice($"\"{many.DisplayName}\" adını {many.UserIds.Count} oyuncu kullanıyor. " +
-                                      $"Silmek için ID yaz: {string.Join(", ", many.UserIds)}");
+                    _panel.ShowNotice($"\"{many.DisplayName}\" adÄ±nÄ± {many.UserIds.Count} oyuncu kullanÄ±yor. " +
+                                      $"Silmek iÃ§in ÅŸunlardan birini yaz: {string.Join(", ", many.UserIds.Select(id => GameSession.UserIdPrefix + id))}");
                     break;
                 case AuctionCancelled c:
-                    AddLog($"✖ Yayıncı {c.Item.Name} turunu iptal etti. Kimseden Altın kesilmedi.");
+                    AddLog($"âœ– YayÄ±ncÄ± {c.Item.Name} turunu iptal etti. Kimseden AltÄ±n kesilmedi.");
                     PreviewNextItem(DateTimeOffset.UtcNow);
                     break;
                 case HostAnnouncement h:
-                    _hostLabel.Text = $"📢 Sunucu: {h.Text}";
+                    _hostLabel.Text = $"ğŸ“¢ Sunucu: {h.Text}";
                     _hostMessageUntil = DateTimeOffset.UtcNow + HostMessageDuration;
-                    AddLog($"📢 Sunucu: {h.Text}");
+                    AddLog($"ğŸ“¢ Sunucu: {h.Text}");
                     break;
                 case GamePaused:
-                    AddLog("⏸ Yayıncı oyunu duraklattı.");
+                    AddLog("â¸ YayÄ±ncÄ± oyunu duraklattÄ±.");
                     break;
                 case GameResumed:
-                    AddLog("▶ Yayıncı oyunu devam ettirdi.");
+                    AddLog("â–¶ YayÄ±ncÄ± oyunu devam ettirdi.");
                     break;
                 case BonusGranted bonus:
                     AddLog(bonus.PlayerCount > 0
-                        ? $"🎉 Yayıncı bonus verdi: teklif veren {bonus.PlayerCount} oyuncuya +{bonus.Amount} Altın!"
-                        : "🎉 Bonus için henüz teklif veren oyuncu yok.");
+                        ? $"ğŸ‰ YayÄ±ncÄ± bonus verdi: teklif veren {bonus.PlayerCount} oyuncuya +{bonus.Amount} AltÄ±n!"
+                        : "ğŸ‰ Bonus iÃ§in henÃ¼z teklif veren oyuncu yok.");
                     break;
             }
         }
@@ -272,8 +273,8 @@ public partial class Main : Control
     private void ShowItem(AuctionItem item, AuctionMode mode, bool upcoming)
     {
         var (price, duration) = AuctionModes.Shape(mode, item.StartingPrice, item.Duration);
-        _modeLabel.Text = (upcoming ? "SIRADAKİ · " : "") + AuctionModes.DisplayName(mode).ToUpperInvariant();
-        _rarityLabel.Text = $"{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} · başlangıç {price} Altın · {duration.TotalSeconds:0} sn";
+        _modeLabel.Text = (upcoming ? "SIRADAKÄ° Â· " : "") + AuctionModes.DisplayName(mode).ToUpperInvariant();
+        _rarityLabel.Text = $"{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} Â· baÅŸlangÄ±Ã§ {price} AltÄ±n Â· {duration.TotalSeconds:0} sn";
         _rarityLabel.AddThemeColorOverride("font_color", RarityColor(item.Rarity));
         _itemLabel.Text = item.Name;
         _storyLabel.Text = item.Story;
@@ -289,12 +290,12 @@ public partial class Main : Control
 
     private static string Describe(BidRejection reason) => reason switch
     {
-        BidRejection.BelowMinimum => "minimum teklifin altında",
-        BidRejection.InsufficientGold => "yeterli Altın yok",
-        BidRejection.Cooldown => "çok hızlı, biraz bekle",
-        BidRejection.AlreadyLeading => "zaten öndesin",
-        BidRejection.NotRunning => "şu an açık mezat yok",
-        BidRejection.Paused => "oyun duraklatıldı",
+        BidRejection.BelowMinimum => "minimum teklifin altÄ±nda",
+        BidRejection.InsufficientGold => "yeterli AltÄ±n yok",
+        BidRejection.Cooldown => "Ã§ok hÄ±zlÄ±, biraz bekle",
+        BidRejection.AlreadyLeading => "zaten Ã¶ndesin",
+        BidRejection.NotRunning => "ÅŸu an aÃ§Ä±k mezat yok",
+        BidRejection.Paused => "oyun duraklatÄ±ldÄ±",
         _ => reason.ToString(),
     };
 
@@ -306,38 +307,38 @@ public partial class Main : Control
         var running = auction is { Status: AuctionStatus.Running };
 
         _panel.SetStatus(
-            $"Durum: {(paused ? "⏸ DURAKLATILDI" : running ? "Mezat açık" : "Ara")} · " +
-            $"Sıradaki tur: {AuctionModes.DisplayName(_nextMode)} · Senin bakiyen: {_ledger.GetBalance(LocalUser)} Altın",
+            $"Durum: {(paused ? "â¸ DURAKLATILDI" : running ? "Mezat aÃ§Ä±k" : "Ara")} Â· " +
+            $"SÄ±radaki tur: {AuctionModes.DisplayName(_nextMode)} Â· Senin bakiyen: {_ledger.GetBalance(LocalUser)} AltÄ±n",
             paused);
 
         if (!running)
         {
             var effectiveNow = _pausedAt ?? now;
             _timerLabel.Text = _nextAuctionAt is { } next
-                ? $"Teklifler {Math.Max(0, (next - effectiveNow).TotalSeconds):0} sn içinde açılıyor"
+                ? $"Teklifler {Math.Max(0, (next - effectiveNow).TotalSeconds):0} sn iÃ§inde aÃ§Ä±lÄ±yor"
                 : "";
             return;
         }
 
         _source.SetMinimumNextBid(auction!.MinimumNextBid);
         _bidLabel.Text = auction.HighestBid is { } bid
-            ? $"En yüksek: {bid.Amount} Altın — @{_session.DisplayNameOf(bid.UserId)}"
-            : "Henüz teklif yok";
+            ? $"En yÃ¼ksek: {bid.Amount} AltÄ±n â€” @{_session.DisplayNameOf(bid.UserId)}"
+            : "HenÃ¼z teklif yok";
         var remaining = (paused ? auction.EndsAt - _pausedAt!.Value : auction.EndsAt - now).TotalSeconds;
-        _timerLabel.Text = $"Kalan süre: {Math.Max(0, remaining):0.0} sn";
-        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter";
+        _timerLabel.Text = $"Kalan sÃ¼re: {Math.Max(0, remaining):0.0} sn";
+        _minimumLabel.Text = $"Teklif vermek iÃ§in chat'e yaz: !{auction.MinimumNextBid}  Â·  !bakiye  Â·  !envanter";
     }
 
     /// <summary>Queries the store, so it runs only when the collection changes, not every frame.</summary>
     private void RefreshLeaderboard()
     {
         var top = _session.TopCollectors(LeaderboardSize);
-        var lines = new List<string> { "🏅 Koleksiyon liderleri" };
+        var lines = new List<string> { "ğŸ… Koleksiyon liderleri" };
         for (var i = 0; i < top.Count; i++)
-            lines.Add($"{i + 1}. @{top[i].DisplayName} — {top[i].ItemCount} eşya" +
+            lines.Add($"{i + 1}. @{top[i].DisplayName} â€” {top[i].ItemCount} eÅŸya" +
                       (top[i].LegendaryCount > 0 ? $" ({top[i].LegendaryCount} Efsanevi)" : ""));
         if (top.Count == 0)
-            lines.Add("Henüz kimse eşya kazanmadı.");
+            lines.Add("HenÃ¼z kimse eÅŸya kazanmadÄ±.");
         _leaderboardLabel.Text = string.Join("\n", lines);
     }
 
@@ -354,7 +355,7 @@ public partial class Main : Control
     {
         if (!FileAccess.FileExists(BlocklistPath))
         {
-            GD.PushWarning($"{BlocklistPath} bulunamadı; sadece link filtresi aktif.");
+            GD.PushWarning($"{BlocklistPath} bulunamadÄ±; sadece link filtresi aktif.");
             return ContentFilter.Empty;
         }
         var text = FileAccess.GetFileAsString(BlocklistPath);
@@ -374,7 +375,7 @@ public partial class Main : Control
         margin.AddChild(column);
 
         _pausedLabel = MakeLabel(column, 48);
-        _pausedLabel.Text = "⏸ Oyun kısa bir süreliğine duraklatıldı";
+        _pausedLabel.Text = "â¸ Oyun kÄ±sa bir sÃ¼reliÄŸine duraklatÄ±ldÄ±";
         _pausedLabel.AddThemeColorOverride("font_color", new Color("ffcc33"));
         _pausedLabel.Visible = false;
 
@@ -397,8 +398,8 @@ public partial class Main : Control
         _logLabel.VerticalAlignment = VerticalAlignment.Bottom;
 
         var footer = MakeLabel(column, 22);
-        footer.Text = "Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur. " +
-                      "TikTok hediyeleri oyun sonucunu etkilemez. Yayın gerçek bir yayıncı tarafından yönetilir ve AI oyun spikeri kullanılır.";
+        footer.Text = "Bu tamamen Ã¼cretsiz bir sanal koleksiyon oyunudur. Oyun iÃ§i AltÄ±n ve eÅŸyalarÄ±n parasal deÄŸeri yoktur. " +
+                      "TikTok hediyeleri oyun sonucunu etkilemez. YayÄ±n gerÃ§ek bir yayÄ±ncÄ± tarafÄ±ndan yÃ¶netilir ve AI oyun spikeri kullanÄ±lÄ±r.";
     }
 
     private static Label MakeLabel(Container parent, int fontSize)

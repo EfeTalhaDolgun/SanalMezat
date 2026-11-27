@@ -143,28 +143,33 @@ public sealed class GameSession
         return [new BonusGranted(amount, _players.Count)];
     }
 
+    public const string UserIdPrefix = "id:";
+
     /// <summary>
-    /// Deletes everything stored about a player. Accepts a user id, or a display name when that
-    /// name belongs to exactly one player (names are not unique, so ambiguity is reported instead).
+    /// Deletes everything stored about a player. Input is a display name (must match exactly one
+    /// player; names are not unique), or an explicit user id written as "id:&lt;userId&gt;".
+    /// The two are never mixed, so a viewer can't pick a name that equals someone else's id.
     /// </summary>
-    public IReadOnlyList<GameNotification> DeletePlayerData(string nameOrUserId)
+    public IReadOnlyList<GameNotification> DeletePlayerData(string input)
     {
         string userId;
-        if (Store.PlayerExists(nameOrUserId))
+        if (input.StartsWith(UserIdPrefix, StringComparison.OrdinalIgnoreCase))
         {
-            userId = nameOrUserId;
+            userId = input[UserIdPrefix.Length..].Trim();
+            if (!Store.PlayerExists(userId))
+                return [new PlayerNotFound(input)];
         }
         else
         {
-            var matches = Store.FindUserIdsByDisplayName(nameOrUserId);
+            var matches = Store.FindUserIdsByDisplayName(input);
             if (matches.Count == 0)
-                return [new PlayerNotFound(nameOrUserId)];
+                return [new PlayerNotFound(input)];
             if (matches.Count > 1)
-                return [new PlayerNameAmbiguous(nameOrUserId, matches)];
+                return [new PlayerNameAmbiguous(input, matches)];
             userId = matches[0];
         }
 
-        var displayName = _displayNames.GetValueOrDefault(userId, nameOrUserId);
+        var displayName = _displayNames.GetValueOrDefault(userId, input);
         if (Auctions.Current is { Status: AuctionStatus.Running, HighestBid: { } lead } && lead.UserId == userId)
             return [new PlayerDeletionBlocked(displayName)];
 
