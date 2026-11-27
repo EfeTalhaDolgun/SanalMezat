@@ -76,6 +76,8 @@ public partial class ItemCard : Control
             return;
 
         var (scale, offset, alpha, flash) = Intro();
+        // Drawn at CardSize, then fitted to the space the layout gives the card.
+        scale *= Mathf.Min(1f, Mathf.Min(Size.X, Size.Y) / (CardSize + 20));
         var centre = Size / 2 + offset;
         DrawSetTransform(centre, 0, Vector2.One * scale);
         var half = CardSize / 2;

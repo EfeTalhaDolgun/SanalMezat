@@ -619,13 +619,11 @@ public partial class Main : Control
     private void RefreshLeaderboard()
     {
         var top = _session.TopCollectors(LeaderboardSize);
-        var lines = new List<string> { "🏅 Koleksiyon liderleri" };
-        for (var i = 0; i < top.Count; i++)
-            lines.Add($"{i + 1}. @{top[i].DisplayName} — {top[i].ItemCount} eşya" +
-                      (top[i].LegendaryCount > 0 ? $" ({top[i].LegendaryCount} Efsanevi)" : ""));
-        if (top.Count == 0)
-            lines.Add("Henüz kimse eşya kazanmadı.");
-        _leaderboardLabel.Text = string.Join("\n", lines);
+        // One compact paragraph: the item card needs the screen space.
+        var ranks = top.Select((r, i) => $"{i + 1}. @{r.DisplayName} {r.ItemCount}" +
+                                         (r.LegendaryCount > 0 ? $" (★{r.LegendaryCount})" : ""));
+        _leaderboardLabel.Text = "🏅 Koleksiyon liderleri: " +
+                                 (top.Count == 0 ? "henüz kimse eşya kazanmadı." : string.Join("  ·  ", ranks));
     }
 
     private void AddLog(string line)
@@ -657,7 +655,7 @@ public partial class Main : Control
         AddChild(margin);
 
         var column = new VBoxContainer();
-        column.AddThemeConstantOverride("separation", 20);
+        column.AddThemeConstantOverride("separation", 10);
         margin.AddChild(column);
 
         _pausedLabel = MakeLabel(column, 48);
@@ -666,7 +664,7 @@ public partial class Main : Control
         _pausedLabel.Visible = false;
 
         _modeLabel = MakeLabel(column, 30);
-        _card = new ItemCard();
+        _card = new ItemCard { CustomMinimumSize = new Vector2(0, 480) };
         column.AddChild(_card);
         _rarityLabel = MakeLabel(column, 30);
         _itemLabel = MakeLabel(column, 64);
@@ -689,9 +687,15 @@ public partial class Main : Control
         _captionLabel.AddThemeColorOverride("font_color", new Color("a8e6ff"));
         _captionLabel.Visible = false;
 
-        _logLabel = MakeLabel(column, 30);
-        _logLabel.SizeFlagsVertical = SizeFlags.ExpandFill;
-        _logLabel.VerticalAlignment = VerticalAlignment.Bottom;
+        // The log takes whatever space is left and loses its oldest lines first, so the
+        // disclosure text below is never pushed off screen (leaderboard, poll, captions grow).
+        var logArea = new Control { ClipContents = true, SizeFlagsVertical = SizeFlags.ExpandFill };
+        column.AddChild(logArea);
+        _logLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, VerticalAlignment = VerticalAlignment.Bottom };
+        _logLabel.AddThemeFontSizeOverride("font_size", 30);
+        logArea.AddChild(_logLabel);
+        _logLabel.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomWide);
+        _logLabel.GrowVertical = GrowDirection.Begin;
 
         var footer = MakeLabel(column, 22);
         footer.Text = "Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur. " +
