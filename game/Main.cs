@@ -258,6 +258,16 @@ public partial class Main : Control
                 case DailyBonusGranted d:
                     AddLog($"☀ @{d.DisplayName} günün ilk teklifi için +{d.Amount} Altın aldı!");
                     break;
+                case QuestCompleted q:
+                    AddLog($"✅ @{q.DisplayName} günlük görevi tamamladı: {q.QuestTitle} (+{q.Reward} Altın)");
+                    break;
+                case AchievementUnlocked a:
+                    AddLog($"🏅 @{a.DisplayName} başarım kazandı: {a.Title} (+{a.Reward} Altın)");
+                    break;
+                case QuestStatusShown qs:
+                    AddLog($"📋 @{qs.DisplayName} görevleri: " + string.Join(" · ",
+                        qs.Quests.Select(x => $"{x.Title} {x.Progress}/{x.Target}{(x.Progress >= x.Target ? " ✓" : "")}")));
+                    break;
                 case BalanceShown bal:
                     AddLog($"💼 @{bal.DisplayName}: {bal.Balance} Altın");
                     break;
@@ -361,7 +371,7 @@ public partial class Main : Control
             : "Henüz teklif yok";
         var remaining = (paused ? auction.EndsAt - _pausedAt!.Value : auction.EndsAt - now).TotalSeconds;
         _timerLabel.Text = $"Kalan süre: {Math.Max(0, remaining):0.0} sn";
-        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter";
+        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter  ·  !gorevler";
     }
 
     /// <summary>Queries the store, so it runs only when the collection changes, not every frame.</summary>

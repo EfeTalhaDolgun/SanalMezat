@@ -15,6 +15,14 @@ public sealed class InMemoryGameStore : IGameStore
     private readonly Dictionary<string, Player> _players = new();
     private readonly List<OwnedItem> _items = new();
     private readonly Dictionary<string, string> _usedNames = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<(string UserId, string Scope, string Key)> _progress = new();
+
+    public bool AddProgressKey(string userId, string scope, string key) => _progress.Add((userId, scope, key));
+
+    public int CountProgressKeys(string userId, string scope) =>
+        _progress.Count(p => p.UserId == userId && p.Scope == scope);
+
+    public bool HasProgressKey(string userId, string scope, string key) => _progress.Contains((userId, scope, key));
 
     public long? GetBalance(string userId) => _players.GetValueOrDefault(userId)?.Balance;
 
@@ -57,8 +65,9 @@ public sealed class InMemoryGameStore : IGameStore
 
     public bool DeletePlayer(string userId)
     {
-        var removedItems = _items.RemoveAll(i => i.UserId == userId);
-        return _players.Remove(userId) || removedItems > 0;
+        var removed = _items.RemoveAll(i => i.UserId == userId);
+        removed += _progress.RemoveWhere(p => p.UserId == userId);
+        return _players.Remove(userId) || removed > 0;
     }
 
     public void InTransaction(Action action) => action();

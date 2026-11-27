@@ -34,7 +34,10 @@ public sealed class GameSession
         _rules = rules;
         _filter = filter ?? ContentFilter.Empty;
         _economy = economy ?? new EconomyOptions();
+        _progression = new Progression(auctions.Ledger, _economy);
     }
+
+    private readonly Progression _progression;
 
     public AuctionHouse Auctions { get; }
 
@@ -79,12 +82,17 @@ public sealed class GameSession
     public IReadOnlyList<GameNotification> Tick(DateTimeOffset now)
     {
         AuctionOutcome? outcome = null;
-        // Charging the winner and handing over the item happen together or not at all.
+        var rewards = new List<GameNotification>();
+        // Charging the winner, handing over the item and paying progression rewards
+        // happen together or not at all.
         Store.InTransaction(() =>
         {
             outcome = Auctions.Tick(now);
             if (outcome?.WinningBid is { } win)
+            {
                 Store.AddOwnedItem(new OwnedItem(win.UserId, _currentItem!, win.Amount, now));
+                rewards.AddRange(_progression.OnWin(win.UserId, DisplayNameOf(win.UserId), outcome.ItemId, now));
+            }
         });
         if (outcome is null)
             return [];
@@ -92,7 +100,7 @@ public sealed class GameSession
         var winner = outcome.WinningBid is { } bid
             ? new Winner(bid.UserId, DisplayNameOf(bid.UserId), bid.Amount)
             : null;
-        return [new AuctionEnded(_currentItem!, winner)];
+        return [new AuctionEnded(_currentItem!, winner), .. rewards];
     }
 
     public string DisplayNameOf(string userId) =>
@@ -192,6 +200,8 @@ public sealed class GameSession
                 return [new InventoryShown(userId, name, items.Count,
                     items.Count(i => i.Item.Rarity == Rarity.Legendary),
                     items.TakeLast(RecentItemsShown).Select(i => i.Item.Name).ToList())];
+            case "!gorevler":
+                return [new QuestStatusShown(userId, name, _progression.StatusFor(userId, now))];
         }
 
         if (!BidCommandParser.TryParse(text, out var amount))
@@ -208,7 +218,7 @@ public sealed class GameSession
             return [new BidRejected(userId, name, amount, result)];
 
         _players.Add(userId); // only accepted bids count as playing (bonus eligibility)
-        var notes = new List<GameNotification>(2);
+        var rewards = new List<GameNotification>();
         Store.InTransaction(() =>
         {
             Store.SetDisplayName(userId, name);
@@ -217,17 +227,22 @@ public sealed class GameSession
                 Ledger.Credit(userId, bonus);
                 Store.SetLastDailyBonus(userId, today);
             }
+            rewards.AddRange(_progression.OnBidAccepted(userId, name, Auctions.Current!.ItemId, now));
         });
+
+        var notes = new List<GameNotification>(3);
         if (bonus > 0)
             notes.Add(new DailyBonusGranted(userId, name, bonus));
-
         var endsAt = Auctions.Current!.EndsAt;
         notes.Add(new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore));
+        notes.AddRange(rewards);
         return notes;
     }
 
+    /// <summary>"!GÖREVLER", "!görevler" and "!gorevler" are the same command.</summary>
     private static string NormalizeCommand(string text) =>
-        text.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace('ı', 'i');
+        text.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))
+            .Replace('ı', 'i').Replace('ö', 'o').Replace('ü', 'u').Replace('ş', 's').Replace('ç', 'c').Replace('ğ', 'g');
 
     private bool MarkSeen(string eventId)
     {

@@ -43,7 +43,27 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
             name TEXT PRIMARY KEY COLLATE NOCASE
         );
         """,
+        """
+        CREATE TABLE progress_keys (
+            user_id TEXT NOT NULL,
+            scope   TEXT NOT NULL,
+            key     TEXT NOT NULL,
+            PRIMARY KEY (user_id, scope, key)
+        );
+        """,
     ];
+
+    public bool AddProgressKey(string userId, string scope, string key) =>
+        Execute("INSERT OR IGNORE INTO progress_keys (user_id, scope, key) VALUES ($u, $s, $k)",
+            ("$u", userId), ("$s", scope), ("$k", key)) == 1;
+
+    public int CountProgressKeys(string userId, string scope) =>
+        (int)Scalar<long>("SELECT COUNT(*) FROM progress_keys WHERE user_id = $u AND scope = $s",
+            ("$u", userId), ("$s", scope));
+
+    public bool HasProgressKey(string userId, string scope, string key) =>
+        Scalar<long>("SELECT EXISTS(SELECT 1 FROM progress_keys WHERE user_id = $u AND scope = $s AND key = $k)",
+            ("$u", userId), ("$s", scope), ("$k", key)) == 1;
 
     private readonly SqliteConnection _connection;
     private SqliteTransaction? _transaction;
@@ -177,6 +197,7 @@ public sealed class SqliteGameStore : IGameStore, IDisposable
         InTransaction(() =>
         {
             deleted += Execute("DELETE FROM owned_items WHERE user_id = $u", ("$u", userId));
+            deleted += Execute("DELETE FROM progress_keys WHERE user_id = $u", ("$u", userId));
             deleted += Execute("DELETE FROM players WHERE user_id = $u", ("$u", userId));
         });
         return deleted > 0;

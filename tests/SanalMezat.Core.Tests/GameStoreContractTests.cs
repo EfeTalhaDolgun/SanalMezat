@@ -126,6 +126,29 @@ public abstract class GameStoreContractTests : IDisposable
     }
 
     [Fact]
+    public void Progress_keys_are_unique_per_scope_and_counted()
+    {
+        Assert.True(Store.AddProgressKey("ali", "q:2026-11-27:join", "item-1"));
+        Assert.False(Store.AddProgressKey("ali", "q:2026-11-27:join", "item-1"));
+        Assert.True(Store.AddProgressKey("ali", "q:2026-11-27:join", "item-2"));
+        Assert.True(Store.AddProgressKey("ali", "q:2026-11-28:join", "item-1"));
+
+        Assert.Equal(2, Store.CountProgressKeys("ali", "q:2026-11-27:join"));
+        Assert.True(Store.HasProgressKey("ali", "q:2026-11-28:join", "item-1"));
+        Assert.Equal(0, Store.CountProgressKeys("ayse", "q:2026-11-27:join"));
+    }
+
+    [Fact]
+    public void Deleting_a_player_removes_progress()
+    {
+        Store.AddProgressKey("ali", "ach", "first-item");
+
+        Store.DeletePlayer("ali");
+
+        Assert.False(Store.HasProgressKey("ali", "ach", "first-item"));
+    }
+
+    [Fact]
     public void Transaction_commits_all_changes()
     {
         Store.InTransaction(() =>

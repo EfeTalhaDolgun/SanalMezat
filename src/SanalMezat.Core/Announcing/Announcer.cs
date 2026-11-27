@@ -54,6 +54,8 @@ public sealed partial class Announcer
             GamePaused => "Kısa bir ara veriyoruz.",
             GameResumed => "Devam ediyoruz!",
             BonusGranted { PlayerCount: > 0 } bonus => $"Bonus zamanı! Teklif veren {bonus.PlayerCount} oyuncuya {bonus.Amount} Altın!",
+            QuestCompleted q => $"{Speakable(q.DisplayName)} günlük görevi tamamladı: {q.QuestTitle}!",
+            AchievementUnlocked a => $"{Speakable(a.DisplayName)} yeni bir başarım kazandı: {a.Title}!",
             GiftReceived g => GiftLine(g, now),
             _ => null, // rejected bids, balances, inventories, host text (spoken via SayHost only)
         };

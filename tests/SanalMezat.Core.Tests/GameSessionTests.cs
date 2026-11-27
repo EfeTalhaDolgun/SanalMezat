@@ -1,4 +1,4 @@
-﻿using SanalMezat.Core.Auctions;
+using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
@@ -131,10 +131,19 @@ public class GameSessionTests
 
         var notes = _session.Tick(T0.AddSeconds(60));
 
-        var ended = Assert.IsType<AuctionEnded>(Assert.Single(notes));
+        var ended = Assert.IsType<AuctionEnded>(notes[0]);
         Assert.Equal(Item, ended.Item);
         Assert.Equal(new Winner("ali", "ALI", 300), ended.Winner);
-        Assert.Equal(700, _ledger.GetBalance("ali"));
+
+        // First win also pays the daily win quest and the first-item achievement (free Altın).
+        var rewards = notes.Skip(1).Sum(n => n switch
+        {
+            QuestCompleted q => q.Reward,
+            AchievementUnlocked a => a.Reward,
+            _ => 0,
+        });
+        Assert.Equal(1000 - 300 + rewards, _ledger.GetBalance("ali"));
+        Assert.Equal(250, rewards);
     }
 
     [Fact]

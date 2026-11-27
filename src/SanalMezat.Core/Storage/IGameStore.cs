@@ -33,6 +33,14 @@ public interface IGameStore
     IReadOnlyCollection<string> GetUsedItemNames();
     void MarkItemNameUsed(string name);
 
+    /// <summary>
+    /// Quest/achievement progress as unique keys per scope (e.g. scope "q:2026-11-27:join3",
+    /// key = auction id). Returns false if the key already existed.
+    /// </summary>
+    bool AddProgressKey(string userId, string scope, string key);
+    int CountProgressKeys(string userId, string scope);
+    bool HasProgressKey(string userId, string scope, string key);
+
     /// <summary>Removes everything stored about a player. Returns false if nothing was stored.</summary>
     bool DeletePlayer(string userId);
 

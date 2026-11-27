@@ -48,5 +48,14 @@ public sealed record DailyBonusGranted(string UserId, string DisplayName, long A
 
 public sealed record BalanceShown(string UserId, string DisplayName, long Balance) : GameNotification;
 
+// Free Altın from playing (never from likes, follows, chat or gifts)
+public sealed record QuestCompleted(string UserId, string DisplayName, string QuestTitle, long Reward) : GameNotification;
+
+public sealed record AchievementUnlocked(string UserId, string DisplayName, string Title, long Reward) : GameNotification;
+
+public sealed record QuestStatus(string Title, int Progress, int Target, long Reward);
+
+public sealed record QuestStatusShown(string UserId, string DisplayName, IReadOnlyList<QuestStatus> Quests) : GameNotification;
+
 public sealed record InventoryShown(string UserId, string DisplayName, int ItemCount, int LegendaryCount,
     IReadOnlyList<string> RecentItems) : GameNotification;
