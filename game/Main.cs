@@ -5,6 +5,7 @@ using Godot;
 using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
+using SanalMezat.Core.Items;
 using SanalMezat.Core.Live;
 using SanalMezat.Simulation;
 
@@ -20,10 +21,7 @@ public partial class Main : Control
     private const int MaxLogLines = 14;
     private static readonly TimeSpan Intermission = TimeSpan.FromSeconds(5);
 
-    // Placeholder until the procedural item generator (step 2).
-    private static readonly string[] PlaceholderItems =
-        ["Ejder Pulu", "Kayıp Pusula", "Yıldız Tozu Şişesi", "Paslı Kılıç", "Gece Feneri"];
-
+    // StartingPrice and Duration are overridden per item by its rarity.
     private static readonly AuctionRules Rules = new(
         StartingPrice: 100,
         MinIncrement: 50,
@@ -38,10 +36,13 @@ public partial class Main : Control
     private GoldLedger _ledger = null!;
     private GameSession _session = null!;
     private SimulatedLiveEventSource _source = null!;
-    private int _itemCounter;
+    private ItemGenerator _items = null!;
+    private AuctionItem? _nextItem;
     private DateTimeOffset? _nextAuctionAt;
 
+    private Label _rarityLabel = null!;
     private Label _itemLabel = null!;
+    private Label _storyLabel = null!;
     private Label _bidLabel = null!;
     private Label _timerLabel = null!;
     private Label _minimumLabel = null!;
@@ -56,13 +57,24 @@ public partial class Main : Control
 
         _ledger = new GoldLedger(startingBalance: 1000);
         _session = new GameSession(new AuctionHouse(_ledger), Rules);
+        _items = new ItemGenerator(seed: System.Environment.TickCount); // persisted names come in step 4
 
         _source = new SimulatedLiveEventSource(seed: System.Environment.TickCount, interval: TimeSpan.FromMilliseconds(1500));
         _source.CrowdEnabled = false; // start quiet so the local tester can bid
         _source.EventReceived += e => _incoming.Enqueue(e); // may be raised off the main thread
         _ = _source.StartAsync();
 
-        StartNextAuction(DateTimeOffset.UtcNow);
+        PreviewNextItem(DateTimeOffset.UtcNow);
+    }
+
+    /// <summary>Every item is shown in full before its bidding opens.</summary>
+    private void PreviewNextItem(DateTimeOffset now)
+    {
+        _nextItem = _items.Next();
+        ShowItem(_nextItem, prefix: "SIRADAKİ · ");
+        _bidLabel.Text = "Teklifler birazdan açılıyor";
+        _minimumLabel.Text = "";
+        _nextAuctionAt = now + Intermission;
     }
 
     public override void _ExitTree()
@@ -88,9 +100,27 @@ public partial class Main : Control
     private void StartNextAuction(DateTimeOffset now)
     {
         _nextAuctionAt = null;
-        var name = PlaceholderItems[_itemCounter % PlaceholderItems.Length];
-        Present(_session.StartAuction($"item-{_itemCounter++}", name, now));
+        var item = _nextItem!;
+        _nextItem = null;
+        Present(_session.StartAuction(item, now));
     }
+
+    /// <summary>Shows every property of an item (before bidding opens, and while it runs).</summary>
+    private void ShowItem(AuctionItem item, string prefix = "")
+    {
+        _rarityLabel.Text = $"{prefix}{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} · başlangıç {item.StartingPrice} Altın · {item.Duration.TotalSeconds:0} sn";
+        _rarityLabel.AddThemeColorOverride("font_color", RarityColor(item.Rarity));
+        _itemLabel.Text = item.Name;
+        _storyLabel.Text = item.Story;
+    }
+
+    private static Color RarityColor(Rarity rarity) => rarity switch
+    {
+        Rarity.Rare => new Color("4da3ff"),
+        Rarity.Epic => new Color("b46bff"),
+        Rarity.Legendary => new Color("ffb020"),
+        _ => new Color("c8c8c8"),
+    };
 
     private void Present(IReadOnlyList<GameNotification> notifications)
     {
@@ -99,8 +129,8 @@ public partial class Main : Control
             switch (note)
             {
                 case AuctionStarted s:
-                    _itemLabel.Text = s.ItemName;
-                    AddLog($"🔨 Yeni mezat: {s.ItemName} — başlangıç {s.StartingPrice} Altın");
+                    ShowItem(s.Item);
+                    AddLog($"🔨 Teklifler açıldı: {s.Item.Name} ({RarityTable.DisplayName(s.Item.Rarity)}) — başlangıç {s.Item.StartingPrice} Altın");
                     break;
                 case BidAccepted b:
                     AddLog(b.Extended
@@ -115,9 +145,9 @@ public partial class Main : Control
                     break;
                 case AuctionEnded e:
                     AddLog(e.Winner is { } w
-                        ? $"🏆 {e.ItemName} → @{w.DisplayName} ({w.Amount} Altın)"
-                        : $"— {e.ItemName} için teklif gelmedi.");
-                    _nextAuctionAt = DateTimeOffset.UtcNow + Intermission;
+                        ? $"🏆 {e.Item.Name} → @{w.DisplayName} ({w.Amount} Altın)"
+                        : $"— {e.Item.Name} için teklif gelmedi.");
+                    PreviewNextItem(DateTimeOffset.UtcNow);
                     break;
             }
         }
@@ -192,7 +222,9 @@ public partial class Main : Control
         column.AddThemeConstantOverride("separation", 20);
         margin.AddChild(column);
 
+        _rarityLabel = MakeLabel(column, 30);
         _itemLabel = MakeLabel(column, 64);
+        _storyLabel = MakeLabel(column, 30);
         _bidLabel = MakeLabel(column, 44);
         _timerLabel = MakeLabel(column, 44);
         _minimumLabel = MakeLabel(column, 36);

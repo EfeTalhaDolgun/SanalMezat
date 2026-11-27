@@ -1,5 +1,6 @@
 using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Commands;
+using SanalMezat.Core.Items;
 using SanalMezat.Core.Live;
 
 namespace SanalMezat.Core.Game;
@@ -16,7 +17,7 @@ public sealed class GameSession
     private readonly Dictionary<string, string> _displayNames = new();
     private readonly HashSet<string> _seenEventIds = new();
     private readonly Queue<string> _seenOrder = new();
-    private string _currentItemName = "";
+    private AuctionItem? _currentItem;
 
     public GameSession(AuctionHouse auctions, AuctionRules rules)
     {
@@ -26,11 +27,13 @@ public sealed class GameSession
 
     public AuctionHouse Auctions { get; }
 
-    public IReadOnlyList<GameNotification> StartAuction(string itemId, string itemName, DateTimeOffset now)
+    /// <summary>Opens bidding on an item; the item's rarity decides starting price and duration.</summary>
+    public IReadOnlyList<GameNotification> StartAuction(AuctionItem item, DateTimeOffset now)
     {
-        var auction = Auctions.Start(itemId, _rules, now);
-        _currentItemName = itemName;
-        return [new AuctionStarted(itemId, itemName, _rules.StartingPrice, auction.EndsAt)];
+        var rules = _rules with { StartingPrice = item.StartingPrice, Duration = item.Duration };
+        var auction = Auctions.Start(item.Id, rules, now);
+        _currentItem = item;
+        return [new AuctionStarted(item, auction.EndsAt)];
     }
 
     public IReadOnlyList<GameNotification> Handle(LiveEvent liveEvent, DateTimeOffset now)
@@ -57,7 +60,7 @@ public sealed class GameSession
         var winner = outcome.WinningBid is { } bid
             ? new Winner(bid.UserId, DisplayNameOf(bid.UserId), bid.Amount)
             : null;
-        return [new AuctionEnded(outcome.ItemId, _currentItemName, winner)];
+        return [new AuctionEnded(_currentItem!, winner)];
     }
 
     public string DisplayNameOf(string userId) =>
