@@ -42,7 +42,7 @@ public partial class HostPanel : Window
     public override void _Ready()
     {
         Title = "Sanal Mezat — Sunucu Paneli";
-        Size = new Vector2I(560, 960);
+        Size = new Vector2I(560, 760); // Main fits it to the screen
         CloseRequested += Hide; // F1 in the game window brings it back
 
         var margin = new MarginContainer();
@@ -51,9 +51,13 @@ public partial class HostPanel : Window
             margin.AddThemeConstantOverride($"margin_{side}", 16);
         AddChild(margin);
 
-        var column = new VBoxContainer();
+        // Scrollable, so every control stays reachable on small / scaled screens (e.g. 1366×768 laptops).
+        var scroll = new ScrollContainer { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        margin.AddChild(scroll);
+
+        var column = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         column.AddThemeConstantOverride("separation", 10);
-        margin.AddChild(column);
+        scroll.AddChild(column);
 
         _statusLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         column.AddChild(_statusLabel);

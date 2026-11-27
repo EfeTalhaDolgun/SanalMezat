@@ -135,6 +135,29 @@ public partial class Main : Control
         RefreshStatus(now);
     }
 
+    /// <summary>
+    /// Sizes both windows to the screen they open on: the 9:16 game window on the left, the host
+    /// panel next to it. The game still renders at 1080×1920 and scales, so OBS output is unchanged.
+    /// </summary>
+    private void FitWindowsToScreen()
+    {
+        var screen = DisplayServer.WindowGetCurrentScreen();
+        var usable = DisplayServer.ScreenGetUsableRect(screen);
+        if (usable.Size.Y < 300)
+            return; // headless or unknown screen
+
+        const int margin = 24;
+        const int titleBar = 40;
+        var gameHeight = Math.Min(960, usable.Size.Y - 2 * margin - titleBar);
+        var gameWindow = GetWindow();
+        gameWindow.Size = new Vector2I(gameHeight * 9 / 16, gameHeight);
+        gameWindow.Position = usable.Position + new Vector2I(margin, margin + titleBar);
+
+        var panelWidth = Math.Min(560, usable.Size.X - gameWindow.Size.X - 3 * margin);
+        _panel.Size = new Vector2I(panelWidth, gameHeight);
+        _panel.Position = gameWindow.Position + new Vector2I(gameWindow.Size.X + margin, 0);
+    }
+
     /// <summary>The stream never runs unattended: no host activity for 15 minutes pauses the game.</summary>
     private void CheckHostPresence(DateTimeOffset now)
     {
@@ -195,6 +218,7 @@ public partial class Main : Control
     {
         _panel = new HostPanel();
         AddChild(_panel);
+        FitWindowsToScreen();
         _panel.MessageSubmitted += (text, speak) =>
         {
             Present(_session.HostMessage(text));
