@@ -54,6 +54,21 @@ Oyun aynı anda yalnızca bir kez açılabilir; ikinci kopya "zaten açık" uyar
 | `!kirmizi` / `!mavi` | Takım savaşında takıma katıl (tur başına bir kez)                    |
 | `!oy 2`              | Ankette 2. seçeneğe oy ver                                           |
 
+## Eşya görselleri
+
+Her eşya kodla çizilir (hazır resim yok, telif riski yok). Şekli türünden (kılıç, muska, pusula…), rengi ve yüzeyi
+adındaki sıfattan gelir: "Mor" mor, "Buzdan" buz gibi parlak, "Alevli" ışıltılı, "Paslı" lekeli. Nadirlik kartın
+çerçevesini, ışığını, ışınlarını, parıltılarını ve giriş animasyonunu belirler (Efsanevi: ekran parlaması ve altın ışınlar).
+
+Önizleme (veritabanına dokunmaz):
+
+```powershell
+& "builds\windows\SanalMezat.exe" -- --galeri
+& "builds\windows\SanalMezat.exe" -- --kartlar
+```
+
+`--galeri` tüm eşya türlerini, `--kartlar` dört nadirliğin kartını gösterir.
+
 ## Oyun kuralları ve ekonomi
 
 - Kazananı her zaman **en yüksek geçerli teklif** belirler. Şans, çark, loot box, bahis veya rastgele ödül yoktur.
