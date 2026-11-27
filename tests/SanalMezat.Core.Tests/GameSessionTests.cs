@@ -1,0 +1,129 @@
+using SanalMezat.Core.Auctions;
+using SanalMezat.Core.Economy;
+using SanalMezat.Core.Game;
+using SanalMezat.Core.Live;
+
+namespace SanalMezat.Core.Tests;
+
+public class GameSessionTests
+{
+    private static readonly DateTimeOffset T0 = new(2026, 11, 27, 20, 0, 0, TimeSpan.Zero);
+
+    private static readonly AuctionRules Rules = new(100, 50, TimeSpan.FromSeconds(60),
+        TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(3));
+
+    private readonly GoldLedger _ledger = new(1000);
+    private readonly GameSession _session;
+    private int _nextId;
+
+    public GameSessionTests()
+    {
+        _session = new GameSession(new AuctionHouse(_ledger), Rules);
+    }
+
+    private ChatMessageEvent Chat(string user, string text) =>
+        new($"e{_nextId++}", user, user.ToUpperInvariant(), text);
+
+    [Fact]
+    public void Starting_an_auction_announces_item_and_price()
+    {
+        var notes = _session.StartAuction("item-1", "Ejder Pulu", T0);
+
+        var started = Assert.IsType<AuctionStarted>(Assert.Single(notes));
+        Assert.Equal("Ejder Pulu", started.ItemName);
+        Assert.Equal(100, started.StartingPrice);
+        Assert.Equal(T0.AddSeconds(60), started.EndsAt);
+    }
+
+    [Fact]
+    public void Bid_command_in_chat_is_accepted_with_display_name()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+
+        var notes = _session.Handle(Chat("ali", "!200"), T0.AddSeconds(1));
+
+        var accepted = Assert.IsType<BidAccepted>(Assert.Single(notes));
+        Assert.Equal(("ali", "ALI", 200L), (accepted.UserId, accepted.DisplayName, accepted.Amount));
+        Assert.False(accepted.Extended);
+    }
+
+    [Fact]
+    public void Late_bid_reports_extension()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+
+        var notes = _session.Handle(Chat("ali", "!200"), T0.AddSeconds(58));
+
+        var accepted = Assert.IsType<BidAccepted>(Assert.Single(notes));
+        Assert.True(accepted.Extended);
+        Assert.Equal(T0.AddSeconds(68), accepted.EndsAt);
+    }
+
+    [Fact]
+    public void Invalid_bid_is_reported_with_reason()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+
+        var notes = _session.Handle(Chat("ali", "!5000"), T0.AddSeconds(1));
+
+        var rejected = Assert.IsType<BidRejected>(Assert.Single(notes));
+        Assert.Equal(BidRejection.InsufficientGold, rejected.Reason);
+    }
+
+    [Fact]
+    public void Normal_chat_message_does_nothing()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+
+        Assert.Empty(_session.Handle(Chat("ali", "selam"), T0.AddSeconds(1)));
+        Assert.Equal(1000, _ledger.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Gift_only_produces_thanks_and_never_affects_economy()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+        _session.Handle(Chat("ayse", "!150"), T0.AddSeconds(1));
+
+        var notes = _session.Handle(new GiftEvent("g1", "ali", "ALI", "Rose", 5), T0.AddSeconds(2));
+
+        var gift = Assert.IsType<GiftReceived>(Assert.Single(notes));
+        Assert.Equal(("ALI", "Rose", 5), (gift.DisplayName, gift.GiftName, gift.Count));
+        Assert.Equal(1000, _ledger.GetBalance("ali"));
+        Assert.Equal("ayse", _session.Auctions.Current?.HighestBid?.UserId);
+    }
+
+    [Fact]
+    public void Duplicate_event_is_ignored()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+        var bid = new ChatMessageEvent("same-id", "ali", "ALI", "!200");
+
+        _session.Handle(bid, T0.AddSeconds(1));
+        var second = _session.Handle(bid with { Text = "!300" }, T0.AddSeconds(10));
+
+        Assert.Empty(second);
+        Assert.Equal(200, _session.Auctions.Current?.HighestBid?.Amount);
+    }
+
+    [Fact]
+    public void Tick_at_end_announces_winner_and_charges_them()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+        _session.Handle(Chat("ali", "!300"), T0.AddSeconds(1));
+
+        var notes = _session.Tick(T0.AddSeconds(60));
+
+        var ended = Assert.IsType<AuctionEnded>(Assert.Single(notes));
+        Assert.Equal("Ejder Pulu", ended.ItemName);
+        Assert.Equal(new Winner("ali", "ALI", 300), ended.Winner);
+        Assert.Equal(700, _ledger.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Tick_before_end_is_silent()
+    {
+        _session.StartAuction("item-1", "Ejder Pulu", T0);
+        Assert.Empty(_session.Tick(T0.AddSeconds(30)));
+    }
+}

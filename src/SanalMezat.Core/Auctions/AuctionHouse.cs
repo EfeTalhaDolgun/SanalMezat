@@ -1,0 +1,34 @@
+using SanalMezat.Core.Economy;
+
+namespace SanalMezat.Core.Auctions;
+
+/// <summary>Runs one auction at a time and charges only the winner.</summary>
+public sealed class AuctionHouse
+{
+    private readonly GoldLedger _ledger;
+
+    public AuctionHouse(GoldLedger ledger) => _ledger = ledger;
+
+    public Auction? Current { get; private set; }
+
+    public Auction Start(string itemId, AuctionRules rules, DateTimeOffset now)
+    {
+        Current?.Cancel();
+        Current = new Auction(itemId, rules, now);
+        return Current;
+    }
+
+    public BidRejection PlaceBid(string userId, long amount, DateTimeOffset now) =>
+        Current is null
+            ? BidRejection.NotRunning
+            : Current.PlaceBid(userId, amount, _ledger.GetBalance(userId), now);
+
+    public AuctionOutcome? Tick(DateTimeOffset now)
+    {
+        var outcome = Current?.Tick(now);
+        if (outcome?.WinningBid is { } win && !_ledger.TryDebit(win.UserId, win.Amount))
+            throw new InvalidOperationException(
+                $"Winner {win.UserId} can no longer cover {win.Amount} Altın.");
+        return outcome;
+    }
+}

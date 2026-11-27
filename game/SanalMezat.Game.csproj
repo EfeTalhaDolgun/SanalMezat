@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SanalMezat.Game</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\src\SanalMezat.Core\SanalMezat.Core.csproj" />
+    <ProjectReference Include="..\src\SanalMezat.Simulation\SanalMezat.Simulation.csproj" />
+  </ItemGroup>
+</Project>
