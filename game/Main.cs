@@ -24,7 +24,7 @@ public partial class Main : Control
     private const string LocalUser = "sen";
     private static readonly string LocalUserId = TestPlayers.IdFor(LocalUser);
     private const string BlocklistPath = "res://moderation/blocklist.txt";
-    private const int MaxLogLines = 12;
+    private const int MaxLogLines = 6; // the item card takes most of the screen
     private static readonly TimeSpan PreviewLength = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan HostMessageDuration = TimeSpan.FromSeconds(12);
 
@@ -62,6 +62,7 @@ public partial class Main : Control
     private DateTimeOffset _hostMessageUntil;
 
     private Label _modeLabel = null!;
+    private ItemCard _card = null!;
     private Label _rarityLabel = null!;
     private Label _itemLabel = null!;
     private Label _storyLabel = null!;
@@ -85,6 +86,18 @@ public partial class Main : Control
 
     public override void _Ready()
     {
+        // Artwork checks only (no database, no rounds): "-- --galeri" icons, "-- --kartlar" rarity cards.
+        if (OS.GetCmdlineUserArgs().Contains("--galeri"))
+        {
+            AddChild(new IconGallery());
+            return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--kartlar"))
+        {
+            AddChild(IconGallery.RarityCards());
+            return;
+        }
+
         // Errors on background threads (live event source) are logged too, never lost.
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
@@ -539,6 +552,7 @@ public partial class Main : Control
         _rarityLabel.Text = $"{RarityTable.DisplayName(item.Rarity).ToUpperInvariant()} · başlangıç {price} Altın · {duration.TotalSeconds:0} sn";
         _rarityLabel.AddThemeColorOverride("font_color", RarityColor(item.Rarity));
         _itemLabel.Text = item.Name;
+        _card.ShowItem(item);
         _storyLabel.Text = item.Story;
     }
 
@@ -652,6 +666,8 @@ public partial class Main : Control
         _pausedLabel.Visible = false;
 
         _modeLabel = MakeLabel(column, 30);
+        _card = new ItemCard();
+        column.AddChild(_card);
         _rarityLabel = MakeLabel(column, 30);
         _itemLabel = MakeLabel(column, 64);
         _storyLabel = MakeLabel(column, 30);
