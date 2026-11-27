@@ -15,6 +15,7 @@ public partial class HostPanel : Window
     public event Action? CancelRequested;
     public event Action<AuctionMode>? NextModeChosen;
     public event Action<long>? BonusRequested;
+    public event Action<string>? DeletePlayerRequested;
 
     // Test tools (stand in for TikTok until an integration exists)
     public event Action<string>? TestChatSubmitted;
@@ -22,6 +23,8 @@ public partial class HostPanel : Window
     public event Action<bool>? CrowdToggled;
 
     private Label _statusLabel = null!;
+    private Label _noticeLabel = null!;
+    private LineEdit _deleteInput = null!;
     private Button _pauseButton = null!;
     private LineEdit _messageInput = null!;
     private LineEdit _chatInput = null!;
@@ -30,7 +33,7 @@ public partial class HostPanel : Window
     public override void _Ready()
     {
         Title = "Sanal Mezat — Sunucu Paneli";
-        Size = new Vector2I(520, 760);
+        Size = new Vector2I(520, 860);
         CloseRequested += Hide; // F1 in the game window brings it back
 
         var margin = new MarginContainer();
@@ -45,6 +48,10 @@ public partial class HostPanel : Window
 
         _statusLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
         column.AddChild(_statusLabel);
+
+        _noticeLabel = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        _noticeLabel.AddThemeColorOverride("font_color", new Color("ffcc33"));
+        column.AddChild(_noticeLabel);
 
         Section(column, "📢 Ekrana mesaj");
         var messageRow = Row(column);
@@ -68,6 +75,18 @@ public partial class HostPanel : Window
         foreach (var amount in new long[] { 100, 200, 500 })
             Button(bonusRow, $"+{amount} Altın", () => BonusRequested?.Invoke(amount));
 
+        Section(column, "🗑 Oyuncu verisini sil (ekranda görünen adıyla)");
+        var deleteRow = Row(column);
+        _deleteInput = new LineEdit { PlaceholderText = "örn. kartal34", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        deleteRow.AddChild(_deleteInput);
+        Button(deleteRow, "Sil", () =>
+        {
+            if (string.IsNullOrWhiteSpace(_deleteInput.Text))
+                return;
+            DeletePlayerRequested?.Invoke(_deleteInput.Text.Trim().TrimStart('@'));
+            _deleteInput.Clear();
+        });
+
         Section(column, "🧪 Test araçları (TikTok bağlantısı yerine)");
         var chatRow = Row(column);
         _chatInput = new LineEdit { PlaceholderText = "\"sen\" olarak chat'e yaz (örn. !500)", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -85,6 +104,9 @@ public partial class HostPanel : Window
             CrowdToggled?.Invoke(_crowdOn);
         });
     }
+
+    /// <summary>Short message for the host only (never shown on stream).</summary>
+    public void ShowNotice(string text) => _noticeLabel.Text = text;
 
     public void SetStatus(string text, bool paused)
     {

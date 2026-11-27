@@ -8,6 +8,7 @@ using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
 using SanalMezat.Core.Live;
 using SanalMezat.Core.Moderation;
+using SanalMezat.Persistence;
 using SanalMezat.Simulation;
 
 namespace SanalMezat.Game;
@@ -36,6 +37,9 @@ public partial class Main : Control
     private readonly ConcurrentQueue<LiveEvent> _incoming = new();
     private readonly Queue<string> _log = new();
 
+    private const int LeaderboardSize = 5;
+
+    private SqliteGameStore _store = null!;
     private GoldLedger _ledger = null!;
     private GameSession _session = null!;
     private SimulatedLiveEventSource _source = null!;
@@ -57,6 +61,7 @@ public partial class Main : Control
     private Label _timerLabel = null!;
     private Label _minimumLabel = null!;
     private Label _logLabel = null!;
+    private Label _leaderboardLabel = null!;
     private PanelContainer _hostBox = null!;
     private Label _hostLabel = null!;
     private Label _pausedLabel = null!;
@@ -65,9 +70,14 @@ public partial class Main : Control
     {
         BuildUi();
 
-        _ledger = new GoldLedger(startingBalance: 1000);
-        _session = new GameSession(new AuctionHouse(_ledger), Rules, LoadFilter());
-        _items = new ItemGenerator(seed: System.Environment.TickCount); // persisted names come in step 4
+        // user:// = %APPDATA%\Godot\app_userdata\Sanal Mezat on Windows
+        var databasePath = System.IO.Path.Combine(OS.GetUserDataDir(), "sanalmezat.db");
+        _store = new SqliteGameStore(databasePath);
+        GD.Print($"Veritabanı: {databasePath}");
+
+        _ledger = new GoldLedger(startingBalance: 1000, _store);
+        _session = new GameSession(new AuctionHouse(_ledger), Rules, LoadFilter(), new EconomyOptions(DailyBonus: 200));
+        _items = new ItemGenerator(seed: System.Environment.TickCount, existingNames: _store.GetUsedItemNames());
 
         _source = new SimulatedLiveEventSource(seed: System.Environment.TickCount, interval: TimeSpan.FromMilliseconds(1500));
         _source.CrowdEnabled = false; // start quiet so the local tester can bid
@@ -75,12 +85,14 @@ public partial class Main : Control
         _ = _source.StartAsync();
 
         CreateHostPanel();
+        RefreshLeaderboard();
         PreviewNextItem(DateTimeOffset.UtcNow);
     }
 
     public override void _ExitTree()
     {
         _source.StopAsync().GetAwaiter().GetResult();
+        _store.Dispose();
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -140,6 +152,7 @@ public partial class Main : Control
         _panel.CancelRequested += () => Present(_session.CancelAuction());
         _panel.NextModeChosen += ChooseNextMode;
         _panel.BonusRequested += amount => Present(_session.GrantBonus(amount));
+        _panel.DeletePlayerRequested += name => Present(_session.DeletePlayerData(name));
         _panel.TestChatSubmitted += text =>
         {
             AddLog($"💬 @{LocalUser}: {text}");
@@ -201,9 +214,31 @@ public partial class Main : Control
                     break;
                 case AuctionEnded e:
                     AddLog(e.Winner is { } w
-                        ? $"🏆 {e.Item.Name} → @{w.DisplayName} ({w.Amount} Altın)"
+                        ? $"🏆 {e.Item.Name} → @{w.DisplayName} ({w.Amount} Altın) koleksiyonuna ekledi!"
                         : $"— {e.Item.Name} için teklif gelmedi.");
+                    RefreshLeaderboard();
                     PreviewNextItem(DateTimeOffset.UtcNow);
+                    break;
+                case DailyBonusGranted d:
+                    AddLog($"☀ @{d.DisplayName} günün ilk teklifi için +{d.Amount} Altın aldı!");
+                    break;
+                case BalanceShown bal:
+                    AddLog($"💼 @{bal.DisplayName}: {bal.Balance} Altın");
+                    break;
+                case InventoryShown inv:
+                    AddLog(inv.ItemCount == 0
+                        ? $"🎒 @{inv.DisplayName} henüz eşya kazanmadı."
+                        : $"🎒 @{inv.DisplayName}: {inv.ItemCount} eşya ({inv.LegendaryCount} Efsanevi) · son: {string.Join(", ", inv.RecentItems)}");
+                    break;
+                case PlayerDataDeleted del:
+                    AddLog($"🗑 {del.DisplayName} oyuncusunun verileri silindi.");
+                    RefreshLeaderboard();
+                    break;
+                case PlayerDeletionBlocked blocked:
+                    _panel.ShowNotice($"{blocked.DisplayName} şu an mezatta önde. Tur bitince tekrar dene.");
+                    break;
+                case PlayerNotFound missing:
+                    _panel.ShowNotice($"\"{missing.DisplayName}\" adında kayıtlı oyuncu yok.");
                     break;
                 case AuctionCancelled c:
                     AddLog($"✖ Yayıncı {c.Item.Name} turunu iptal etti. Kimseden Altın kesilmedi.");
@@ -286,7 +321,20 @@ public partial class Main : Control
             : "Henüz teklif yok";
         var remaining = (paused ? auction.EndsAt - _pausedAt!.Value : auction.EndsAt - now).TotalSeconds;
         _timerLabel.Text = $"Kalan süre: {Math.Max(0, remaining):0.0} sn";
-        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}";
+        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter";
+    }
+
+    /// <summary>Queries the store, so it runs only when the collection changes, not every frame.</summary>
+    private void RefreshLeaderboard()
+    {
+        var top = _session.TopCollectors(LeaderboardSize);
+        var lines = new List<string> { "🏅 Koleksiyon liderleri" };
+        for (var i = 0; i < top.Count; i++)
+            lines.Add($"{i + 1}. @{top[i].DisplayName} — {top[i].ItemCount} eşya" +
+                      (top[i].LegendaryCount > 0 ? $" ({top[i].LegendaryCount} Efsanevi)" : ""));
+        if (top.Count == 0)
+            lines.Add("Henüz kimse eşya kazanmadı.");
+        _leaderboardLabel.Text = string.Join("\n", lines);
     }
 
     private void AddLog(string line)
@@ -333,6 +381,8 @@ public partial class Main : Control
         _bidLabel = MakeLabel(column, 44);
         _timerLabel = MakeLabel(column, 44);
         _minimumLabel = MakeLabel(column, 36);
+
+        _leaderboardLabel = MakeLabel(column, 28);
 
         _hostBox = new PanelContainer { Visible = false };
         column.AddChild(_hostBox);

@@ -32,3 +32,18 @@ public sealed record GameResumed(DateTimeOffset? EndsAt) : GameNotification;
 public sealed record AuctionCancelled(AuctionItem Item) : GameNotification;
 
 public sealed record BonusGranted(long Amount, int PlayerCount) : GameNotification;
+
+public sealed record PlayerDataDeleted(string DisplayName) : GameNotification;
+
+/// <summary>The player leads the running round; delete after it ends so the win isn't re-recorded.</summary>
+public sealed record PlayerDeletionBlocked(string DisplayName) : GameNotification;
+
+public sealed record PlayerNotFound(string DisplayName) : GameNotification;
+
+// Economy / viewer commands
+public sealed record DailyBonusGranted(string UserId, string DisplayName, long Amount) : GameNotification;
+
+public sealed record BalanceShown(string UserId, string DisplayName, long Balance) : GameNotification;
+
+public sealed record InventoryShown(string UserId, string DisplayName, int ItemCount, int LegendaryCount,
+    IReadOnlyList<string> RecentItems) : GameNotification;

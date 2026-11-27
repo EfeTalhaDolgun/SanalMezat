@@ -1,27 +1,31 @@
+using SanalMezat.Core.Storage;
+
 namespace SanalMezat.Core.Economy;
 
 /// <summary>
 /// Free in-game Altın balances. Altın cannot be bought, cashed out or transferred between players.
+/// New players start with <c>startingBalance</c>; balances live in the <see cref="IGameStore"/>.
 /// </summary>
 public sealed class GoldLedger
 {
     private readonly long _startingBalance;
-    private readonly Dictionary<string, long> _balances = new();
 
-    public GoldLedger(long startingBalance)
+    public GoldLedger(long startingBalance, IGameStore? store = null)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(startingBalance);
         _startingBalance = startingBalance;
+        Store = store ?? new InMemoryGameStore();
     }
 
-    public long GetBalance(string userId) =>
-        _balances.TryGetValue(userId, out var balance) ? balance : _startingBalance;
+    public IGameStore Store { get; }
+
+    public long GetBalance(string userId) => Store.GetBalance(userId) ?? _startingBalance;
 
     /// <summary>Adds free Altın (bonuses, quests). Never called in response to gifts.</summary>
     public void Credit(string userId, long amount)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
-        _balances[userId] = GetBalance(userId) + amount;
+        Store.SetBalance(userId, GetBalance(userId) + amount);
     }
 
     public bool TryDebit(string userId, long amount)
@@ -31,7 +35,7 @@ public sealed class GoldLedger
         if (balance < amount)
             return false;
 
-        _balances[userId] = balance - amount;
+        Store.SetBalance(userId, balance - amount);
         return true;
     }
 }

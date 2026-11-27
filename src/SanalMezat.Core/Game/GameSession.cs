@@ -1,5 +1,7 @@
 using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Commands;
+using SanalMezat.Core.Economy;
+using SanalMezat.Core.Storage;
 using SanalMezat.Core.Items;
 using SanalMezat.Core.Live;
 using SanalMezat.Core.Moderation;
@@ -14,22 +16,33 @@ public sealed class GameSession
 {
     private const int DedupeCapacity = 2048;
 
+    private const int RecentItemsShown = 3;
+
     private readonly AuctionRules _rules;
     private readonly ContentFilter _filter;
+    private readonly EconomyOptions _economy;
     private readonly Dictionary<string, string> _displayNames = new();
     private readonly HashSet<string> _players = new();
     private readonly HashSet<string> _seenEventIds = new();
     private readonly Queue<string> _seenOrder = new();
     private AuctionItem? _currentItem;
 
-    public GameSession(AuctionHouse auctions, AuctionRules rules, ContentFilter? filter = null)
+    public GameSession(AuctionHouse auctions, AuctionRules rules, ContentFilter? filter = null,
+        EconomyOptions? economy = null)
     {
         Auctions = auctions;
         _rules = rules;
         _filter = filter ?? ContentFilter.Empty;
+        _economy = economy ?? new EconomyOptions();
     }
 
     public AuctionHouse Auctions { get; }
+
+    private GoldLedger Ledger => Auctions.Ledger;
+
+    private IGameStore Store => Auctions.Ledger.Store;
+
+    public IReadOnlyList<CollectorRank> TopCollectors(int count) => Store.GetTopCollectors(count);
 
     public bool IsPaused { get; private set; }
 
@@ -41,6 +54,7 @@ public sealed class GameSession
         var rules = _rules with { StartingPrice = price, Duration = duration };
         var auction = Auctions.Start(item.Id, rules, now);
         _currentItem = item;
+        Store.MarkItemNameUsed(item.Name);
         if (IsPaused)
             auction.Pause(now);
         return [new AuctionStarted(item, auction.EndsAt, mode)];
@@ -64,7 +78,14 @@ public sealed class GameSession
 
     public IReadOnlyList<GameNotification> Tick(DateTimeOffset now)
     {
-        var outcome = Auctions.Tick(now);
+        AuctionOutcome? outcome = null;
+        // Charging the winner and handing over the item happen together or not at all.
+        Store.InTransaction(() =>
+        {
+            outcome = Auctions.Tick(now);
+            if (outcome?.WinningBid is { } win)
+                Store.AddOwnedItem(new OwnedItem(win.UserId, _currentItem!, win.Amount, now));
+        });
         if (outcome is null)
             return [];
 
@@ -114,27 +135,79 @@ public sealed class GameSession
     /// <summary>Free, public bonus: every player who has bid this session gets the same amount.</summary>
     public IReadOnlyList<GameNotification> GrantBonus(long amount)
     {
-        foreach (var player in _players)
-            Auctions.Ledger.Credit(player, amount);
+        Store.InTransaction(() =>
+        {
+            foreach (var player in _players)
+                Ledger.Credit(player, amount);
+        });
         return [new BonusGranted(amount, _players.Count)];
+    }
+
+    /// <summary>Deletes everything stored about a player (by the name shown on screen).</summary>
+    public IReadOnlyList<GameNotification> DeletePlayerData(string displayName)
+    {
+        var userId = Store.FindUserIdByDisplayName(displayName);
+        if (userId is null)
+            return [new PlayerNotFound(displayName)];
+        if (Auctions.Current is { Status: AuctionStatus.Running, HighestBid: { } lead } && lead.UserId == userId)
+            return [new PlayerDeletionBlocked(displayName)];
+
+        Store.DeletePlayer(userId);
+        _players.Remove(userId);
+        _displayNames.Remove(userId);
+        return [new PlayerDataDeleted(displayName)];
     }
 
     // ---- Internals ----------------------------------------------------------------
 
     private IReadOnlyList<GameNotification> HandleChat(string userId, string name, string text, DateTimeOffset now)
     {
+        switch (NormalizeCommand(text))
+        {
+            case "!bakiye":
+                return [new BalanceShown(userId, name, Ledger.GetBalance(userId))];
+            case "!envanter":
+                var items = Store.GetInventory(userId);
+                return [new InventoryShown(userId, name, items.Count,
+                    items.Count(i => i.Item.Rarity == Rarity.Legendary),
+                    items.TakeLast(RecentItemsShown).Select(i => i.Item.Name).ToList())];
+        }
+
         if (!BidCommandParser.TryParse(text, out var amount))
             return [];
+
+        // Daily bonus is credited first so it can be used for this bid, and undone if the bid fails:
+        // only a real, accepted bid counts as playing today.
+        var today = _economy.DayOf(now);
+        var bonusDue = _economy.DailyBonus > 0 && Store.GetLastDailyBonus(userId) != today;
+        if (bonusDue)
+            Ledger.Credit(userId, _economy.DailyBonus);
 
         var endsBefore = Auctions.Current?.EndsAt;
         var result = Auctions.PlaceBid(userId, amount, now);
         if (result != BidRejection.None)
+        {
+            if (bonusDue)
+                Ledger.TryDebit(userId, _economy.DailyBonus);
             return [new BidRejected(userId, name, amount, result)];
+        }
 
-        _players.Add(userId); // only real, accepted bids count as playing (bonus eligibility)
+        _players.Add(userId); // only accepted bids count as playing (bonus eligibility)
+        Store.SetDisplayName(userId, name);
+        var notes = new List<GameNotification>(2);
+        if (bonusDue)
+        {
+            Store.SetLastDailyBonus(userId, today);
+            notes.Add(new DailyBonusGranted(userId, name, _economy.DailyBonus));
+        }
+
         var endsAt = Auctions.Current!.EndsAt;
-        return [new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore)];
+        notes.Add(new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore));
+        return notes;
     }
+
+    private static string NormalizeCommand(string text) =>
+        text.Trim().ToLower(System.Globalization.CultureInfo.GetCultureInfo("tr-TR")).Replace('ı', 'i');
 
     private bool MarkSeen(string eventId)
     {

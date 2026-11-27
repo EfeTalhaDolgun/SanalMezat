@@ -8,5 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="..\src\SanalMezat.Core\SanalMezat.Core.csproj" />
     <ProjectReference Include="..\src\SanalMezat.Simulation\SanalMezat.Simulation.csproj" />
+    <ProjectReference Include="..\src\SanalMezat.Persistence\SanalMezat.Persistence.csproj" />
   </ItemGroup>
 </Project>

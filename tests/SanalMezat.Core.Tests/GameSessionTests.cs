@@ -16,13 +16,16 @@ public class GameSessionTests
     private static readonly AuctionItem Item = new("item-1", "Ejder Pulu", Rarity.Common,
         "Bir ejderin dökülen son pulu.", "scale", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
 
+    // These tests cover other behaviour; the daily bonus has its own tests.
+    private static readonly EconomyOptions NoDailyBonus = new(DailyBonus: 0);
+
     private readonly GoldLedger _ledger = new(1000);
     private readonly GameSession _session;
     private int _nextId;
 
     public GameSessionTests()
     {
-        _session = new GameSession(new AuctionHouse(_ledger), Rules);
+        _session = new GameSession(new AuctionHouse(_ledger), Rules, economy: NoDailyBonus);
     }
 
     private ChatMessageEvent Chat(string user, string text) =>

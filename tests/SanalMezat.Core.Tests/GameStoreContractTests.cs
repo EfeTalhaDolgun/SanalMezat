@@ -1,0 +1,180 @@
+using SanalMezat.Core.Items;
+using SanalMezat.Core.Storage;
+using SanalMezat.Persistence;
+
+namespace SanalMezat.Core.Tests;
+
+/// <summary>Every IGameStore implementation must pass these.</summary>
+public abstract class GameStoreContractTests : IDisposable
+{
+    private static readonly DateTimeOffset T0 = new(2026, 11, 27, 20, 0, 0, TimeSpan.Zero);
+
+    protected abstract IGameStore Store { get; }
+
+    public virtual void Dispose() { }
+
+    protected static OwnedItem Owned(string user, string name, Rarity rarity = Rarity.Common, long price = 100) =>
+        new(user, new AuctionItem(Guid.NewGuid().ToString("N"), name, rarity, "Hikâye.", "sword", 100, TimeSpan.FromSeconds(30)),
+            price, T0);
+
+    [Fact]
+    public void Unknown_player_has_no_balance()
+    {
+        Assert.Null(Store.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Balance_round_trips()
+    {
+        Store.SetBalance("ali", 750);
+        Assert.Equal(750, Store.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Setting_display_name_does_not_invent_a_balance()
+    {
+        Store.SetDisplayName("ali", "Ali");
+        Assert.Null(Store.GetBalance("ali"));
+    }
+
+    [Fact]
+    public void Daily_bonus_date_round_trips()
+    {
+        Assert.Null(Store.GetLastDailyBonus("ali"));
+        Store.SetLastDailyBonus("ali", new DateOnly(2026, 11, 27));
+        Assert.Equal(new DateOnly(2026, 11, 27), Store.GetLastDailyBonus("ali"));
+    }
+
+    [Fact]
+    public void Inventory_keeps_full_item_details_in_order()
+    {
+        Store.SetBalance("ali", 900);
+        var first = Owned("ali", "Paslı Kılıç");
+        var second = Owned("ali", "Kadim Taç «Buz Tacı»", Rarity.Legendary, price: 650);
+        Store.AddOwnedItem(first);
+        Store.AddOwnedItem(second);
+
+        Assert.Equal([first, second], Store.GetInventory("ali"));
+        Assert.Empty(Store.GetInventory("ayse"));
+    }
+
+    [Fact]
+    public void Top_collectors_rank_by_count_then_legendaries()
+    {
+        foreach (var (user, name) in new[] { ("ali", "Ali"), ("ayse", "Ayşe"), ("mert", "Mert") })
+        {
+            Store.SetBalance(user, 0);
+            Store.SetDisplayName(user, name);
+        }
+        Store.AddOwnedItem(Owned("ali", "A1"));
+        Store.AddOwnedItem(Owned("ali", "A2"));
+        Store.AddOwnedItem(Owned("ayse", "B1", Rarity.Legendary));
+        Store.AddOwnedItem(Owned("ayse", "B2"));
+        Store.AddOwnedItem(Owned("mert", "C1"));
+
+        var top = Store.GetTopCollectors(2);
+
+        Assert.Equal(
+            [new CollectorRank("ayse", "Ayşe", 2, 1), new CollectorRank("ali", "Ali", 2, 0)],
+            top);
+    }
+
+    [Fact]
+    public void Used_item_names_are_remembered_case_insensitively()
+    {
+        Store.MarkItemNameUsed("Paslı Kılıç");
+        Store.MarkItemNameUsed("Paslı Kılıç"); // idempotent
+
+        Assert.Equal(["Paslı Kılıç"], Store.GetUsedItemNames());
+    }
+
+    [Fact]
+    public void Player_can_be_found_by_display_name()
+    {
+        Store.SetDisplayName("u-1", "kartal34");
+
+        Assert.Equal("u-1", Store.FindUserIdByDisplayName("kartal34"));
+        Assert.Null(Store.FindUserIdByDisplayName("yok"));
+    }
+
+    [Fact]
+    public void Deleting_a_player_removes_all_their_data()
+    {
+        Store.SetBalance("ali", 500);
+        Store.SetDisplayName("ali", "Ali");
+        Store.SetLastDailyBonus("ali", new DateOnly(2026, 11, 27));
+        Store.AddOwnedItem(Owned("ali", "Paslı Kılıç"));
+
+        Assert.True(Store.DeletePlayer("ali"));
+
+        Assert.Null(Store.GetBalance("ali"));
+        Assert.Null(Store.GetLastDailyBonus("ali"));
+        Assert.Empty(Store.GetInventory("ali"));
+        Assert.Null(Store.FindUserIdByDisplayName("Ali"));
+        Assert.False(Store.DeletePlayer("ali"));
+    }
+
+    [Fact]
+    public void Transaction_commits_all_changes()
+    {
+        Store.InTransaction(() =>
+        {
+            Store.SetBalance("ali", 400);
+            Store.AddOwnedItem(Owned("ali", "Paslı Kılıç"));
+        });
+
+        Assert.Equal(400, Store.GetBalance("ali"));
+        Assert.Single(Store.GetInventory("ali"));
+    }
+}
+
+public sealed class InMemoryGameStoreTests : GameStoreContractTests
+{
+    protected override IGameStore Store { get; } = new InMemoryGameStore();
+}
+
+public sealed class SqliteGameStoreTests : GameStoreContractTests
+{
+    private readonly string _path = Path.Combine(Path.GetTempPath(), $"sanalmezat-test-{Guid.NewGuid():N}.db");
+    private SqliteGameStore _store;
+
+    public SqliteGameStoreTests() => _store = new SqliteGameStore(_path);
+
+    protected override IGameStore Store => _store;
+
+    public override void Dispose()
+    {
+        _store.Dispose();
+        Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+        File.Delete(_path);
+    }
+
+    [Fact]
+    public void Data_survives_reopening_the_database()
+    {
+        _store.SetBalance("ali", 321);
+        _store.AddOwnedItem(Owned("ali", "Paslı Kılıç"));
+        _store.MarkItemNameUsed("Paslı Kılıç");
+        _store.Dispose();
+
+        _store = new SqliteGameStore(_path);
+
+        Assert.Equal(321, _store.GetBalance("ali"));
+        Assert.Single(_store.GetInventory("ali"));
+        Assert.Contains("Paslı Kılıç", _store.GetUsedItemNames());
+    }
+
+    [Fact]
+    public void Failed_transaction_rolls_back_everything()
+    {
+        _store.SetBalance("ali", 1000);
+
+        Assert.Throws<InvalidOperationException>(() => _store.InTransaction(() =>
+        {
+            _store.SetBalance("ali", 400);
+            throw new InvalidOperationException("boom");
+        }));
+
+        Assert.Equal(1000, _store.GetBalance("ali"));
+    }
+}
