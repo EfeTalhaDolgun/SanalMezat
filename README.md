@@ -38,14 +38,14 @@ koleksiyonuna alır. Godot 4.7 (C#) ile Windows EXE olarak çalışır.
 | Sıradaki tur     | Mezat, Flash (15 sn), Boss (2× fiyat, 90 sn), Sürpriz, Takım Savaşı. Eşya her zaman önce gösterilir.                                 |
 | 🗳 Anket          | 3 aday eşya; izleyiciler `!oy 1/2/3` ile seçer (20 sn). Eşitlikte önceki seçenek kazanır.                                            |
 | Bonus            | Bu yayında teklif veren herkese aynı miktar ücretsiz Altın.                                                                          |
-| 🗑 Veri sil       | Ekrandaki adla ya da `id:KULLANICI_ID` ile oyuncunun tüm verisini siler. Aynı adı kullanan birden fazla kişi varsa ID'leri listeler. |
-| 🧪 Test araçları | "sen" olarak chat'e yazma, test hediyesi, sahte izleyici kalabalığı (TikTok bağlantısı yerine).                                      |
+| 🗑 Veri sil       | Ekrandaki adla ya da `id:KULLANICI_ID` ile oyuncunun tüm verisini siler (onay ister). Aynı adı kullanan birden fazla kişi varsa ID'leri listeler. |
+| 🧪 Test araçları | "sen" olarak chat'e yazma, test hediyesi, sahte izleyici kalabalığı (TikTok bağlantısı yerine). Test oyuncuları `test:` ID'siyle tutulur, her açılışta ve **🧹 Test verilerini temizle** ile silinir; gerçek izleyicilere dokunulmaz. |
 
 ## İzleyici komutları
 
 | Komut                | Açıklama                                                             |
 | -------------------- | -------------------------------------------------------------------- |
-| `!500`               | 500 Altın teklif ver (minimum artış ve kişi başı bekleme süresi var) |
+| `!500`               | 500 Altın teklif ver (minimum artış ve kişi başı bekleme süresi var). `!1.000`, `!1,000`, `!1000 altın` da geçerli |
 | `!bakiye`            | Altın bakiyesi                                                       |
 | `!envanter`          | Koleksiyon özeti                                                     |
 | `!gorevler`          | Günlük görev ilerlemesi                                              |
@@ -82,6 +82,14 @@ Ses yoksa spiker sessize geçer, altyazılar çalışmaya devam eder
 - Sadece **en az bir kabul edilmiş teklifi olan** oyuncular saklanır: görünen ad, Altın, günlük bonus tarihi,
   kazanılan eşyalar, görev/başarım ilerlemesi. Sadece sohbet eden izleyiciler kaydedilmez; anket oyları saklanmaz.
 - Panelden oyuncu bazında tam silme yapılabilir (oyuncu o an mezatta öndeyse tur bitene kadar bekletilir).
+- **Yedek:** her açılışta veritabanının bir kopyası `...\Sanal Mezat\yedekler\` klasörüne alınır (son 10 tutulur).
+  Geri yüklemek için oyunu kapatın ve istediğiniz yedeği `sanalmezat.db` adıyla üst klasöre kopyalayın.
+
+## Hata durumunda
+
+Beklenmeyen bir hata yayını düşürmez: ayrıntı `...\Sanal Mezat\hatalar.log` dosyasına yazılır, oyun duraklar ve
+panelde sebebi görünür; sorun geçince **Devam et**. Bir turun sonucu kaydedilemezse (ör. disk dolu) tur geçersiz
+sayılır, kimseden Altın kesilmez ve oyun sıradaki eşyayla devam eder.
 
 ## Moderasyon
 
