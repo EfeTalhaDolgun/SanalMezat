@@ -242,8 +242,11 @@ public sealed class GameSession
             return [new PlayerDeletionBlocked(displayName)];
 
         Store.DeletePlayer(userId);
+        // Forget every in-memory reference too, so no later payout (bonus, team win) recreates the row.
         _players.Remove(userId);
         _displayNames.Remove(userId);
+        _roundBidders.Remove(userId);
+        _teams.Remove(userId);
         return [new PlayerDataDeleted(displayName)];
     }
 

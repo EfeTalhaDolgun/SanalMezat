@@ -102,6 +102,22 @@ public class TeamBattleAndPollTests
     }
 
     [Fact]
+    public void Deleted_player_gets_no_team_bonus_and_is_not_recreated()
+    {
+        _session.StartAuction(Item(1), T0, AuctionMode.Team);
+        Say("ali", "!kirmizi", 1);
+        Say("ayse", "!kirmizi", 1);
+        Say("ayse", "!100", 2);
+        Say("ali", "!150", 3);   // ali leads, ayse is a red bidder
+        Assert.IsType<PlayerDataDeleted>(Assert.Single(_session.DeletePlayerData("ayse")));
+
+        var ended = Assert.Single(_session.Tick(T0.AddSeconds(120)).OfType<TeamBattleEnded>());
+
+        Assert.Equal(1, ended.RewardedPlayers);
+        Assert.False(_store.PlayerExists("ayse"));
+    }
+
+    [Fact]
     public void Teams_reset_for_the_next_round()
     {
         _session.StartAuction(Item(1), T0, AuctionMode.Team);
