@@ -28,9 +28,33 @@ public class ContentFilterTests
         Assert.False(_filter.IsClean(text));
 
     [Theory]
+    [InlineData("kоtu")]          // Cyrillic о
+    [InlineData("котu")] // Cyrillic к, о, т
+    [InlineData("ｋｏｔｕ")]             // fullwidth
+    [InlineData("kótù")]               // accents
+    public void Lookalike_characters_do_not_bypass_the_filter(string text) =>
+        Assert.False(_filter.IsClean(text));
+
+    [Fact]
+    public void Unknown_non_latin_letters_are_treated_as_unsafe()
+    {
+        Assert.False(_filter.IsClean("жжж")); // жжж: cannot be checked, so not shown
+    }
+
+    [Theory]
+    [InlineData("kartal 🦅")]
+    [InlineData("Gümüş Çağrı Öztürk")]
+    [InlineData("café")]
+    public void Emoji_turkish_and_accented_latin_names_stay_clean(string text) =>
+        Assert.True(_filter.IsClean(text));
+
+    [Theory]
     [InlineData("bak http://site.example")]
     [InlineData("www.site.example")]
     [InlineData("site.com")]
+    [InlineData("site．com")]
+    [InlineData("site。com")]
+    [InlineData("site . com")]
     public void Links_are_blocked(string text) => Assert.False(_filter.IsClean(text));
 
     [Fact]

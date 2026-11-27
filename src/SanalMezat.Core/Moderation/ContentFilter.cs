@@ -35,10 +35,13 @@ public sealed partial class ContentFilter
     {
         if (string.IsNullOrWhiteSpace(text))
             return true;
-        if (LinkPattern().IsMatch(text))
+        if (LinkPattern().IsMatch(LinkCandidate(text)))
             return false;
 
-        var normalized = Normalize(text);
+        var normalized = Normalize(text, out var hasUncheckableLetters);
+        if (hasUncheckableLetters)
+            return false; // letters we can't map to a-z can't be checked, so they are not shown
+
         foreach (var word in _blocked)
         {
             if (normalized.Contains(word, StringComparison.Ordinal))
@@ -51,14 +54,30 @@ public sealed partial class ContentFilter
     public string SafeDisplayName(string userId, string displayName) =>
         IsClean(displayName) ? displayName : $"izleyici-{StableHash(userId):x4}";
 
-    internal static string Normalize(string text)
+    internal static string Normalize(string text) => Normalize(text, out _);
+
+    /// <summary>
+    /// Lowercases (Turkish rules), decomposes (NFKD: fullwidth → ASCII, accents split off),
+    /// drops combining marks, folds leetspeak and Cyrillic/Greek look-alikes to a–z,
+    /// removes separators and collapses repeated letters.
+    /// </summary>
+    private static string Normalize(string text, out bool hasUncheckableLetters)
     {
-        var builder = new StringBuilder(text.Length);
-        foreach (var raw in text.ToLower(Turkish))
+        hasUncheckableLetters = false;
+        var decomposed = text.ToLower(Turkish).Normalize(NormalizationForm.FormKD);
+        var builder = new StringBuilder(decomposed.Length);
+
+        foreach (var raw in decomposed)
         {
-            var c = Fold(raw);
+            if (CharUnicodeInfo.GetUnicodeCategory(raw) == UnicodeCategory.NonSpacingMark)
+                continue; // "ş" = "s" + cedilla, "é" = "e" + acute
+            var c = Fold(char.ToLowerInvariant(raw));
             if (c is < 'a' or > 'z')
-                continue; // drops separators, digits that aren't leetspeak, punctuation
+            {
+                if (char.IsLetter(c))
+                    hasUncheckableLetters = true;
+                continue; // separators, emoji, punctuation, non-leet digits
+            }
             if (builder.Length > 0 && builder[^1] == c)
                 continue; // "koooootu" -> "kotu"
             builder.Append(c);
@@ -69,16 +88,55 @@ public sealed partial class ContentFilter
     private static char Fold(char c) => c switch
     {
         'ı' or '1' => 'i',
-        'ş' or '5' or '$' => 's',
-        'ğ' => 'g',
-        'ü' => 'u',
-        'ö' or '0' => 'o',
-        'ç' => 'c',
+        '5' or '$' => 's',
+        '0' => 'o',
         '3' => 'e',
         '4' or '@' => 'a',
         '7' => 't',
+        // Cyrillic look-alikes
+        'а' => 'a',
+        'в' => 'b',
+        'е' or 'ё' => 'e',
+        'к' => 'k',
+        'м' => 'm',
+        'н' => 'h',
+        'о' => 'o',
+        'р' => 'p',
+        'с' => 'c',
+        'т' => 't',
+        'у' => 'y',
+        'х' => 'x',
+        'і' => 'i',
+        'ј' => 'j',
+        'ѕ' => 's',
+        'ԁ' => 'd',
+        'ԛ' => 'q',
+        'ԝ' => 'w',
+        // Greek look-alikes
+        'α' => 'a',
+        'β' => 'b',
+        'ε' => 'e',
+        'ι' => 'i',
+        'κ' => 'k',
+        'ν' => 'v',
+        'ο' => 'o',
+        'ρ' => 'p',
+        'τ' => 't',
+        'υ' => 'u',
+        'χ' => 'x',
         _ => c,
     };
+
+    /// <summary>Folds dot look-alikes and spacing around dots so "site . com" / "site。com" are caught.</summary>
+    private static string LinkCandidate(string text)
+    {
+        var folded = text.Normalize(NormalizationForm.FormKC)
+            .Replace('。', '.').Replace('｡', '.').Replace('․', '.').Replace('·', '.');
+        return SpacedDot().Replace(folded, ".");
+    }
+
+    [GeneratedRegex(@"\s*\.\s*")]
+    private static partial Regex SpacedDot();
 
     private static ushort StableHash(string value)
     {

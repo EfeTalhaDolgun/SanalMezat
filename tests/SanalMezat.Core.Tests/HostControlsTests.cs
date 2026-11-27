@@ -90,6 +90,19 @@ public class HostControlsTests
     }
 
     [Fact]
+    public void Rejected_bids_do_not_qualify_for_bonus()
+    {
+        _session.StartAuction(Item, T0);
+        Bid("spammer", 1, 1);                     // below minimum
+        Bid("rich", 99999, 2);                    // insufficient gold
+
+        var bonus = Assert.IsType<BonusGranted>(Assert.Single(_session.GrantBonus(200)));
+
+        Assert.Equal(0, bonus.PlayerCount);
+        Assert.Equal(1000, _ledger.GetBalance("spammer"));
+    }
+
+    [Fact]
     public void Offensive_display_names_are_masked_in_notifications()
     {
         _session.StartAuction(Item, T0);

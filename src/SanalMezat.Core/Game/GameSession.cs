@@ -126,12 +126,12 @@ public sealed class GameSession
         if (!BidCommandParser.TryParse(text, out var amount))
             return [];
 
-        _players.Add(userId);
         var endsBefore = Auctions.Current?.EndsAt;
         var result = Auctions.PlaceBid(userId, amount, now);
         if (result != BidRejection.None)
             return [new BidRejected(userId, name, amount, result)];
 
+        _players.Add(userId); // only real, accepted bids count as playing (bonus eligibility)
         var endsAt = Auctions.Current!.EndsAt;
         return [new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore)];
     }
