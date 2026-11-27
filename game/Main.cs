@@ -24,7 +24,7 @@ public partial class Main : Control
     private const string LocalUser = "sen";
     private const string BlocklistPath = "res://moderation/blocklist.txt";
     private const int MaxLogLines = 12;
-    private static readonly TimeSpan Intermission = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan PreviewLength = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan HostMessageDuration = TimeSpan.FromSeconds(12);
 
     // StartingPrice and Duration are overridden per item by its rarity and the round mode.
@@ -54,7 +54,7 @@ public partial class Main : Control
     private AuctionItem? _nextItem;
     private AuctionMode _nextMode = AuctionMode.Normal;
     private AuctionMode _currentMode = AuctionMode.Normal;
-    private DateTimeOffset? _nextAuctionAt;
+    private readonly Intermission _intermission = new(PreviewLength);
     private DateTimeOffset? _pausedAt;
     private DateTimeOffset _hostMessageUntil;
 
@@ -126,7 +126,7 @@ public partial class Main : Control
         Present(_session.Tick(now));
 
         // The next round waits while viewers are still voting for its item.
-        if (_pausedAt is null && !_session.IsPollOpen && _nextAuctionAt is { } startAt && now >= startAt)
+        if (!_session.IsPollOpen && _intermission.IsDue(now))
             StartNextAuction(now);
 
         _hostBox.Visible = now < _hostMessageUntil;
@@ -197,20 +197,20 @@ public partial class Main : Control
         ShowItem(_nextItem, _nextMode, upcoming: true);
         _bidLabel.Text = "Teklifler birazdan açılıyor";
         _minimumLabel.Text = "";
-        _nextAuctionAt = now + Intermission;
+        _intermission.Begin(now);
     }
 
     private void StartNextAuction(DateTimeOffset now)
     {
         var item = _nextItem!;
         _nextItem = null;
-        _nextAuctionAt = null;
+        _intermission.End();
         _currentMode = _nextMode;
         _nextMode = AuctionMode.Normal;
         Present(_session.StartAuction(item, now, _currentMode));
     }
 
-    private bool InIntermission => _nextAuctionAt is not null;
+    private bool InIntermission => _intermission.IsWaiting;
 
     // ---- Host actions -----------------------------------------------------------
 
@@ -268,15 +268,14 @@ public partial class Main : Control
         var now = DateTimeOffset.UtcNow;
         if (_session.IsPaused)
         {
-            // Intermission countdown is frozen too.
-            if (_pausedAt is { } pausedAt && _nextAuctionAt is { } startAt)
-                _nextAuctionAt = startAt + (now - pausedAt);
+            _intermission.Resume(now); // the preview countdown is frozen too
             _pausedAt = null;
             Present(_session.Resume(now));
         }
         else
         {
             _pausedAt = now;
+            _intermission.Pause(now);
             Present(_session.Pause(now));
         }
     }
@@ -354,7 +353,11 @@ public partial class Main : Control
                     AddLog($"🗳 Oylama bitti ({string.Join(" / ", pc.Votes)} oy). Sıradaki eşya: {pc.Winner.Name}");
                     _nextItem = pc.Winner;
                     if (InIntermission)
+                    {
+                        // The winner replaces the previewed item, so it gets its full preview too.
                         ShowItem(_nextItem, _nextMode, upcoming: true);
+                        _intermission.ShowAgain(now);
+                    }
                     break;
                 case BalanceShown bal:
                     AddLog($"💼 @{bal.DisplayName}: {bal.Balance} Altın");
@@ -454,9 +457,8 @@ public partial class Main : Control
 
         if (!running)
         {
-            var effectiveNow = _pausedAt ?? now;
-            _timerLabel.Text = _nextAuctionAt is { } next
-                ? $"Teklifler {Math.Max(0, (next - effectiveNow).TotalSeconds):0} sn içinde açılıyor"
+            _timerLabel.Text = _intermission.IsWaiting
+                ? $"Teklifler {Math.Ceiling(_intermission.Remaining(now).TotalSeconds):0} sn içinde açılıyor"
                 : "";
             return;
         }
