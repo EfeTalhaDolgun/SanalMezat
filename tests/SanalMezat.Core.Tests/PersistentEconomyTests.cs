@@ -1,4 +1,4 @@
-﻿using SanalMezat.Core.Auctions;
+using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
@@ -9,14 +9,14 @@ namespace SanalMezat.Core.Tests;
 
 public class PersistentEconomyTests
 {
-    // 20:00 UTC = 23:00 in TÃ¼rkiye; one hour later it is the next Turkish day.
+    // 20:00 UTC = 23:00 in Türkiye; one hour later it is the next Turkish day.
     private static readonly DateTimeOffset T0 = new(2026, 11, 27, 20, 0, 0, TimeSpan.Zero);
 
     private static readonly AuctionRules Rules = new(100, 50, TimeSpan.FromSeconds(60),
         TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(3));
 
-    private static readonly AuctionItem Item = new("item-1", "PaslÄ± KÄ±lÄ±Ã§", Rarity.Legendary,
-        "HikÃ¢ye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
+    private static readonly AuctionItem Item = new("item-1", "Paslı Kılıç", Rarity.Legendary,
+        "Hikâye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
 
     private readonly InMemoryGameStore _store = new();
     private readonly GoldLedger _ledger;
@@ -59,7 +59,7 @@ public class PersistentEconomyTests
     public void Started_item_names_are_marked_used()
     {
         _session.StartAuction(Item, T0);
-        Assert.Contains("PaslÄ± KÄ±lÄ±Ã§", _store.GetUsedItemNames());
+        Assert.Contains("Paslı Kılıç", _store.GetUsedItemNames());
     }
 
     [Fact]
@@ -197,7 +197,7 @@ public class PersistentEconomyTests
         var shown = Assert.IsType<InventoryShown>(Assert.Single(Say("ali", "!ENVANTER", T0.AddSeconds(70))));
 
         Assert.Equal(("ALI", 1, 1), (shown.DisplayName, shown.ItemCount, shown.LegendaryCount));
-        Assert.Equal(["PaslÄ± KÄ±lÄ±Ã§"], shown.RecentItems);
+        Assert.Equal(["Paslı Kılıç"], shown.RecentItems);
     }
 
     [Fact]

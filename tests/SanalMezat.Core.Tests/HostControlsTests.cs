@@ -1,4 +1,4 @@
-﻿using SanalMezat.Core.Auctions;
+using SanalMezat.Core.Auctions;
 using SanalMezat.Core.Economy;
 using SanalMezat.Core.Game;
 using SanalMezat.Core.Items;
@@ -14,8 +14,8 @@ public class HostControlsTests
     private static readonly AuctionRules Rules = new(100, 50, TimeSpan.FromSeconds(60),
         TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(3));
 
-    private static readonly AuctionItem Item = new("item-1", "PaslÄ± KÄ±lÄ±Ã§", Rarity.Common,
-        "HikÃ¢ye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
+    private static readonly AuctionItem Item = new("item-1", "Paslı Kılıç", Rarity.Common,
+        "Hikâye.", "sword", StartingPrice: 100, Duration: TimeSpan.FromSeconds(60));
 
     // These tests cover other behaviour; the daily bonus has its own tests.
     private static readonly EconomyOptions NoDailyBonus = new(DailyBonus: 0);
@@ -35,8 +35,8 @@ public class HostControlsTests
     [Fact]
     public void Host_message_is_announced_as_host()
     {
-        var note = Assert.IsType<HostAnnouncement>(Assert.Single(_session.HostMessage("HoÅŸ geldiniz!")));
-        Assert.Equal("HoÅŸ geldiniz!", note.Text);
+        var note = Assert.IsType<HostAnnouncement>(Assert.Single(_session.HostMessage("Hoş geldiniz!")));
+        Assert.Equal("Hoş geldiniz!", note.Text);
     }
 
     [Fact]

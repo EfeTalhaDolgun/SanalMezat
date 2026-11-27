@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Godot;
 using SanalMezat.Core.Game;
 
@@ -32,7 +32,7 @@ public partial class HostPanel : Window
 
     public override void _Ready()
     {
-        Title = "Sanal Mezat â€” Sunucu Paneli";
+        Title = "Sanal Mezat — Sunucu Paneli";
         Size = new Vector2I(520, 860);
         CloseRequested += Hide; // F1 in the game window brings it back
 
@@ -53,31 +53,31 @@ public partial class HostPanel : Window
         _noticeLabel.AddThemeColorOverride("font_color", new Color("ffcc33"));
         column.AddChild(_noticeLabel);
 
-        Section(column, "ğŸ“¢ Ekrana mesaj");
+        Section(column, "📢 Ekrana mesaj");
         var messageRow = Row(column);
-        _messageInput = new LineEdit { PlaceholderText = "MesajÄ±nÄ± yaz + Enter", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _messageInput = new LineEdit { PlaceholderText = "Mesajını yaz + Enter", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _messageInput.TextSubmitted += SubmitMessage;
         messageRow.AddChild(_messageInput);
-        Button(messageRow, "GÃ¶ster", () => SubmitMessage(_messageInput.Text));
+        Button(messageRow, "Göster", () => SubmitMessage(_messageInput.Text));
 
-        Section(column, "Oyun akÄ±ÅŸÄ±");
+        Section(column, "Oyun akışı");
         var flowRow = Row(column);
-        _pauseButton = Button(flowRow, "â¸ Duraklat", () => PauseToggled?.Invoke());
-        Button(flowRow, "âœ– Turu iptal et", () => CancelRequested?.Invoke());
+        _pauseButton = Button(flowRow, "⏸ Duraklat", () => PauseToggled?.Invoke());
+        Button(flowRow, "✖ Turu iptal et", () => CancelRequested?.Invoke());
 
-        Section(column, "SÄ±radaki tur (Ã¶nce eÅŸya gÃ¶sterilir, sonra baÅŸlar)");
+        Section(column, "Sıradaki tur (önce eşya gösterilir, sonra başlar)");
         var modeRow = Row(column);
         foreach (var mode in Enum.GetValues<AuctionMode>())
             Button(modeRow, AuctionModes.DisplayName(mode), () => NextModeChosen?.Invoke(mode));
 
-        Section(column, "Herkese aÃ§Ä±k bonus (bu yayÄ±nda teklif veren herkese)");
+        Section(column, "Herkese açık bonus (bu yayında teklif veren herkese)");
         var bonusRow = Row(column);
         foreach (var amount in new long[] { 100, 200, 500 })
-            Button(bonusRow, $"+{amount} AltÄ±n", () => BonusRequested?.Invoke(amount));
+            Button(bonusRow, $"+{amount} Altın", () => BonusRequested?.Invoke(amount));
 
-        Section(column, "ğŸ—‘ Oyuncu verisini sil (ekranda gÃ¶rÃ¼nen adÄ±yla)");
+        Section(column, "🗑 Oyuncu verisini sil (ekranda görünen adıyla)");
         var deleteRow = Row(column);
-        _deleteInput = new LineEdit { PlaceholderText = "Ã¶rn. kartal34", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _deleteInput = new LineEdit { PlaceholderText = "örn. kartal34", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         deleteRow.AddChild(_deleteInput);
         Button(deleteRow, "Sil", () =>
         {
@@ -87,20 +87,20 @@ public partial class HostPanel : Window
             _deleteInput.Clear();
         });
 
-        Section(column, "ğŸ§ª Test araÃ§larÄ± (TikTok baÄŸlantÄ±sÄ± yerine)");
+        Section(column, "🧪 Test araçları (TikTok bağlantısı yerine)");
         var chatRow = Row(column);
-        _chatInput = new LineEdit { PlaceholderText = "\"sen\" olarak chat'e yaz (Ã¶rn. !500)", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        _chatInput = new LineEdit { PlaceholderText = "\"sen\" olarak chat'e yaz (örn. !500)", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _chatInput.TextSubmitted += SubmitChat;
         chatRow.AddChild(_chatInput);
-        Button(chatRow, "GÃ¶nder", () => SubmitChat(_chatInput.Text));
+        Button(chatRow, "Gönder", () => SubmitChat(_chatInput.Text));
 
         var testRow = Row(column);
         Button(testRow, "Test hediyesi", () => TestGiftRequested?.Invoke());
         Button crowd = null!;
-        crowd = Button(testRow, "KalabalÄ±k: KapalÄ±", () =>
+        crowd = Button(testRow, "Kalabalık: Kapalı", () =>
         {
             _crowdOn = !_crowdOn;
-            crowd.Text = _crowdOn ? "KalabalÄ±k: AÃ§Ä±k" : "KalabalÄ±k: KapalÄ±";
+            crowd.Text = _crowdOn ? "Kalabalık: Açık" : "Kalabalık: Kapalı";
             CrowdToggled?.Invoke(_crowdOn);
         });
     }
@@ -111,7 +111,7 @@ public partial class HostPanel : Window
     public void SetStatus(string text, bool paused)
     {
         _statusLabel.Text = text;
-        _pauseButton.Text = paused ? "â–¶ Devam et" : "â¸ Duraklat";
+        _pauseButton.Text = paused ? "▶ Devam et" : "⏸ Duraklat";
     }
 
     private void SubmitMessage(string text)
