@@ -35,6 +35,8 @@ public sealed partial class ContentFilter
     {
         if (string.IsNullOrWhiteSpace(text))
             return true;
+        if (HasInvalidText(text))
+            return false;
         if (LinkPattern().IsMatch(LinkCandidate(text)))
             return false;
 
@@ -64,35 +66,76 @@ public sealed partial class ContentFilter
     private static string Normalize(string text, out bool hasUncheckableLetters)
     {
         hasUncheckableLetters = false;
-        var decomposed = text.ToLower(Turkish).Normalize(NormalizationForm.FormKD);
-        var builder = new StringBuilder(decomposed.Length);
+        var builder = new StringBuilder(text.Length);
 
-        foreach (var raw in decomposed)
+        foreach (var c in Skeleton(text, out hasUncheckableLetters))
         {
-            if (CharUnicodeInfo.GetUnicodeCategory(raw) == UnicodeCategory.NonSpacingMark)
-                continue; // "ş" = "s" + cedilla, "é" = "e" + acute
-            var c = Fold(char.ToLowerInvariant(raw));
-            if (c is < 'a' or > 'z')
-            {
-                if (char.IsLetter(c))
-                    hasUncheckableLetters = true;
+            var folded = FoldLeet(c);
+            if (folded is < 'a' or > 'z')
                 continue; // separators, emoji, punctuation, non-leet digits
-            }
-            if (builder.Length > 0 && builder[^1] == c)
+            if (builder.Length > 0 && builder[^1] == folded)
                 continue; // "koooootu" -> "kotu"
-            builder.Append(c);
+            builder.Append(folded);
         }
         return builder.ToString();
     }
 
-    private static char Fold(char c) => c switch
+    /// <summary>
+    /// Turkish lowercase → NFKD (fullwidth/math letters → ASCII, accents split off) → marks dropped →
+    /// Cyrillic/Greek look-alikes folded to a–z. Works on runes so letters outside the BMP are seen.
+    /// Letters that can't be mapped to a–z are reported as uncheckable and left out.
+    /// </summary>
+    private static IEnumerable<char> Skeleton(string text, out bool hasUncheckableLetters)
     {
-        'ı' or '1' => 'i',
+        hasUncheckableLetters = false;
+        var output = new List<char>(text.Length);
+        foreach (var rune in text.ToLower(Turkish).Normalize(NormalizationForm.FormKD).EnumerateRunes())
+        {
+            if (Rune.GetUnicodeCategory(rune) == UnicodeCategory.NonSpacingMark)
+                continue; // "ş" = "s" + cedilla, "é" = "e" + acute
+            if (!rune.IsBmp)
+            {
+                if (Rune.IsLetter(rune))
+                    hasUncheckableLetters = true;
+                continue; // emoji and other symbols outside the BMP
+            }
+
+            var c = FoldLetter(char.ToLowerInvariant((char)rune.Value));
+            if (char.IsLetter(c) && c is < 'a' or > 'z')
+            {
+                hasUncheckableLetters = true;
+                continue;
+            }
+            output.Add(c);
+        }
+        return output;
+    }
+
+    /// <summary>True for unpaired surrogates (and U+FFFD): broken text is never shown.</summary>
+    private static bool HasInvalidText(string text)
+    {
+        foreach (var rune in text.EnumerateRunes())
+        {
+            if (rune == Rune.ReplacementChar)
+                return true;
+        }
+        return false;
+    }
+
+    private static char FoldLeet(char c) => c switch
+    {
+        '1' => 'i',
         '5' or '$' => 's',
         '0' => 'o',
         '3' => 'e',
         '4' or '@' => 'a',
         '7' => 't',
+        _ => c,
+    };
+
+    private static char FoldLetter(char c) => c switch
+    {
+        'ı' => 'i',
         // Cyrillic look-alikes
         'а' => 'a',
         'в' => 'b',
@@ -127,12 +170,15 @@ public sealed partial class ContentFilter
         _ => c,
     };
 
-    /// <summary>Folds dot look-alikes and spacing around dots so "site . com" / "site。com" are caught.</summary>
+    /// <summary>
+    /// Same skeleton as the word check (so look-alike letters can't hide "https" or ".com"),
+    /// plus dot look-alikes and spacing around dots ("site . com", "site。com").
+    /// </summary>
     private static string LinkCandidate(string text)
     {
-        var folded = text.Normalize(NormalizationForm.FormKC)
+        var skeleton = new string(Skeleton(text, out _).ToArray())
             .Replace('。', '.').Replace('｡', '.').Replace('․', '.').Replace('·', '.');
-        return SpacedDot().Replace(folded, ".");
+        return SpacedDot().Replace(skeleton, ".");
     }
 
     [GeneratedRegex(@"\s*\.\s*")]

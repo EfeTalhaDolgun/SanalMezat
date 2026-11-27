@@ -38,8 +38,22 @@ public class ContentFilterTests
     [Fact]
     public void Unknown_non_latin_letters_are_treated_as_unsafe()
     {
-        Assert.False(_filter.IsClean("жжж")); // жжж: cannot be checked, so not shown
+        Assert.False(_filter.IsClean("\u0436\u0436\u0436")); // жжж: cannot be checked, so not shown
     }
+
+    [Theory]
+    [InlineData("ab\U00010400\U00010401")] // Deseret letters (outside the BMP, surrogate pairs)
+    [InlineData("ab\uD800cd")]             // unpaired surrogate
+    public void Supplementary_plane_letters_and_broken_text_are_unsafe(string text) =>
+        Assert.False(_filter.IsClean(text));
+
+    [Theory]
+    [InlineData("site.c\u043Em")]           // Cyrillic о in "com"
+    [InlineData("www.s\u0456te")]           // Cyrillic і after www
+    [InlineData("htt\u0440s://x")]          // Cyrillic р in https
+    [InlineData("ＷＷＷ.site")]              // fullwidth www
+    public void Look_alike_letters_do_not_bypass_the_link_filter(string text) =>
+        Assert.False(_filter.IsClean(text));
 
     [Theory]
     [InlineData("kartal 🦅")]
