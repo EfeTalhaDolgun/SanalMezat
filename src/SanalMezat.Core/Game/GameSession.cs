@@ -108,18 +108,29 @@ public sealed class GameSession
 
         AuctionOutcome? outcome = null;
         var rewards = new List<GameNotification>();
+        var wasRunning = Auctions.Current is { Status: AuctionStatus.Running };
         // Charging the winner, handing over the item and paying rewards happen together or not at all.
-        Store.InTransaction(() =>
+        try
         {
-            outcome = Auctions.Tick(now);
-            if (outcome?.WinningBid is { } win)
+            Store.InTransaction(() =>
             {
-                Store.AddOwnedItem(new OwnedItem(win.UserId, _currentItem!, win.Amount, now));
-                rewards.AddRange(_progression.OnWin(win.UserId, DisplayNameOf(win.UserId), outcome.ItemId, now));
-            }
-            if (outcome is not null && _currentMode == AuctionMode.Team)
-                rewards.Add(SettleTeamBattle(outcome.WinningBid));
-        });
+                outcome = Auctions.Tick(now);
+                if (outcome?.WinningBid is { } win)
+                {
+                    Store.AddOwnedItem(new OwnedItem(win.UserId, _currentItem!, win.Amount, now));
+                    rewards.AddRange(_progression.OnWin(win.UserId, DisplayNameOf(win.UserId), outcome.ItemId, now));
+                }
+                if (outcome is not null && _currentMode == AuctionMode.Team)
+                    rewards.Add(SettleTeamBattle(outcome.WinningBid));
+            });
+        }
+        catch (Exception e) when (wasRunning && Auctions.Current is { Status: not AuctionStatus.Running })
+        {
+            // The round is over but its result could not be stored (rolled back). Void it rather than
+            // leave the game waiting forever for an end that was never reported.
+            notes.Add(new AuctionVoided(_currentItem!, e.Message));
+            return notes;
+        }
         if (outcome is null)
             return notes;
 

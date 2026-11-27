@@ -51,6 +51,7 @@ public sealed partial class Announcer
             AuctionEnded { Winner: { } w } e => $"{Speakable(e.Item.Name)}, {w.Amount} Altın ile {Speakable(w.DisplayName)} kazandı! Tebrikler!",
             AuctionEnded e => $"{Speakable(e.Item.Name)} için teklif gelmedi.",
             AuctionCancelled => "Bu tur iptal edildi. Kimseden Altın kesilmedi.",
+            AuctionVoided => "Teknik bir sorun nedeniyle bu tur geçersiz sayıldı. Kimseden Altın kesilmedi.",
             GamePaused => "Kısa bir ara veriyoruz.",
             GameResumed => "Devam ediyoruz!",
             BonusGranted { PlayerCount: > 0 } bonus => $"Bonus zamanı! Teklif veren {bonus.PlayerCount} oyuncuya {bonus.Amount} Altın!",

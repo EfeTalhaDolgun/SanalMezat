@@ -143,4 +143,14 @@ public class AnnouncerTests
 
         Assert.Equal(["mesaj 2", "mesaj 3", "mesaj 4", "mesaj 5"], Drain());
     }
+
+    [Fact]
+    public void Voided_round_is_announced_without_technical_details()
+    {
+        _announcer.Enqueue(new AuctionVoided(Item, "SQLite Error 13: database or disk is full"), T0);
+
+        var line = Assert.Single(Drain());
+        Assert.Contains("Kimseden Altın kesilmedi", line);
+        Assert.DoesNotContain("SQLite", line);
+    }
 }

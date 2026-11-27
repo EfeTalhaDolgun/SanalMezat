@@ -31,6 +31,9 @@ public sealed record GameResumed(DateTimeOffset? EndsAt) : GameNotification;
 
 public sealed record AuctionCancelled(AuctionItem Item) : GameNotification;
 
+/// <summary>Storing the round's result failed; everything was rolled back and nobody paid or won.</summary>
+public sealed record AuctionVoided(AuctionItem Item, string Reason) : GameNotification;
+
 public sealed record BonusGranted(long Amount, int PlayerCount) : GameNotification;
 
 public sealed record PlayerDataDeleted(string DisplayName) : GameNotification;
