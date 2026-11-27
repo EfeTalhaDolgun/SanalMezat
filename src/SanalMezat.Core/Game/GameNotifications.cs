@@ -48,6 +48,16 @@ public sealed record DailyBonusGranted(string UserId, string DisplayName, long A
 
 public sealed record BalanceShown(string UserId, string DisplayName, long Balance) : GameNotification;
 
+// Team battle: joining is free, the losing team loses nothing.
+public sealed record TeamJoined(string UserId, string DisplayName, Team Team) : GameNotification;
+
+public sealed record TeamBattleEnded(Team? WinningTeam, long BonusPerPlayer, int RewardedPlayers) : GameNotification;
+
+// Viewer poll for the next item.
+public sealed record PollOpened(IReadOnlyList<AuctionItem> Options, DateTimeOffset EndsAt) : GameNotification;
+
+public sealed record PollClosed(AuctionItem Winner, IReadOnlyList<int> Votes) : GameNotification;
+
 // Free Altın from playing (never from likes, follows, chat or gifts)
 public sealed record QuestCompleted(string UserId, string DisplayName, string QuestTitle, long Reward) : GameNotification;
 

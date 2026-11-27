@@ -18,6 +18,7 @@ public partial class HostPanel : Window
     public event Action? CancelRequested;
     public event Action<AuctionMode>? NextModeChosen;
     public event Action<long>? BonusRequested;
+    public event Action? PollRequested;
     public event Action<string>? DeletePlayerRequested;
 
     // Test tools (stand in for TikTok until an integration exists)
@@ -87,6 +88,7 @@ public partial class HostPanel : Window
         var modeRow = Row(column);
         foreach (var mode in Enum.GetValues<AuctionMode>())
             Button(modeRow, AuctionModes.DisplayName(mode), () => NextModeChosen?.Invoke(mode));
+        Button(column, "🗳 Anket aç: sıradaki eşyayı izleyiciler seçsin (3 seçenek, 20 sn)", () => PollRequested?.Invoke());
 
         Section(column, "Herkese açık bonus (bu yayında teklif veren herkese)");
         var bonusRow = Row(column);

@@ -57,6 +57,11 @@ public sealed partial class Announcer
             QuestCompleted q => $"{Speakable(q.DisplayName)} günlük görevi tamamladı: {q.QuestTitle}!",
             AchievementUnlocked a => $"{Speakable(a.DisplayName)} yeni bir başarım kazandı: {a.Title}!",
             GiftReceived g => GiftLine(g, now),
+            TeamBattleEnded { WinningTeam: { } team, RewardedPlayers: > 0 } t =>
+                $"Takım savaşını {TeamNames.Of(team)} kazandı! Teklif veren {t.RewardedPlayers} takım üyesine {t.BonusPerPlayer} Altın bonus!",
+            TeamBattleEnded { WinningTeam: { } team } => $"Takım savaşını {TeamNames.Of(team)} kazandı!",
+            PollOpened => "Oylama başladı! Sıradaki eşyayı siz seçin. Ünlem oy ve numarasını yazın.",
+            PollClosed p => $"Oylama bitti. Sıradaki eşya: {Speakable(p.Winner.Name)}.",
             _ => null, // rejected bids, balances, inventories, host text (spoken via SayHost only)
         };
 

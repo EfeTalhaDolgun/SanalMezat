@@ -71,6 +71,9 @@ public partial class Main : Control
     private Label _hostLabel = null!;
     private Label _pausedLabel = null!;
     private Label _captionLabel = null!;
+    private Label _pollLabel = null!;
+    private PollOpened? _openPoll;
+    private static readonly TimeSpan PollDuration = TimeSpan.FromSeconds(20);
 
     public override void _Ready()
     {
@@ -118,7 +121,8 @@ public partial class Main : Control
 
         Present(_session.Tick(now));
 
-        if (_pausedAt is null && _nextAuctionAt is { } startAt && now >= startAt)
+        // The next round waits while viewers are still voting for its item.
+        if (_pausedAt is null && !_session.IsPollOpen && _nextAuctionAt is { } startAt && now >= startAt)
             StartNextAuction(now);
 
         _hostBox.Visible = now < _hostMessageUntil;
@@ -186,6 +190,16 @@ public partial class Main : Control
         _panel.CancelRequested += () => Present(_session.CancelAuction());
         _panel.NextModeChosen += ChooseNextMode;
         _panel.BonusRequested += amount => Present(_session.GrantBonus(amount));
+        _panel.PollRequested += () =>
+        {
+            if (_session.IsPollOpen)
+            {
+                _panel.ShowNotice("Zaten açık bir anket var.");
+                return;
+            }
+            var options = new[] { _items.Next(), _items.Next(), _items.Next() };
+            Present(_session.OpenPoll(options, DateTimeOffset.UtcNow, PollDuration));
+        };
         _panel.DeletePlayerRequested += name => Present(_session.DeletePlayerData(name));
         _panel.TestChatSubmitted += text =>
         {
@@ -268,6 +282,27 @@ public partial class Main : Control
                     AddLog($"📋 @{qs.DisplayName} görevleri: " + string.Join(" · ",
                         qs.Quests.Select(x => $"{x.Title} {x.Progress}/{x.Target}{(x.Progress >= x.Target ? " ✓" : "")}")));
                     break;
+                case TeamJoined tj:
+                    AddLog($"{(tj.Team == Team.Red ? "🔴" : "🔵")} @{tj.DisplayName} {TeamNames.Of(tj.Team)}'a katıldı!");
+                    break;
+                case TeamBattleEnded tb:
+                    AddLog(tb.WinningTeam is { } team
+                        ? $"⚔ Takım savaşını {TeamNames.Of(team)} kazandı! Teklif veren {tb.RewardedPlayers} üyeye +{tb.BonusPerPlayer} Altın."
+                        : "⚔ Takım savaşında kazanan takım yok (kazanan bir takıma katılmamıştı).");
+                    break;
+                case PollOpened po:
+                    _openPoll = po;
+                    AddLog("🗳 Oylama başladı! Sıradaki eşyayı seçin: " +
+                           string.Join("  ", po.Options.Select((o, i) => $"!oy {i + 1} = {o.Name}")));
+                    break;
+                case PollClosed pc:
+                    _openPoll = null;
+                    _pollLabel.Visible = false;
+                    AddLog($"🗳 Oylama bitti ({string.Join(" / ", pc.Votes)} oy). Sıradaki eşya: {pc.Winner.Name}");
+                    _nextItem = pc.Winner;
+                    if (InIntermission)
+                        ShowItem(_nextItem, _nextMode, upcoming: true);
+                    break;
                 case BalanceShown bal:
                     AddLog($"💼 @{bal.DisplayName}: {bal.Balance} Altın");
                     break;
@@ -348,6 +383,14 @@ public partial class Main : Control
     {
         var paused = _session.IsPaused;
         _pausedLabel.Visible = paused;
+        if (_openPoll is { } poll)
+        {
+            _pollLabel.Visible = true;
+            _pollLabel.Text = "🗳 Sıradaki eşyayı seç — chat'e yaz:\n" +
+                              string.Join("\n", poll.Options.Select((o, i) =>
+                                  $"!oy {i + 1} → {o.Name} ({RarityTable.DisplayName(o.Rarity)})")) +
+                              (paused ? "" : $"\n{Math.Max(0, (poll.EndsAt - now).TotalSeconds):0} sn");
+        }
         var auction = _session.Auctions.Current;
         var running = auction is { Status: AuctionStatus.Running };
 
@@ -371,7 +414,10 @@ public partial class Main : Control
             : "Henüz teklif yok";
         var remaining = (paused ? auction.EndsAt - _pausedAt!.Value : auction.EndsAt - now).TotalSeconds;
         _timerLabel.Text = $"Kalan süre: {Math.Max(0, remaining):0.0} sn";
-        _minimumLabel.Text = $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter  ·  !gorevler";
+        _minimumLabel.Text = _session.CurrentMode == AuctionMode.Team
+            ? $"Takımına katıl: !kirmizi / !mavi  ·  Teklif: !{auction.MinimumNextBid}  ·  " +
+              $"🔴 {_session.TeamSizes.Red} – {_session.TeamSizes.Blue} 🔵"
+            : $"Teklif vermek için chat'e yaz: !{auction.MinimumNextBid}  ·  !bakiye  ·  !envanter  ·  !gorevler";
     }
 
     /// <summary>Queries the store, so it runs only when the collection changes, not every frame.</summary>
@@ -437,6 +483,10 @@ public partial class Main : Control
         _hostBox = new PanelContainer { Visible = false };
         column.AddChild(_hostBox);
         _hostLabel = MakeLabel(_hostBox, 38);
+
+        _pollLabel = MakeLabel(column, 32);
+        _pollLabel.AddThemeColorOverride("font_color", new Color("ffd166"));
+        _pollLabel.Visible = false;
 
         _captionLabel = MakeLabel(column, 32);
         _captionLabel.AddThemeColorOverride("font_color", new Color("a8e6ff"));

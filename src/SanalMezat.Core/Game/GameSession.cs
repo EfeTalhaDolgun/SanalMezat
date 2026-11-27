@@ -39,7 +39,21 @@ public sealed class GameSession
 
     private readonly Progression _progression;
 
+    // Per-round state (team battles) and the optional viewer poll.
+    private AuctionMode _currentMode = AuctionMode.Normal;
+    private readonly Dictionary<string, Team> _teams = new();
+    private readonly HashSet<string> _roundBidders = new();
+    private Poll? _poll;
+    private DateTimeOffset? _pausedAt;
+
     public AuctionHouse Auctions { get; }
+
+    public bool IsPollOpen => _poll is not null;
+
+    public AuctionMode CurrentMode => _currentMode;
+
+    public (int Red, int Blue) TeamSizes =>
+        (_teams.Count(t => t.Value == Team.Red), _teams.Count(t => t.Value == Team.Blue));
 
     private GoldLedger Ledger => Auctions.Ledger;
 
@@ -57,6 +71,9 @@ public sealed class GameSession
         var rules = _rules with { StartingPrice = price, Duration = duration };
         var auction = Auctions.Start(item.Id, rules, now);
         _currentItem = item;
+        _currentMode = mode;
+        _teams.Clear();
+        _roundBidders.Clear();
         Store.MarkItemNameUsed(item.Name);
         if (IsPaused)
             auction.Pause(now);
@@ -81,10 +98,17 @@ public sealed class GameSession
 
     public IReadOnlyList<GameNotification> Tick(DateTimeOffset now)
     {
+        var notes = new List<GameNotification>();
+        if (_poll is { } poll && !IsPaused && now >= poll.EndsAt)
+        {
+            var (winnerItem, votes) = poll.Result();
+            _poll = null;
+            notes.Add(new PollClosed(winnerItem, votes));
+        }
+
         AuctionOutcome? outcome = null;
         var rewards = new List<GameNotification>();
-        // Charging the winner, handing over the item and paying progression rewards
-        // happen together or not at all.
+        // Charging the winner, handing over the item and paying rewards happen together or not at all.
         Store.InTransaction(() =>
         {
             outcome = Auctions.Tick(now);
@@ -93,14 +117,46 @@ public sealed class GameSession
                 Store.AddOwnedItem(new OwnedItem(win.UserId, _currentItem!, win.Amount, now));
                 rewards.AddRange(_progression.OnWin(win.UserId, DisplayNameOf(win.UserId), outcome.ItemId, now));
             }
+            if (outcome is not null && _currentMode == AuctionMode.Team)
+                rewards.Add(SettleTeamBattle(outcome.WinningBid));
         });
         if (outcome is null)
-            return [];
+            return notes;
 
         var winner = outcome.WinningBid is { } bid
             ? new Winner(bid.UserId, DisplayNameOf(bid.UserId), bid.Amount)
             : null;
-        return [new AuctionEnded(_currentItem!, winner), .. rewards];
+        notes.Add(new AuctionEnded(_currentItem!, winner));
+        notes.AddRange(rewards);
+        return notes;
+    }
+
+    /// <summary>
+    /// The auction winner's team wins. Every member of that team who placed an accepted bid this
+    /// round gets the same free bonus; the other team loses nothing (no wagers, no deductions).
+    /// </summary>
+    private TeamBattleEnded SettleTeamBattle(Bid? winningBid)
+    {
+        var bonus = _economy.TeamBattleBonus;
+        if (winningBid is null || !_teams.TryGetValue(winningBid.UserId, out var team))
+            return new TeamBattleEnded(null, bonus, 0);
+
+        var rewarded = _roundBidders.Where(u => _teams.TryGetValue(u, out var t) && t == team).ToList();
+        if (bonus > 0)
+        {
+            foreach (var player in rewarded)
+                Ledger.Credit(player, bonus);
+        }
+        return new TeamBattleEnded(team, bonus, rewarded.Count);
+    }
+
+    /// <summary>Lets viewers vote for the next item. Only one poll at a time.</summary>
+    public IReadOnlyList<GameNotification> OpenPoll(IReadOnlyList<AuctionItem> options, DateTimeOffset now, TimeSpan duration)
+    {
+        if (_poll is not null)
+            return [];
+        _poll = new Poll(options, now + duration);
+        return [new PollOpened(options, _poll.EndsAt)];
     }
 
     public string DisplayNameOf(string userId) =>
@@ -116,6 +172,7 @@ public sealed class GameSession
         if (IsPaused)
             return [];
         IsPaused = true;
+        _pausedAt = now;
         Auctions.Current?.Pause(now);
         return [new GamePaused()];
     }
@@ -125,6 +182,9 @@ public sealed class GameSession
         if (!IsPaused)
             return [];
         IsPaused = false;
+        if (_pausedAt is { } pausedAt)
+            _poll?.Extend(now - pausedAt);
+        _pausedAt = null;
         var auction = Auctions.Current;
         auction?.Resume(now);
         var endsAt = auction?.Status == AuctionStatus.Running ? auction.EndsAt : (DateTimeOffset?)null;
@@ -202,6 +262,14 @@ public sealed class GameSession
                     items.TakeLast(RecentItemsShown).Select(i => i.Item.Name).ToList())];
             case "!gorevler":
                 return [new QuestStatusShown(userId, name, _progression.StatusFor(userId, now))];
+            case "!kirmizi":
+                return JoinTeam(userId, name, Team.Red);
+            case "!mavi":
+                return JoinTeam(userId, name, Team.Blue);
+            case var command when command.StartsWith("!oy"):
+                if (_poll is not null && int.TryParse(command.AsSpan(3).Trim(), out var choice))
+                    _poll.Vote(userId, choice - 1); // free and silent; nothing is stored
+                return [];
         }
 
         if (!BidCommandParser.TryParse(text, out var amount))
@@ -218,6 +286,7 @@ public sealed class GameSession
             return [new BidRejected(userId, name, amount, result)];
 
         _players.Add(userId); // only accepted bids count as playing (bonus eligibility)
+        _roundBidders.Add(userId);
         var rewards = new List<GameNotification>();
         Store.InTransaction(() =>
         {
@@ -237,6 +306,15 @@ public sealed class GameSession
         notes.Add(new BidAccepted(userId, name, amount, endsAt, endsAt != endsBefore));
         notes.AddRange(rewards);
         return notes;
+    }
+
+    private IReadOnlyList<GameNotification> JoinTeam(string userId, string name, Team team)
+    {
+        var teamRoundRunning = _currentMode == AuctionMode.Team
+                               && Auctions.Current is { Status: AuctionStatus.Running };
+        if (!teamRoundRunning || !_teams.TryAdd(userId, team))
+            return []; // outside team rounds, or already in a team this round
+        return [new TeamJoined(userId, name, team)];
     }
 
     /// <summary>"!GÖREVLER", "!görevler" and "!gorevler" are the same command.</summary>

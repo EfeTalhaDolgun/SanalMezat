@@ -97,6 +97,17 @@ public class AnnouncerTests
     }
 
     [Fact]
+    public void Team_and_poll_results_are_announced()
+    {
+        _announcer.Enqueue(new TeamBattleEnded(Team.Red, 50, 3), T0);
+        _announcer.Enqueue(new PollClosed(Item, [0, 2]), T0);
+
+        var lines = Drain();
+        Assert.Contains("Kırmızı Takım", lines[0]);
+        Assert.Contains("Kadim Taç", lines[1]);
+    }
+
+    [Fact]
     public void Host_text_is_spoken_as_written()
     {
         _announcer.SayHost("  Hoş geldiniz arkadaşlar!  ");
