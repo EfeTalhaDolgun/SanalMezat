@@ -1,0 +1,17 @@
+<!-- size: 360x460 -->
+<!-- Kraft price tag (Sıradan). The text (price, bidder) is written by the game on top in Kalam.
+     The hole sits at (92, 64); the game ties the string there. -->
+<g filter="url(#edge)">
+  <path d="M30 70 L110 22 L330 26 L334 432 L34 436 Z" fill="#C9A675" filter="url(#gouache)"/>
+  <!-- crumple shading and a coffee drop -->
+  <path d="M200 26 C190 160 220 300 200 434" stroke="#a8875a" stroke-width="18" fill="none" opacity=".6" filter="url(#dry-v)"/>
+  <path d="M34 300 C120 290 240 310 334 296" stroke="#d9bb8c" stroke-width="12" fill="none" opacity=".7" filter="url(#dry-h)"/>
+  <circle cx="290" cy="396" r="16" fill="#8a6a3d" opacity=".45"/>
+  <!-- reinforcement ring around the hole -->
+  <circle cx="92" cy="64" r="26" fill="#E6DCC6"/>
+</g>
+<circle cx="92" cy="64" r="11" fill="#000" opacity="0"/>
+<circle cx="92" cy="64" r="26" fill="none" stroke="#8A6A3D" stroke-width="3" filter="url(#ink-fine)"/>
+<path d="M30 70 L110 22 L330 26 L334 432 L34 436 Z" fill="none" stroke="#6e5230" stroke-width="5" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- punch the hole through: drawn as background-coloured? No - real transparency: a ring of dark edge and an empty centre -->
+<circle cx="92" cy="64" r="11" fill="#2B1D14"/>

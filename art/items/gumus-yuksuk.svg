@@ -1,0 +1,38 @@
+<!-- Gümüş Yüksük — Nadir. Story: a tailor's name engraved inside; "Ser..." can be read, the rest worn away by a thousand stitches.
+     Shown tipped on its side so the inside engraving shows, with a threaded needle. -->
+<defs>
+  <clipPath id="thimble">
+    <path d="M300 430 C300 360 360 300 450 290 C560 280 680 330 720 420 L760 620 C700 700 420 720 340 640 Z"/>
+  </clipPath>
+  <pattern id="dimple" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+    <rect width="26" height="26" fill="#b9c0c7"/><circle cx="13" cy="13" r="6" fill="#7d858f"/><circle cx="11" cy="11" r="3" fill="#e9edf0"/>
+  </pattern>
+</defs>
+<!-- needle and thread -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M230 760 L620 300" stroke="#1A1A2E" stroke-width="16"/>
+  <path d="M230 760 L620 300" stroke="#d6dbe0" stroke-width="7"/>
+</g>
+<path d="M600 320 C680 260 760 300 740 380 C720 460 820 480 860 440" fill="none" stroke="#8f1d1d" stroke-width="5" filter="url(#ink-fine)"/>
+<g filter="url(#edge)">
+  <g clip-path="url(#thimble)" filter="url(#gouache)">
+    <rect x="290" y="280" width="480" height="440" fill="url(#dimple)"/>
+    <path d="M560 290 C680 330 740 460 760 620 L780 720 L560 720 Z" fill="#3a4048" opacity=".55"/>
+    <path d="M330 420 C360 360 420 320 500 310" stroke="#ffffff" stroke-width="18" fill="none" opacity=".85" filter="url(#dry-v)"/>
+    <!-- plain band at the rim -->
+    <path d="M330 600 C430 690 660 680 740 600 L760 640 C700 720 400 720 330 640 Z" fill="#c9ced3"/>
+  </g>
+</g>
+<!-- the open mouth, showing the engraved inside -->
+<g filter="url(#edge)">
+  <ellipse cx="550" cy="640" rx="210" ry="74" transform="rotate(-8 550 640)" fill="#7d858f"/>
+  <ellipse cx="556" cy="648" rx="178" ry="56" transform="rotate(-8 556 648)" fill="#4a5058"/>
+</g>
+<g transform="rotate(-8 556 650)" filter="url(#ink-fine)">
+  <text x="520" y="664" text-anchor="middle" font-family="Segoe Script, Segoe Print, cursive" font-size="40" fill="#dfe3e7">Ser</text>
+  <path d="M572 650 c14 -6 24 4 38 -2 c12 -4 22 6 34 0" stroke="#9aa0a8" stroke-width="3" fill="none"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M340 640 L300 430 C300 360 360 300 450 290 C560 280 680 330 720 420 L760 620" stroke-width="13"/>
+  <ellipse cx="550" cy="640" rx="210" ry="74" transform="rotate(-8 550 640)" stroke-width="12"/>
+</g>

@@ -1,0 +1,77 @@
+<!-- Durmuş Kol Saati — Sıradan (saatçi serisi). Story: stopped at ten past four; on the case back an apprentice
+     who later became a master scratched "olmadı". Shown with its back cover lying beside it. -->
+<defs>
+  <clipPath id="strapTop"><path d="M376 150 L520 140 L530 330 L392 340 Z"/></clipPath>
+  <clipPath id="strapBottom"><path d="M392 640 L540 630 L556 870 L410 882 Z"/></clipPath>
+  <clipPath id="face"><circle cx="460" cy="486" r="122"/></clipPath>
+</defs>
+<!-- straps: cracked brown leather -->
+<g filter="url(#edge)">
+  <g clip-path="url(#strapTop)" filter="url(#gouache)">
+    <rect x="360" y="130" width="190" height="220" fill="#6b3f22"/>
+    <path d="M480 140 L530 140 L530 340 L490 340 Z" fill="#43260f" opacity=".85"/>
+    <path d="M400 180 C410 230 408 280 414 320" stroke="#8f5c34" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+  </g>
+  <g clip-path="url(#strapBottom)" filter="url(#gouache)">
+    <rect x="380" y="620" width="190" height="270" fill="#6b3f22"/>
+    <path d="M500 630 L560 630 L560 880 L510 880 Z" fill="#43260f" opacity=".85"/>
+  </g>
+</g>
+<g fill="none" stroke="#2a170a" stroke-width="3" filter="url(#ink-fine)">
+  <path d="M400 260 l40 -6 l20 8 M420 300 l60 -4"/><path d="M420 760 l50 -4 l30 6"/>
+  <ellipse cx="474" cy="790" rx="12" ry="6" fill="#1A1A2E"/><ellipse cx="478" cy="830" rx="12" ry="6" fill="#1A1A2E"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="11" stroke-linejoin="round">
+  <path d="M376 150 L520 140 L530 330 L392 340 Z"/><path d="M392 640 L540 630 L556 870 L410 882 Z"/>
+</g>
+
+<!-- steel case -->
+<g filter="url(#edge)">
+  <circle cx="460" cy="486" r="160" fill="#a9b0b6" filter="url(#gouache)"/>
+  <path d="M560 360 A160 160 0 0 1 520 634 A190 190 0 0 0 560 360 Z" fill="#636b72"/>
+  <path d="M340 400 A140 140 0 0 1 420 340" fill="none" stroke="#e3e8ec" stroke-width="12" filter="url(#dry-v)"/>
+</g>
+<rect x="612" y="470" width="30" height="36" rx="6" fill="#8a9298" stroke="#1A1A2E" stroke-width="7" filter="url(#ink)"/>
+<!-- dial, yellowed -->
+<g filter="url(#edge)">
+  <g clip-path="url(#face)" filter="url(#gouache)">
+    <rect x="330" y="360" width="260" height="260" fill="#ece0bd"/>
+    <path d="M520 370 C580 430 590 540 530 600 L600 620 L600 360 Z" fill="#cdbb8f" opacity=".8"/>
+  </g>
+</g>
+<g stroke="#1A1A2E" stroke-width="6" stroke-linecap="round" filter="url(#ink-fine)">
+  <path d="M460 378 L460 398"/><path d="M460 574 L460 594"/><path d="M352 486 L372 486"/><path d="M548 486 L568 486"/>
+</g>
+<g fill="#1A1A2E">
+  <circle cx="514" cy="393" r="4"/><circle cx="553" cy="432" r="4"/><circle cx="553" cy="540" r="4"/><circle cx="514" cy="579" r="4"/>
+  <circle cx="406" cy="579" r="4"/><circle cx="367" cy="540" r="4"/><circle cx="367" cy="432" r="4"/><circle cx="406" cy="393" r="4"/>
+</g>
+<!-- ten past four: hour hand just past 4, minute hand on 2 -->
+<g filter="url(#ink)" stroke-linecap="round">
+  <path d="M460 486 L528 524" stroke="#1A1A2E" stroke-width="13"/>
+  <path d="M460 486 L548 436" stroke="#1A1A2E" stroke-width="8"/>
+</g>
+<circle cx="460" cy="486" r="9" fill="#9C4A1F" stroke="#1A1A2E" stroke-width="4"/>
+<!-- scratched crystal -->
+<g stroke="#ffffff" stroke-width="2" opacity=".85" filter="url(#ink-fine)">
+  <path d="M380 450 l60 -40"/><path d="M500 560 l40 -12"/><path d="M400 540 l14 18"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <circle cx="460" cy="486" r="160" stroke-width="13"/>
+  <circle cx="460" cy="486" r="122" stroke-width="7"/>
+</g>
+
+<!-- the case back, lying face up, with the apprentice's word -->
+<g transform="rotate(10 726 660)">
+  <g filter="url(#edge)">
+    <ellipse cx="726" cy="660" rx="140" ry="128" fill="#a9b0b6" filter="url(#gouache)"/>
+    <path d="M826 570 A140 128 0 0 1 800 770 A150 140 0 0 0 826 570 Z" fill="#636b72"/>
+    <ellipse cx="726" cy="660" rx="104" ry="94" fill="none" stroke="#7d858c" stroke-width="5"/>
+    <path d="M620 620 A120 110 0 0 1 690 560" fill="none" stroke="#e3e8ec" stroke-width="10" filter="url(#dry-v)"/>
+  </g>
+  <text x="726" y="680" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="44"
+        fill="none" stroke="#2f3438" stroke-width="2.6" filter="url(#ink-fine)">olmadı</text>
+  <text x="727" y="681" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="44"
+        fill="none" stroke="#e3e8ec" stroke-width="1" opacity=".8" filter="url(#ink-fine)">olmadı</text>
+  <ellipse cx="726" cy="660" rx="140" ry="128" fill="none" stroke="#1A1A2E" stroke-width="12" filter="url(#ink)"/>
+</g>

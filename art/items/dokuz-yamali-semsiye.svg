@@ -1,0 +1,53 @@
+<!-- Dokuz Yamalı Şemsiye — Sıradan. Story: nine patches from nine fabrics, one of them pyjama; still waterproof. -->
+<defs>
+  <pattern id="pyjama" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+    <rect width="28" height="28" fill="#cfd8e6"/><rect width="9" height="28" fill="#2f4b7c"/>
+  </pattern>
+  <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#9C4A1F"/><circle cx="15" cy="15" r="5" fill="#E8D27A"/></pattern>
+  <pattern id="check" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect width="40" height="40" fill="#E6DCC6"/><rect width="20" height="20" fill="#8f1d1d" opacity=".8"/><rect x="20" y="20" width="20" height="20" fill="#8f1d1d" opacity=".8"/>
+  </pattern>
+  <pattern id="flower" width="48" height="48" patternUnits="userSpaceOnUse">
+    <rect width="48" height="48" fill="#4F7A3A"/><circle cx="24" cy="24" r="7" fill="#F1E6D0"/><circle cx="24" cy="24" r="3" fill="#E8D27A"/>
+  </pattern>
+</defs>
+<g transform="rotate(-10 512 512)">
+  <!-- canopy: eight panels plus one patch over the crown (nine) -->
+  <g filter="url(#edge)">
+    <path d="M512 210 L176 520 Q230 490 270 520 Z" fill="#2a2228" filter="url(#gouache)"/>
+    <path d="M512 210 L270 520 Q330 488 380 522 Z" fill="url(#pyjama)"/>
+    <path d="M512 210 L380 522 Q446 490 512 524 Z" fill="#c87533" filter="url(#gouache)"/>
+    <path d="M512 210 L512 524 Q578 490 644 522 Z" fill="url(#check)"/>
+    <path d="M512 210 L644 522 Q694 488 754 520 Z" fill="url(#dots)"/>
+    <path d="M512 210 L754 520 Q794 490 848 520 Z" fill="url(#flower)"/>
+    <!-- the shade side of the dome -->
+    <path d="M512 210 L644 522 Q694 488 754 520 Q794 490 848 520 Z" fill="#1A1A2E" opacity=".28"/>
+    <path d="M512 210 L176 520 Q230 490 270 520 Z" fill="#ffffff" opacity=".08"/>
+    <path d="M300 420 C360 330 430 270 500 230" fill="none" stroke="#ffffff" stroke-width="12" opacity=".5" filter="url(#dry-v)"/>
+  </g>
+  <!-- crown patch, tacked on with big stitches -->
+  <g filter="url(#edge)"><path d="M470 230 L560 226 L566 290 L462 296 Z" fill="#E8D27A"/></g>
+  <g stroke="#1A1A2E" stroke-width="3.5" filter="url(#ink-fine)">
+    <path d="M466 240 l-10 -4 M466 266 l-10 0 M466 288 l-10 4 M560 236 l10 -4 M562 262 l10 0 M564 284 l10 4"/>
+  </g>
+  <!-- ribs and seams -->
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M512 210 L176 520 M512 210 L270 520 M512 210 L380 522 M512 210 L512 524 M512 210 L644 522 M512 210 L754 520 M512 210 L848 520" stroke-width="6"/>
+    <path d="M176 520 Q230 490 270 520 Q330 488 380 522 Q446 490 512 524 Q578 490 644 522 Q694 488 754 520 Q794 490 848 520" stroke-width="12"/>
+    <path d="M176 520 L512 210 L848 520" stroke-width="13"/>
+  </g>
+  <!-- rib tips -->
+  <g fill="#9aa0a8" stroke="#1A1A2E" stroke-width="4">
+    <circle cx="176" cy="522" r="8"/><circle cx="270" cy="522" r="8"/><circle cx="380" cy="524" r="8"/><circle cx="512" cy="526" r="8"/>
+    <circle cx="644" cy="524" r="8"/><circle cx="754" cy="522" r="8"/><circle cx="848" cy="522" r="8"/>
+  </g>
+  <!-- ferrule on top -->
+  <path d="M506 210 L512 150 L518 210 Z" fill="#9aa0a8" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>
+  <!-- shaft and crook handle -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round">
+    <path d="M512 524 L512 790 C512 860 600 870 610 810" stroke="#1A1A2E" stroke-width="32"/>
+    <path d="M512 524 L512 760" stroke="#6b6f76" stroke-width="12"/>
+    <path d="M512 760 L512 790 C512 860 600 870 610 810" stroke="#7a4a2a" stroke-width="18"/>
+  </g>
+  <path d="M506 770 L506 800 C508 840 560 850 584 832" fill="none" stroke="#b07d55" stroke-width="5" filter="url(#dry-v)"/>
+</g>

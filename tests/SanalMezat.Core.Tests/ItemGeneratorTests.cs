@@ -15,25 +15,70 @@ public class ItemGeneratorTests
     }
 
     [Fact]
-    public void Generated_names_and_ids_are_unique()
+    public void Every_item_comes_from_the_catalog()
+    {
+        var generator = new ItemGenerator(seed: 3);
+        var catalog = ItemCatalog.All.ToDictionary(i => i.Key);
+
+        Assert.All(Enumerable.Range(0, 500).Select(_ => generator.Next()), item =>
+        {
+            var entry = catalog[item.IconKey];
+            Assert.Equal(entry.Name, item.Name);
+            Assert.Equal(entry.Rarity, item.Rarity);
+            Assert.Equal(entry.Story, item.Story);
+        });
+    }
+
+    [Fact]
+    public void Ids_are_unique_even_when_items_repeat()
     {
         var generator = new ItemGenerator(seed: 3);
         var items = Enumerable.Range(0, 1500).Select(_ => generator.Next()).ToList();
 
-        Assert.Equal(items.Count, items.Select(i => i.Name).Distinct().Count());
         Assert.Equal(items.Count, items.Select(i => i.Id).Distinct().Count());
     }
 
-    [Fact]
-    public void Never_repeats_names_that_already_exist()
+    [Theory]
+    [InlineData(20)]
+    [InlineData(5)]
+    public void Recent_items_do_not_come_back_too_soon(int window)
     {
-        var first = new ItemGenerator(seed: 9);
-        var existing = Enumerable.Range(0, 200).Select(_ => first.Next().Name).ToHashSet();
+        var generator = new ItemGenerator(seed: 21, noRepeatWindow: window);
+        var keys = Enumerable.Range(0, 3000).Select(_ => generator.Next().IconKey).ToList();
+        var poolSize = ItemCatalog.All.GroupBy(i => i.Rarity).ToDictionary(g => g.Key, g => g.Count());
+        var rarity = ItemCatalog.All.ToDictionary(i => i.Key, i => i.Rarity);
 
-        var second = new ItemGenerator(seed: 9, existingNames: existing);
-        var fresh = Enumerable.Range(0, 200).Select(_ => second.Next().Name);
+        var lastSeen = new Dictionary<string, int>();
+        for (var i = 0; i < keys.Count; i++)
+        {
+            if (lastSeen.TryGetValue(keys[i], out var previous))
+            {
+                // Away for more than the window, or its whole (small) pool was used in between.
+                var minimumGap = Math.Min(window + 1, poolSize[rarity[keys[i]]]);
+                Assert.True(i - previous >= minimumGap, $"{keys[i]} came back after {i - previous} picks");
+            }
+            lastSeen[keys[i]] = i;
+        }
+    }
 
-        Assert.DoesNotContain(fresh, existing.Contains);
+    [Fact]
+    public void Every_catalog_item_eventually_appears()
+    {
+        var generator = new ItemGenerator(seed: 8);
+        var seen = Enumerable.Range(0, 5000).Select(_ => generator.Next().IconKey).ToHashSet();
+
+        Assert.Equal(ItemCatalog.All.Count, seen.Count);
+    }
+
+    [Fact]
+    public void A_poll_gets_three_different_items()
+    {
+        var generator = new ItemGenerator(seed: 13);
+        for (var round = 0; round < 200; round++)
+        {
+            var options = new[] { generator.Next(), generator.Next(), generator.Next() };
+            Assert.Equal(3, options.Select(o => o.Name).Distinct().Count());
+        }
     }
 
     [Fact]

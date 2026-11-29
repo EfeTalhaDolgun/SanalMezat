@@ -1,0 +1,15 @@
+<!-- size: 240x240 -->
+<!-- Red sealing wax, pressed with a small tulip mark (an original mark, no crest). Used for Nadir. -->
+<g filter="url(#edge)">
+  <path d="M120 22 C160 18 196 40 210 76 C226 112 216 160 190 188 C166 214 130 226 96 216 C58 206 28 176 22 136 C16 96 36 56 70 36 C86 27 102 23 120 22 Z" fill="#8f1d1d" filter="url(#gouache)"/>
+  <!-- the drip of wax that ran out from under the seal -->
+  <path d="M196 170 C214 182 226 200 220 214 C210 220 200 206 192 192 Z" fill="#8f1d1d"/>
+  <circle cx="120" cy="122" r="70" fill="#a4271f"/>
+  <circle cx="120" cy="122" r="70" fill="none" stroke="#5e1010" stroke-width="6"/>
+  <!-- tulip pressed into the wax -->
+  <path d="M120 82 C104 94 98 116 108 132 C112 120 116 112 120 106 C124 112 128 120 132 132 C142 116 136 94 120 82 Z" fill="#5e1010"/>
+  <path d="M120 134 L120 168 M120 152 C108 150 100 142 98 132 M120 156 C132 152 140 144 142 134" stroke="#5e1010" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M64 92 C78 70 98 60 118 58" stroke="#d9645a" stroke-width="8" fill="none" opacity=".8" filter="url(#dry-v)"/>
+</g>
+<path d="M120 22 C160 18 196 40 210 76 C226 112 216 160 190 188 C166 214 130 226 96 216 C58 206 28 176 22 136 C16 96 36 56 70 36 C86 27 102 23 120 22 Z"
+      fill="none" stroke="#3a0a0a" stroke-width="5" filter="url(#ink)"/>

@@ -1,0 +1,45 @@
+<!-- Mantarlı Mavi Şişe — Nadir. Story: washed ashore, cork sealed with wax; nobody opened the folded note; held to the light,
+     one word shows through: "bekle". -->
+<defs>
+  <clipPath id="bottle">
+    <path d="M470 160 L554 160 L556 270 C556 300 640 340 660 400 C680 460 680 700 660 790 C640 840 384 840 364 790
+             C344 700 344 460 364 400 C384 340 468 300 468 270 Z"/>
+  </clipPath>
+</defs>
+<g transform="rotate(-10 512 512)">
+  <g filter="url(#edge)">
+    <g clip-path="url(#bottle)">
+      <rect x="340" y="150" width="350" height="700" fill="#2f5f8c" opacity=".8"/>
+      <!-- the note inside, rolled and tied -->
+      <g transform="rotate(8 512 600)">
+        <rect x="440" y="470" width="140" height="260" rx="20" fill="#E6DCC6" opacity=".9"/>
+        <path d="M440 590 L580 590" stroke="#8f1d1d" stroke-width="8"/>
+        <text x="510" y="660" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="34"
+              fill="#2f4b7c" opacity=".75" transform="rotate(-90 510 640)">bekle</text>
+      </g>
+      <!-- the glass over the note: tint, sea-frosting, shade, light -->
+      <rect x="340" y="150" width="350" height="700" fill="#1f4a73" opacity=".35"/>
+      <path d="M580 340 C660 420 664 640 640 820 L700 840 L700 330 Z" fill="#0f2238" opacity=".55"/>
+      <path d="M390 420 C376 520 376 660 392 780" stroke="#e8f4ff" stroke-width="22" opacity=".75" fill="none" filter="url(#dry-v)"/>
+      <path d="M484 200 C482 230 482 260 484 290" stroke="#e8f4ff" stroke-width="8" opacity=".75" fill="none"/>
+      <!-- sand still in the bottom -->
+      <path d="M364 790 C420 760 600 760 660 790 L660 840 L364 840 Z" fill="#d9c28f" opacity=".9"/>
+      <!-- barnacles -->
+      <g fill="#E6DCC6" stroke="#5c5a58" stroke-width="2"><circle cx="640" cy="560" r="10"/><circle cx="654" cy="586" r="7"/><circle cx="630" cy="590" r="5"/></g>
+    </g>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M470 160 L468 270 C468 300 384 340 364 400 C344 460 344 700 364 790 C384 840 640 840 660 790" stroke-width="12"/>
+    <path d="M554 160 L556 270 C556 300 640 340 660 400 C680 460 680 700 660 790" stroke-width="15"/>
+  </g>
+  <!-- cork and wax seal dripping over the lip -->
+  <g filter="url(#edge)">
+    <path d="M478 100 L546 100 L552 170 L472 170 Z" fill="#c9a273" filter="url(#gouache)"/>
+    <path d="M462 150 C462 130 562 130 562 150 L566 196 C560 220 548 200 540 214 C530 232 520 206 512 220 C500 240 494 208 484 216 C470 226 460 206 460 190 Z" fill="#8f1d1d"/>
+    <path d="M474 158 C500 150 530 150 552 158" stroke="#c94a3a" stroke-width="6" fill="none"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M478 100 L546 100 L552 150 M472 150 L478 100" stroke-width="9"/>
+    <path d="M462 150 C462 130 562 130 562 150 L566 196 C560 220 548 200 540 214 C530 232 520 206 512 220 C500 240 494 208 484 216 C470 226 460 206 460 190 Z" stroke-width="7"/>
+  </g>
+</g>

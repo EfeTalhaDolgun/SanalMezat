@@ -1,0 +1,38 @@
+<!-- Tahta Topaç — Sıradan. Story: carved from cornel wood with a nail in the tip; whichever way you spin it, it falls toward the window.
+     Shown lying tipped over (as it always ends), with its string. -->
+<defs>
+  <clipPath id="top">
+    <path d="M300 420 C330 350 420 300 520 300 C640 300 740 360 760 440 C770 480 740 520 690 540 L430 640 C380 652 320 600 300 540 C290 500 290 460 300 420 Z"/>
+  </clipPath>
+</defs>
+<g transform="rotate(-18 512 512)">
+  <!-- string loosely coiled -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round">
+    <path d="M700 560 C760 600 800 680 740 720 C680 760 600 700 640 660 C680 620 760 660 780 740 C800 820 720 860 660 820" stroke="#1A1A2E" stroke-width="14"/>
+    <path d="M700 560 C760 600 800 680 740 720 C680 760 600 700 640 660 C680 620 760 660 780 740 C800 820 720 860 660 820" stroke="#d9c9a0" stroke-width="6"/>
+  </g>
+  <g filter="url(#edge)">
+    <g clip-path="url(#top)" filter="url(#gouache)">
+      <rect x="280" y="290" width="500" height="380" fill="#b5432a"/>
+      <!-- turned rings painted in bands -->
+      <path d="M420 300 C400 400 420 520 470 630 L520 610 C480 520 470 400 490 302 Z" fill="#E8D27A"/>
+      <path d="M560 300 C560 400 600 500 650 560 L700 540 C650 470 620 390 620 304 Z" fill="#2f4b7c"/>
+      <path d="M300 540 C320 600 380 652 430 640 L690 540 C740 520 770 480 760 440 L760 680 L280 680 Z" fill="#5c1e10" opacity=".75"/>
+      <path d="M330 400 C370 350 430 320 500 316" stroke="#f0a080" stroke-width="14" fill="none" filter="url(#dry-v)"/>
+      <!-- wood showing where the paint wore off -->
+      <path d="M690 420 C710 440 720 470 706 500 L676 496 C688 470 684 446 670 426 Z" fill="#c9a273"/>
+    </g>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M300 420 C330 350 420 300 520 300 C640 300 740 360 760 440" stroke-width="11"/>
+    <path d="M760 440 C770 480 740 520 690 540 L430 640 C380 652 320 600 300 540 C290 500 290 460 300 420" stroke-width="14"/>
+  </g>
+  <!-- the knob on top -->
+  <g filter="url(#edge)"><ellipse cx="300" cy="480" rx="34" ry="54" fill="#c9a273"/></g>
+  <ellipse cx="300" cy="480" rx="34" ry="54" fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>
+  <!-- the nail tip -->
+  <g filter="url(#ink)" stroke-linecap="round">
+    <path d="M720 520 L820 486" stroke="#1A1A2E" stroke-width="18"/>
+    <path d="M720 520 L820 486" stroke="#7d858f" stroke-width="8"/>
+  </g>
+</g>

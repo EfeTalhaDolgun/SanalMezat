@@ -1,0 +1,41 @@
+<!-- size: 940x880 -->
+<!-- Efsanevi: a carved walnut display case, burgundy velvet inside, a brass name plate at the bottom.
+     The glass is a separate image (vitrin-cam) so the light can pass across it once. -->
+<defs>
+  <filter id="nap" filterUnits="userSpaceOnUse" x="0" y="0" width="940" height="880">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="21"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 -.05"/>
+  </filter>
+  <radialGradient id="lamp" cx="50%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#a8505c" stop-opacity=".45"/><stop offset=".6" stop-color="#a8505c" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="carve" width="44" height="44" patternUnits="userSpaceOnUse">
+    <rect width="44" height="44" fill="#4a2e1a"/>
+    <path d="M22 6 C30 14 30 30 22 38 C14 30 14 14 22 6 Z" fill="#3a2414"/>
+    <circle cx="22" cy="22" r="4" fill="#6b4426"/>
+  </pattern>
+</defs>
+<path d="M20 30 L920 18 L928 860 L24 870 Z" fill="#0d0805" opacity=".65" transform="translate(14 16)"/>
+<!-- carved frame -->
+<g filter="url(#edge)">
+  <path d="M20 30 L920 18 L928 860 L24 870 Z" fill="url(#carve)"/>
+  <path d="M30 44 L910 32" stroke="#8a5a34" stroke-width="12" filter="url(#dry-h)"/>
+</g>
+<!-- velvet back -->
+<g filter="url(#edge)">
+  <path d="M84 90 L856 80 L862 720 L88 728 Z" fill="#5A1A22"/>
+  <path d="M84 90 L856 80 L862 720 L88 728 Z" fill="#1a0508" filter="url(#nap)"/>
+  <path d="M84 90 L856 80 L862 720 L88 728 Z" fill="url(#lamp)"/>
+  <path d="M84 90 L856 80 L852 114 L88 124 Z M84 90 L114 90 L118 728 L88 728 Z" fill="#1a0508" opacity=".6"/>
+</g>
+<!-- gilded inner moulding -->
+<path d="M84 90 L856 80 L862 720 L88 728 Z" fill="none" stroke="#e0b532" stroke-width="6" filter="url(#ink-fine)"/>
+<path d="M70 76 L870 66 L876 734 L74 742 Z" fill="none" stroke="#1A1A2E" stroke-width="8" filter="url(#ink)"/>
+<path d="M20 30 L920 18 L928 860 L24 870 Z" fill="none" stroke="#1A1A2E" stroke-width="12" filter="url(#ink)"/>
+<!-- brass plate (the game engraves the rarity on it) -->
+<g filter="url(#edge)">
+  <path d="M310 760 L630 756 L636 836 L314 840 Z" fill="#C9A044" filter="url(#gouache)"/>
+  <path d="M320 770 L620 766" stroke="#fff0b0" stroke-width="7"/>
+  <circle cx="334" cy="798" r="6" fill="#6E5420"/><circle cx="612" cy="796" r="6" fill="#6E5420"/>
+</g>
+<path d="M310 760 L630 756 L636 836 L314 840 Z" fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>

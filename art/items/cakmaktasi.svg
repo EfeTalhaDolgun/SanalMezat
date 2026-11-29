@@ -1,0 +1,31 @@
+<!-- Çakmaktaşı — Sıradan. Story: palm-sized; one face blackened by thousands of sparks, the other with a child's collection label. -->
+<defs>
+  <clipPath id="stone">
+    <path d="M286 560 L314 430 L384 340 L500 286 L628 296 L708 352 L766 470 L742 566 L668 680 L548 736 L418 712 L332 650 Z"/>
+  </clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#stone)" filter="url(#gouache)">
+    <rect x="280" y="260" width="500" height="480" fill="#7d7a72"/>
+    <!-- conchoidal facets -->
+    <path d="M330 480 C380 400 450 360 540 350 C500 420 460 480 380 540 Z" fill="#9a968c"/>
+    <path d="M540 350 C620 340 680 380 720 440 C660 460 600 470 520 440 Z" fill="#6a675f"/>
+    <path d="M380 540 C460 520 540 500 620 560 C580 640 500 680 420 660 Z" fill="#8a867c"/>
+    <!-- the spark-blackened face -->
+    <path d="M600 470 C660 470 720 500 730 560 C720 640 660 700 580 712 C600 640 600 560 600 470 Z" fill="#26241f" opacity=".92"/>
+    <g fill="#E8D27A"><circle cx="660" cy="560" r="3"/><circle cx="690" cy="600" r="2"/><circle cx="640" cy="640" r="2.5"/></g>
+    <path d="M360 420 C400 370 450 340 500 330" stroke="#d0ccc0" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+  </g>
+</g>
+<g filter="url(#ink-fine)" fill="none" stroke="#3e3c36" stroke-width="4">
+  <path d="M330 480 C380 400 450 360 540 350 C500 420 460 480 380 540"/><path d="M540 350 C620 340 680 380 720 440"/><path d="M380 540 C460 520 540 500 620 560"/>
+</g>
+<path d="M286 560 L314 430 L384 340 L500 286 L628 296 L708 352 L766 470 L742 566 L668 680 L548 736 L418 712 L332 650 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="13" filter="url(#ink)"/>
+<!-- the collection label, a child's careful hand -->
+<g transform="rotate(-12 420 590)">
+  <rect x="340" y="560" width="160" height="66" fill="#F1E6D0" filter="url(#edge)"/>
+  <rect x="340" y="560" width="160" height="66" fill="none" stroke="#9C4A1F" stroke-width="3"/>
+  <text x="420" y="590" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="22" fill="#2f4b7c">No: 14</text>
+  <text x="420" y="616" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="18" fill="#2f4b7c">çakmak taşı</text>
+</g>

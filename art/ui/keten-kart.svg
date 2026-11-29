@@ -1,0 +1,23 @@
+<!-- size: 880x840 -->
+<!-- Nadir: a linen card laid on the stall, a rust stitch border sewn by hand (stitches uneven on purpose). -->
+<defs>
+  <pattern id="linen" width="10" height="10" patternUnits="userSpaceOnUse">
+    <rect width="10" height="10" fill="#E6DCC6"/>
+    <path d="M0 3 L10 3 M0 8 L10 8" stroke="#d6c9ab" stroke-width="1.6"/>
+    <path d="M3 0 L3 10 M8 0 L8 10" stroke="#ddd1b6" stroke-width="1.2"/>
+  </pattern>
+</defs>
+<!-- hard shadow on the wood -->
+<path d="M44 52 L852 34 L862 816 L52 830 Z" fill="#0d0805" opacity=".55" transform="translate(10 12)"/>
+<g filter="url(#edge)">
+  <path d="M44 52 L852 34 L862 816 L52 830 Z" fill="url(#linen)"/>
+  <path d="M44 52 L852 34 L862 816 L52 830 Z" fill="#000" opacity="0" filter="url(#gouache)"/>
+  <!-- light falls from the top left, the far corner a touch darker -->
+  <path d="M500 34 L852 34 L862 816 L640 830 Z" fill="#b9a982" opacity=".22"/>
+  <path d="M60 80 C300 70 520 62 820 56" stroke="#fbf6e8" stroke-width="14" fill="none" opacity=".6" filter="url(#dry-h)"/>
+  <!-- the cloth frays a little at the bottom edge -->
+  <g stroke="#cdbb94" stroke-width="3"><path d="M120 828 l-2 14 M180 827 l2 12 M260 826 l-3 14 M420 824 l2 12 M600 821 l-2 14 M760 818 l2 12"/></g>
+</g>
+<!-- hand stitching -->
+<path d="M84 92 L812 76 L822 778 L92 792 Z" fill="none" stroke="#9C4A1F" stroke-width="5" stroke-dasharray="20 13 17 14 22 12" stroke-linecap="round" filter="url(#ink-fine)"/>
+<path d="M44 52 L852 34 L862 816 L52 830 Z" fill="none" stroke="#8a7a5a" stroke-width="3" filter="url(#ink-fine)"/>

@@ -1,0 +1,48 @@
+<!-- Anahtar Halkası — Sıradan. Story: seven keys and a bottle opener; the opener is the only useful thing on it. -->
+<defs>
+  <g id="key">
+    <circle cx="0" cy="0" r="34"/>
+    <path d="M-10 30 L-10 250 L14 250 L14 226 L34 226 L34 206 L14 206 L14 186 L28 186 L28 166 L14 166 L14 30 Z"/>
+  </g>
+</defs>
+<!-- ring -->
+<g filter="url(#ink)" fill="none">
+  <circle cx="512" cy="260" r="96" stroke="#1A1A2E" stroke-width="28"/>
+  <circle cx="512" cy="260" r="96" stroke="#9aa0a8" stroke-width="12"/>
+</g>
+<path d="M430 210 A96 96 0 0 1 500 166" fill="none" stroke="#e3e8ec" stroke-width="5" filter="url(#ink-fine)"/>
+
+<!-- seven keys fanned out, each its own metal and age -->
+<g filter="url(#edge)">
+  <use href="#key" transform="translate(430 350) rotate(38)" fill="#8a7a5a"/>
+  <use href="#key" transform="translate(448 366) rotate(26)" fill="#b8862b"/>
+  <use href="#key" transform="translate(470 376) rotate(13)" fill="#7d858f"/>
+  <use href="#key" transform="translate(500 382) rotate(2)" fill="#a07a34"/>
+  <use href="#key" transform="translate(530 380) rotate(-10)" fill="#9C4A1F"/>
+  <use href="#key" transform="translate(556 372) rotate(-22)" fill="#b9bec6"/>
+  <use href="#key" transform="translate(578 360) rotate(-34)" fill="#c87533"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="8" stroke-linejoin="round">
+  <use href="#key" transform="translate(430 350) rotate(38)"/>
+  <use href="#key" transform="translate(448 366) rotate(26)"/>
+  <use href="#key" transform="translate(470 376) rotate(13)"/>
+  <use href="#key" transform="translate(500 382) rotate(2)"/>
+  <use href="#key" transform="translate(530 380) rotate(-10)"/>
+  <use href="#key" transform="translate(556 372) rotate(-22)"/>
+  <use href="#key" transform="translate(578 360) rotate(-34)"/>
+</g>
+<!-- bows punched through -->
+<g fill="#2B1D14">
+  <circle cx="430" cy="350" r="11"/><circle cx="448" cy="366" r="11"/><circle cx="470" cy="376" r="11"/><circle cx="500" cy="382" r="11"/>
+  <circle cx="530" cy="380" r="11"/><circle cx="556" cy="372" r="11"/><circle cx="578" cy="360" r="11"/>
+</g>
+<!-- the bottle opener: the one that is worn shiny -->
+<g transform="translate(640 330) rotate(-48)">
+  <g filter="url(#edge)">
+    <path d="M-26 0 L26 0 L30 260 C30 300 10 320 -10 320 C-34 318 -40 300 -36 270 Z" fill="#c9ced3" filter="url(#gouache)"/>
+    <path d="M-14 252 C-8 236 10 236 14 252 L14 280 L-14 280 Z" fill="#2B1D14"/>
+    <path d="M-16 20 L-18 220" stroke="#ffffff" stroke-width="8" filter="url(#dry-v)"/>
+  </g>
+  <path d="M-26 0 L26 0 L30 260 C30 300 10 320 -10 320 C-34 318 -40 300 -36 270 Z" fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>
+  <circle cx="0" cy="22" r="10" fill="#2B1D14"/>
+</g>

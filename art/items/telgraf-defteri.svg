@@ -1,0 +1,43 @@
+<!-- Telgraf Defteri — Nadir. Story: the last telegram cuts off midway: "GELİYORUM STOP AMA". Nothing after "ama".
+     Shown open on the last page: a ruled telegram form, typed strip pasted on, a pencil stub. -->
+<g transform="rotate(-5 512 512)">
+  <!-- open booklet -->
+  <g filter="url(#edge)">
+    <path d="M150 300 L510 320 L510 760 L160 730 Z" fill="#e8dcbc" filter="url(#gouache)"/>
+    <path d="M510 320 L874 290 L866 724 L510 760 Z" fill="#F1E6D0" filter="url(#gouache)"/>
+    <path d="M490 320 L530 320 L530 760 L490 760 Z" fill="#cdbb94" opacity=".7"/>
+  </g>
+  <!-- left page: the previous telegrams, faint carbon copies -->
+  <g stroke="#7d858f" stroke-width="3" opacity=".7" filter="url(#ink-fine)">
+    <path d="M190 380 L470 394 M190 420 L440 432 M190 460 L470 472 M190 540 L460 552 M190 580 L420 590 M190 620 L470 632"/>
+  </g>
+  <text x="190" y="370" font-family="Courier New, monospace" font-size="16" fill="#8f1d1d" transform="rotate(3 190 370)">P.T.T.</text>
+  <!-- right page: the form -->
+  <g stroke="#9C4A1F" stroke-width="2.5" fill="none">
+    <path d="M550 360 L840 336 M550 420 L842 396 M550 480 L844 456 M550 540 L846 516 M550 600 L848 576 M550 660 L850 636"/>
+    <rect x="560" y="320" width="100" height="26" transform="rotate(-4 560 320)"/>
+  </g>
+  <text x="566" y="340" font-family="Georgia, serif" font-size="16" fill="#9C4A1F" transform="rotate(-4 566 340)">TELGRAF</text>
+  <!-- the pasted typed strip -->
+  <g transform="rotate(-4 700 470)">
+    <rect x="560" y="440" width="300" height="56" fill="#E6DCC6" filter="url(#edge)"/>
+    <rect x="560" y="440" width="300" height="56" fill="none" stroke="#b9ad92" stroke-width="2"/>
+    <text x="572" y="478" font-family="Courier New, monospace" font-weight="700" font-size="25" fill="#1e1e22" filter="url(#ink-fine)">GELİYORUM STOP AMA</text>
+  </g>
+  <!-- where the next word should have been: a pencil dot, pressed and left -->
+  <circle cx="862" cy="452" r="4" fill="#3a3a40"/>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M150 300 L510 320 L874 290 L866 724 L510 760 L160 730 Z" stroke-width="12"/>
+    <path d="M510 320 L510 760" stroke-width="6"/>
+  </g>
+  <!-- pencil stub -->
+  <g transform="translate(620 760) rotate(-24)">
+    <g filter="url(#edge)">
+      <path d="M0 0 L180 0 L180 34 L0 34 Z" fill="#E8D27A"/>
+      <path d="M180 0 L230 17 L180 34 Z" fill="#d9b88a"/><path d="M216 12 L230 17 L216 22 Z" fill="#3a3a40"/>
+      <path d="M0 0 L-24 0 L-24 34 L0 34 Z" fill="#9aa0a8"/>
+      <path d="M10 8 L170 8" stroke="#fff3b8" stroke-width="5"/>
+    </g>
+    <path d="M-24 0 L180 0 L230 17 L180 34 L-24 34 Z" fill="none" stroke="#1A1A2E" stroke-width="7" filter="url(#ink)"/>
+  </g>
+</g>

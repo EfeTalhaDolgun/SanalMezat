@@ -1,0 +1,49 @@
+<!-- Kâğıt Yelpaze — Nadir. Story: open it and a city plan appears: narrow streets, a clock tower, two bridges; no atlas has this city. -->
+<defs>
+  <clipPath id="fan"><path d="M512 760 L200 420 A420 420 0 0 1 824 420 Z"/></clipPath>
+</defs>
+<!-- paper leaf with the map -->
+<g filter="url(#edge)">
+  <g clip-path="url(#fan)" filter="url(#gouache)">
+    <rect x="180" y="300" width="670" height="480" fill="#E6DCC6"/>
+    <!-- the river and two bridges -->
+    <path d="M240 520 C340 470 420 560 520 510 C620 460 700 540 800 480" stroke="#6fa0c0" stroke-width="34" fill="none"/>
+    <path d="M400 480 L420 570 M640 470 L660 560" stroke="#8A6A3D" stroke-width="12"/>
+    <!-- a tangle of streets -->
+    <g stroke="#9C4A1F" stroke-width="4" fill="none" opacity=".85">
+      <path d="M300 440 L360 470 L340 520 M360 470 L440 450 L470 410 M440 450 L460 500"/>
+      <path d="M560 420 L600 460 L580 500 M600 460 L680 440 L720 470 M680 440 L690 400"/>
+      <path d="M330 600 L400 590 L440 640 M500 580 L540 620 L620 600 L660 640 M620 600 L640 560"/>
+      <path d="M260 480 L300 440 L320 380 M720 470 L780 430"/>
+    </g>
+    <!-- clock tower -->
+    <g transform="translate(560 360)">
+      <rect x="-14" y="-10" width="28" height="60" fill="#8A6A3D"/>
+      <path d="M-18 -10 L0 -36 L18 -10 Z" fill="#8f1d1d"/>
+      <circle cx="0" cy="8" r="8" fill="#F1E6D0" stroke="#1A1A2E" stroke-width="2"/>
+    </g>
+    <!-- a compass rose in the corner, and a name that isn't a name -->
+    <g transform="translate(320 360)" stroke="#2f4b7c" stroke-width="3" fill="none"><path d="M0 -26 L6 0 L0 26 L-6 0 Z M-26 0 L0 6 L26 0 L0 -6 Z"/></g>
+    <text x="680" y="640" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#2f4b7c" transform="rotate(-14 680 640)">~ ~ ~</text>
+    <!-- pleats: light and shade alternating -->
+    <g fill="#8A6A3D" opacity=".22">
+      <path d="M512 760 L200 420 L252 372 Z"/><path d="M512 760 L304 330 L360 306 Z"/><path d="M512 760 L420 290 L480 282 Z"/>
+      <path d="M512 760 L540 280 L600 286 Z"/><path d="M512 760 L660 304 L716 326 Z"/><path d="M512 760 L770 366 L812 410 Z"/>
+    </g>
+  </g>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M512 760 L200 420 A420 420 0 0 1 824 420 Z" stroke-width="12"/>
+  <path d="M512 760 L252 372 M512 760 L304 330 M512 760 L360 306 M512 760 L420 290 M512 760 L480 282 M512 760 L540 280
+           M512 760 L600 286 M512 760 L660 304 M512 760 L716 326 M512 760 L770 366" stroke-width="3"/>
+</g>
+<!-- bamboo guards and the rivet -->
+<g filter="url(#edge)">
+  <path d="M512 780 L190 410 L214 394 L530 768 Z" fill="#c9a273"/>
+  <path d="M512 780 L834 410 L810 394 L494 768 Z" fill="#a37c4e"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="8" stroke-linejoin="round">
+  <path d="M512 780 L190 410 L214 394 L530 768 Z"/><path d="M512 780 L834 410 L810 394 L494 768 Z"/>
+</g>
+<circle cx="512" cy="770" r="14" fill="#c9a044" stroke="#1A1A2E" stroke-width="6"/>
+<path d="M512 784 C500 820 520 850 500 880" stroke="#8f1d1d" stroke-width="6" fill="none" filter="url(#ink-fine)"/>

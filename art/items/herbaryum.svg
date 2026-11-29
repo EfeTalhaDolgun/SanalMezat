@@ -1,0 +1,34 @@
+<!-- Herbaryum — Nadir. Story: forty-two pressed flowers, each labelled; the forty-third page is empty, its label says "henüz açmadı".
+     Shown open on pages 42 and 43. -->
+<g transform="rotate(4 512 512)">
+  <g filter="url(#edge)">
+    <path d="M140 280 L506 300 L506 770 L150 740 Z" fill="#E6DCC6" filter="url(#gouache)"/>
+    <path d="M506 300 L884 276 L874 744 L506 770 Z" fill="#ece3cf" filter="url(#gouache)"/>
+    <path d="M486 300 L526 300 L526 770 L486 770 Z" fill="#cdbb94" opacity=".7"/>
+    <!-- cloth cover peeking at the edges -->
+    <path d="M130 270 L140 280 L150 740 L136 752 Z M884 276 L898 266 L888 756 L874 744 Z" fill="#2F4A3A"/>
+  </g>
+  <!-- page 42: a pressed poppy, faded to rust, with its paper tape -->
+  <g filter="url(#edge)">
+    <path d="M320 660 C316 600 330 520 320 440" stroke="#6b7a4a" stroke-width="6" fill="none"/>
+    <path d="M320 520 C290 510 270 480 280 460 C300 476 312 494 320 520 Z" fill="#6b7a4a"/>
+    <path d="M320 440 C270 440 250 390 270 360 C290 330 330 340 340 370 C370 340 410 360 400 400 C392 432 360 444 320 440 Z" fill="#a8452e"/>
+    <path d="M300 380 C310 400 330 408 350 398" stroke="#6e2a18" stroke-width="5" fill="none"/>
+    <circle cx="322" cy="404" r="10" fill="#2a2228"/>
+  </g>
+  <path d="M296 556 L348 552" stroke="#F1E6D0" stroke-width="16" opacity=".9"/>
+  <g transform="rotate(2 320 690)">
+    <rect x="230" y="670" width="180" height="40" fill="#F1E6D0" stroke="#8A6A3D" stroke-width="2"/>
+    <text x="320" y="697" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#2f4b7c">42 · gelincik</text>
+  </g>
+  <!-- page 43: empty, only the label, and a faint pencil outline of where it would go -->
+  <path d="M700 640 C696 580 706 500 700 440 M700 440 C670 440 650 400 670 380 C690 360 720 370 724 390" stroke="#b9ad92" stroke-width="3" fill="none" stroke-dasharray="6 6" filter="url(#ink-fine)"/>
+  <g transform="rotate(-2 700 690)">
+    <rect x="600" y="670" width="200" height="40" fill="#F1E6D0" stroke="#8A6A3D" stroke-width="2"/>
+    <text x="700" y="697" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="20" fill="#2f4b7c">43 · henüz açmadı</text>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M140 280 L506 300 L884 276 L874 744 L506 770 L150 740 Z" stroke-width="12"/>
+    <path d="M506 300 L506 770" stroke-width="6"/>
+  </g>
+</g>

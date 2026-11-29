@@ -1,0 +1,75 @@
+<!-- Kervansaray Anahtarı — Efsanevi. Story: a span long, forged iron; opened and closed a caravanserai's gate for three
+     hundred years; as the last caravan passed, the gatekeeper entrusted it to a traveller, whose name is cut into the shaft:
+     legible, yet nobody can say it right. Legendary craft: forged iron with gold-inlaid (koftgari) eight-point star on the bow,
+     complex bit, worn bright where hands turned it, a frayed caravan tassel. -->
+<g transform="translate(512 512) scale(1.1) translate(-500 -500)">
+<defs>
+  <clipPath id="bow"><circle cx="300" cy="320" r="150"/></clipPath>
+  <clipPath id="shaft"><path d="M380 410 L800 760 L770 796 L350 446 Z"/></clipPath>
+</defs>
+<g filter="url(#edge)">
+  <!-- bow ring -->
+  <g clip-path="url(#bow)" filter="url(#gouache)">
+    <rect x="140" y="160" width="320" height="320" fill="#4a4a52"/>
+    <path d="M360 190 C460 260 460 420 380 470 L460 480 L460 160 Z" fill="#1f1f24" opacity=".9"/>
+    <path d="M180 300 C190 240 230 200 280 184" stroke="#8a8c94" stroke-width="20" fill="none" filter="url(#dry-v)"/>
+  </g>
+</g>
+<circle cx="300" cy="320" r="84" fill="#2B1D14" opacity="0"/>
+<!-- gold inlaid eight-point star inside the bow, the opening shaped by it -->
+<g transform="translate(300 320)">
+  <path d="M0 -92 L26 -64 L65 -65 L64 -26 L92 0 L64 26 L65 65 L26 64 L0 92 L-26 64 L-65 65 L-64 26 L-92 0 L-64 -26 L-65 -65 L-26 -64 Z"
+        fill="#e0b532" filter="url(#edge)"/>
+  <path d="M0 -70 L20 -48 L50 -50 L48 -20 L70 0 L48 20 L50 50 L20 48 L0 70 L-20 48 L-50 50 L-48 20 L-70 0 L-48 -20 L-50 -50 L-20 -48 Z"
+        fill="#1d1208"/>
+  <path d="M-30 -80 L-10 -86" stroke="#fff3c0" stroke-width="5"/>
+  <g fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink-fine)">
+    <path d="M0 -92 L26 -64 L65 -65 L64 -26 L92 0 L64 26 L65 65 L26 64 L0 92 L-26 64 L-65 65 L-64 26 L-92 0 L-64 -26 L-65 -65 L-26 -64 Z"/>
+  </g>
+</g>
+<circle cx="300" cy="320" r="150" fill="none" stroke="#1A1A2E" stroke-width="15" filter="url(#ink)"/>
+<!-- koftgari: gold wire hammered into the iron, a ring of curls around the bow and bands on the shaft -->
+<g fill="none" stroke="#e0b532" stroke-width="5" stroke-linecap="round" filter="url(#ink-fine)"><path d="M420.0 306.0 Q434.0 320.0 420.0 334.0"/><path d="M416.2 353.0 Q423.8 371.3 405.5 378.9"/><path d="M394.8 395.0 Q394.8 414.8 375.0 414.8"/><path d="M358.9 425.5 Q351.3 443.8 333.0 436.2"/><path d="M314.0 440.0 Q300.0 454.0 286.0 440.0"/><path d="M267.0 436.2 Q248.7 443.8 241.1 425.5"/><path d="M225.0 414.8 Q205.2 414.8 205.2 395.0"/><path d="M194.5 378.9 Q176.2 371.3 183.8 353.0"/><path d="M180.0 334.0 Q166.0 320.0 180.0 306.0"/><path d="M183.8 287.0 Q176.2 268.7 194.5 261.1"/><path d="M205.2 245.0 Q205.2 225.2 225.0 225.2"/><path d="M241.1 214.5 Q248.7 196.2 267.0 203.8"/><path d="M286.0 200.0 Q300.0 186.0 314.0 200.0"/><path d="M333.0 203.8 Q351.3 196.2 358.9 214.5"/><path d="M375.0 225.2 Q394.8 225.2 394.8 245.0"/><path d="M405.5 261.1 Q423.8 268.7 416.2 287.0"/><circle cx="300" cy="320" r="136"/><path d="M430 452 C470 470 500 500 520 540 M560 560 C600 580 630 610 650 650"/><path d="M452 466 c10 -14 26 -8 22 6 M600 590 c10 -14 26 -8 22 6"/></g>
+<g stroke="#e0b532" stroke-width="10"><path d="M372 424 L404 396 M700 700 L730 672"/></g>
+<!-- collar between bow and shaft -->
+<g filter="url(#edge)"><path d="M380 380 L420 400 L400 452 L350 440 Z" fill="#2a2a30"/></g>
+<path d="M380 380 L420 400 L400 452 L350 440 Z" fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>
+<!-- shaft -->
+<g filter="url(#edge)">
+  <g clip-path="url(#shaft)" filter="url(#gouache)">
+    <rect x="340" y="400" width="480" height="410" fill="#4a4a52"/>
+    <path d="M370 440 L790 790 L800 760 L380 410 Z" fill="#1f1f24" opacity=".7"/>
+    <!-- worn bright where it was gripped and turned -->
+    <path d="M400 430 L560 562" stroke="#a8aab2" stroke-width="12" filter="url(#dry-h)"/>
+  </g>
+</g>
+<!-- the traveller's name cut into the shaft, gold-filled -->
+<text x="0" y="0" font-family="Georgia, serif" font-style="italic" font-size="26" fill="#e0b532" filter="url(#ink-fine)"
+      transform="translate(470 482) rotate(39.8)">Ğılşüvaruk</text>
+<path d="M380 410 L800 760 L770 796 L350 446 Z" fill="none" stroke="#1A1A2E" stroke-width="13" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- the bit: wards cut like a small stair -->
+<g filter="url(#edge)">
+  <path d="M730 700 L800 760 L860 690 L840 674 L820 696 L808 686 L828 662 L808 646 L788 670 L776 660 L796 636 L776 620 Z" fill="#3a3a40" filter="url(#gouache)"/>
+  <path d="M760 680 L790 640" stroke="#8a8c94" stroke-width="6"/>
+</g>
+<path d="M730 700 L800 760 L860 690 L840 674 L820 696 L808 686 L828 662 L808 646 L788 670 L776 660 L796 636 L776 620 Z" fill="none"
+      stroke="#1A1A2E" stroke-width="10" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- warm rim light from the stall lamp so the dark iron reads on dark wood -->
+<path d="M162 300 C170 230 220 180 290 170" stroke="#c9b89a" stroke-width="12" fill="none" opacity=".85" filter="url(#dry-v)"/>
+<path d="M392 404 L790 738" stroke="#c9b89a" stroke-width="8" fill="none" opacity=".8" filter="url(#dry-h)"/>
+<path d="M782 626 L800 640 M736 690 L770 718" stroke="#c9b89a" stroke-width="6" opacity=".8"/>
+<!-- the caravan tassel on a cord through the bow -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M190 410 C170 470 180 540 160 600" stroke="#1A1A2E" stroke-width="14"/>
+  <path d="M190 410 C170 470 180 540 160 600" stroke="#a4271f" stroke-width="6"/>
+</g>
+<g filter="url(#edge)">
+  <path d="M140 600 L182 600 L176 626 L146 626 Z" fill="#e0b532"/>
+  <path d="M146 626 C130 690 140 740 150 770 L172 770 C182 740 190 690 176 626 Z" fill="#a4271f"/>
+  <g stroke="#5e1010" stroke-width="3"><path d="M152 640 L146 764 M160 640 L160 768 M168 640 L174 764"/></g>
+  <path d="M150 770 l-6 20 M160 770 l0 22 M170 770 l6 18" stroke="#a4271f" stroke-width="4"/>
+</g>
+<g fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)">
+  <path d="M140 600 L182 600 L176 626 L146 626 Z"/><path d="M146 626 C130 690 140 740 150 770 L172 770 C182 740 190 690 176 626"/>
+</g>
+</g>

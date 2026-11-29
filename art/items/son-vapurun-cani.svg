@@ -1,0 +1,115 @@
+<!-- Son Vapurun Çanı — Efsanevi. Story detail: never rung on the farewell trip; a white salt mark
+     from that evening's fog still on the clapper. Legendary craft: gilded band, engraving, sea patina. -->
+<defs>
+  <clipPath id="bell">
+    <path d="M420 262 C405 370 385 480 350 580 C320 660 285 708 250 738 Q512 798 774 738 C739 708 704 660 674 580 C639 480 619 370 604 262 Q512 234 420 262 Z"/>
+  </clipPath>
+</defs>
+
+<!-- bracket: an old ship's oak beam -->
+<g filter="url(#edge)">
+  <path d="M176 106 L846 92 L852 154 L172 168 Z" fill="#6b4426" filter="url(#gouache)"/>
+  <path d="M190 122 C400 116 640 110 834 106" stroke="#8a5a34" stroke-width="10" fill="none" filter="url(#dry-h)"/>
+  <path d="M196 150 C420 144 650 140 838 138" stroke="#3e2414" stroke-width="12" fill="none" filter="url(#dry-h)"/>
+  <circle cx="230" cy="136" r="9" fill="#2a2a30"/><circle cx="796" cy="124" r="9" fill="#2a2a30"/>
+</g>
+<path d="M176 106 L846 92 L852 154 L172 168 Z" fill="none" stroke="#1A1A2E" stroke-width="11" stroke-linejoin="round" filter="url(#ink)"/>
+
+<!-- rope lashing through the crown -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M484 156 C478 182 482 208 490 226 M540 156 C546 182 542 208 534 226" stroke="#1A1A2E" stroke-width="26"/>
+  <path d="M484 156 C478 182 482 208 490 226 M540 156 C546 182 542 208 534 226" stroke="#C9A675" stroke-width="13"/>
+</g>
+<g stroke="#8a6a3d" stroke-width="3" filter="url(#ink-fine)">
+  <path d="M477 170 l14 6 M478 186 l14 6 M480 202 l14 6 M533 170 l14 -6 M534 186 l14 -6 M532 202 l14 -6"/>
+</g>
+
+<!-- crown loop -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M464 258 C456 212 476 182 512 180 C548 182 568 212 560 258" stroke="#1A1A2E" stroke-width="48"/>
+  <path d="M464 258 C456 212 476 182 512 180 C548 182 568 212 560 258" stroke="#B8862B" stroke-width="24"/>
+</g>
+<path d="M470 248 C466 216 480 196 502 190" fill="none" stroke="#F7DD8C" stroke-width="7" filter="url(#dry-v)"/>
+<path d="M552 250 C556 222 548 200 532 192" fill="none" stroke="#6E5420" stroke-width="8" filter="url(#dry-v)"/>
+
+<!-- ===== body ===== -->
+<g filter="url(#edge)">
+  <g clip-path="url(#bell)" filter="url(#gouache)">
+    <rect x="200" y="220" width="620" height="620" fill="#B8862B"/>
+    <!-- mid tone turning away -->
+    <path d="M488 240 C500 400 512 540 540 700 L680 790 L700 240 Z" fill="#9c7124" opacity=".8"/>
+    <!-- core shadow -->
+    <path d="M540 240 C556 380 576 520 616 640 C644 712 690 744 780 762 L820 220 Z" fill="#5e4518" opacity=".92"/>
+    <!-- reflected light from the deck, very right edge -->
+    <path d="M600 268 C618 386 648 520 696 624 C722 678 752 714 786 740" fill="none" stroke="#b98a35" stroke-width="22" opacity=".9"/>
+    <!-- lit side -->
+    <path d="M420 250 C405 370 385 480 350 580 C320 660 285 708 250 738 L250 250 Z" fill="#cf9d3a" opacity=".8"/>
+    <!-- sea patina, gathered near the lip and under the band -->
+    <g fill="#5f8f7a" opacity=".8">
+      <circle cx="296" cy="716" r="12"/><circle cx="318" cy="702" r="6"/><circle cx="276" cy="728" r="5"/>
+      <circle cx="694" cy="712" r="14"/><circle cx="718" cy="722" r="7"/><circle cx="664" cy="694" r="5"/>
+      <circle cx="604" cy="664" r="4"/><circle cx="380" cy="668" r="4"/>
+    </g>
+    <path d="M286 700 c10 6 24 6 34 0" fill="none" stroke="#8fc0aa" stroke-width="3" opacity=".7"/>
+  </g>
+</g>
+<!-- dry-brush light on brass -->
+<g clip-path="url(#bell)">
+  <path d="M452 280 C444 390 432 480 410 570 C396 630 370 680 338 722" fill="none" stroke="#F7DD8C" stroke-width="36" filter="url(#dry-v)"/>
+  <path d="M492 290 C490 352 488 414 484 466" fill="none" stroke="#fff0bf" stroke-width="13" filter="url(#dry-v)"/>
+  <path d="M464 300 C462 320 460 340 458 356" fill="none" stroke="#fffaf0" stroke-width="6" filter="url(#dry-v)"/>
+</g>
+
+<!-- dent from decades against the mooring post -->
+<g filter="url(#ink-fine)" fill="none">
+  <path d="M612 468 q16 12 9 32" stroke="#3a280c" stroke-width="6"/>
+  <path d="M604 470 q12 10 7 26" stroke="#e8c271" stroke-width="3"/>
+</g>
+
+<!-- engraved, gold-leafed band -->
+<g filter="url(#ink-fine)" fill="none" stroke="#1A1A2E">
+  <path d="M338 600 Q512 638 686 600" stroke-width="8"/>
+  <path d="M322 640 Q512 682 702 640" stroke-width="8"/>
+</g>
+<path d="M330 620 Q512 660 694 620" fill="none" stroke="#e9c35a" stroke-width="22" opacity=".55" filter="url(#dry-h)"/>
+<g fill="#FFE9A3" stroke="#6E5420" stroke-width="2.5" filter="url(#ink-fine)">
+  <path d="M368 624 l9 -9 l9 9 l-9 9 z"/><path d="M430 634 l9 -9 l9 9 l-9 9 z"/><path d="M503 638 l9 -9 l9 9 l-9 9 z"/>
+  <path d="M576 634 l9 -9 l9 9 l-9 9 z"/><path d="M638 624 l9 -9 l9 9 l-9 9 z"/>
+</g>
+<!-- a small anchor engraved on the shoulder -->
+<g filter="url(#ink-fine)" fill="none" stroke="#5a3f10" stroke-width="5" stroke-linecap="round">
+  <path d="M512 318 L512 380"/><path d="M496 332 L528 332"/><circle cx="512" cy="310" r="8"/>
+  <path d="M488 362 C492 384 532 384 536 362"/>
+</g>
+
+<!-- outline -->
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M420 262 C405 370 385 480 350 580 C320 660 285 708 250 738" stroke-width="11"/>
+  <path d="M604 262 C619 370 639 480 674 580 C704 660 739 708 774 738" stroke-width="14"/>
+  <path d="M420 262 Q512 234 604 262" stroke-width="11"/>
+</g>
+
+<!-- mouth: dark inside, thick lip -->
+<g filter="url(#edge)">
+  <path d="M262 740 Q512 700 762 740 Q512 786 262 740 Z" fill="#2e1f0b"/>
+  <path d="M300 738 Q512 714 724 738" fill="none" stroke="#4a3412" stroke-width="10"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E">
+  <path d="M250 738 Q512 700 774 738" stroke-width="9"/>
+  <path d="M250 738 Q512 800 774 738" stroke-width="13"/>
+</g>
+<path d="M270 748 Q400 772 512 776" fill="none" stroke="#F7DD8C" stroke-width="6" filter="url(#dry-h)"/>
+
+<!-- clapper on its rope; the salt mark from the last evening -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M512 752 C506 780 518 800 512 818" stroke="#1A1A2E" stroke-width="20"/>
+  <path d="M512 752 C506 780 518 800 512 818" stroke="#C9A675" stroke-width="9"/>
+</g>
+<g filter="url(#edge)">
+  <circle cx="512" cy="858" r="44" fill="#8a6524" filter="url(#gouache)"/>
+  <path d="M530 820 A44 44 0 0 1 540 892 A50 50 0 0 0 530 820 Z" fill="#5e4518"/>
+</g>
+<circle cx="512" cy="858" r="44" fill="none" stroke="#1A1A2E" stroke-width="11" filter="url(#ink)"/>
+<path d="M484 832 C476 852 492 866 482 884 C496 892 514 888 520 876 C510 872 500 862 504 846 Z" fill="#F4F0E6" filter="url(#edge)"/><path d="M490 834 C482 850 494 864 486 880" fill="none" stroke="#ffffff" stroke-width="9" filter="url(#dry-v)"/>
+<path d="M496 840 c-4 8 2 14 -2 22" fill="none" stroke="#ffffff" stroke-width="5" filter="url(#ink-fine)"/>
+<g fill="#F4F0E6"><circle cx="520" cy="884" r="3"/><circle cx="530" cy="874" r="2"/><circle cx="478" cy="866" r="2.5"/></g>

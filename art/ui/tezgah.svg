@@ -1,0 +1,56 @@
+<!-- size: 1080x1920 -->
+<!-- Tezgâh: the walnut stall the whole stream is shot from above. Four planks, seams, grain, a tea-glass ring,
+     two knife scratches, a cigarette burn. Calm on purpose: nothing here may compete with the item (DESIGN.md). -->
+<defs>
+  <filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.03" numOctaves="5" seed="4"/>
+    <feColorMatrix values="0 0 0 0 .15  0 0 0 0 .1  0 0 0 0 .06  0 0 0 -1.2 .85"/>
+  </filter>
+  <filter id="grain2" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.075" numOctaves="4" seed="17"/>
+    <feColorMatrix values="0 0 0 0 .32  0 0 0 0 .22  0 0 0 0 .14  0 0 0 -2.2 1.1"/>
+  </filter>
+  <filter id="pores" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="8"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 -.1"/>
+  </filter>
+  <radialGradient id="vignette" cx="50%" cy="42%" r="75%">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0d0805" stop-opacity=".7"/>
+  </radialGradient>
+</defs>
+<rect width="1080" height="1920" fill="#3A2719"/>
+<rect width="1080" height="1920" filter="url(#grain)"/>
+<rect width="1080" height="1920" filter="url(#grain2)" opacity=".22"/>
+<rect width="1080" height="1920" filter="url(#pores)" opacity=".6"/>
+<!-- two knots with the grain swirling round them -->
+<g filter="url(#edge)" fill="none" stroke-linecap="round">
+  <g transform="translate(250 700)">
+    <ellipse rx="34" ry="14" fill="#1f140c"/><ellipse rx="22" ry="8" fill="#4a3220"/>
+    <path d="M-260 -30 C-120 -34 -60 -36 -40 -20 C-20 -2 20 -2 40 -20 C60 -36 140 -34 300 -30" stroke="#24170e" stroke-width="4"/>
+    <path d="M-260 30 C-120 34 -60 36 -40 22 C-20 6 20 6 40 22 C60 36 140 34 300 30" stroke="#24170e" stroke-width="4"/>
+    <path d="M-200 -52 C-100 -56 -40 -60 0 -46 C40 -60 120 -56 240 -52" stroke="#4e3624" stroke-width="3"/>
+  </g>
+  <g transform="translate(820 1250) rotate(4)">
+    <ellipse rx="26" ry="11" fill="#1f140c"/><ellipse rx="16" ry="6" fill="#4a3220"/>
+    <path d="M-280 -24 C-120 -28 -50 -30 -30 -16 C-14 -2 14 -2 30 -16 C50 -30 120 -28 260 -24" stroke="#24170e" stroke-width="4"/>
+    <path d="M-280 24 C-120 28 -50 30 -30 18 C-14 4 14 4 30 18 C50 30 120 28 260 24" stroke="#24170e" stroke-width="4"/>
+  </g>
+</g>
+<!-- plank seams (horizontal boards), each a little crooked -->
+<g filter="url(#edge)" fill="none">
+  <path d="M0 482 C300 478 700 490 1080 484" stroke="#1d130c" stroke-width="5"/>
+  <path d="M0 960 C360 966 720 954 1080 962" stroke="#1d130c" stroke-width="5"/>
+  <path d="M0 1446 C300 1440 760 1452 1080 1444" stroke="#1d130c" stroke-width="5"/>
+  <path d="M0 488 C300 484 700 496 1080 490 M0 966 C360 972 720 960 1080 968 M0 1452 C300 1446 760 1458 1080 1450" stroke="#5a3e28" stroke-width="2" opacity=".6"/>
+</g>
+<!-- old nail heads -->
+<g fill="#1a1512"><circle cx="70" cy="472" r="7"/><circle cx="1010" cy="474" r="7"/><circle cx="66" cy="950" r="7"/><circle cx="1014" cy="952" r="7"/>
+  <circle cx="72" cy="1436" r="7"/><circle cx="1008" cy="1434" r="7"/></g>
+<!-- a tea-glass ring, half there -->
+<path d="M908 1590 A62 62 0 1 1 846 1532" fill="none" stroke="#1a110b" stroke-width="6" opacity=".55" filter="url(#edge)"/>
+<path d="M910 1600 A58 58 0 0 1 858 1650" fill="none" stroke="#1a110b" stroke-width="3" opacity=".4" filter="url(#edge)"/>
+<!-- knife scratches -->
+<g stroke="#6e5038" stroke-width="2.5" opacity=".7" filter="url(#ink-fine)"><path d="M120 1180 l140 -22"/><path d="M134 1196 l90 -12"/></g>
+<!-- a small cigarette burn -->
+<ellipse cx="980" cy="760" rx="16" ry="8" fill="#0d0805" opacity=".7" filter="url(#edge)"/>
+<rect width="1080" height="1920" fill="url(#vignette)"/>

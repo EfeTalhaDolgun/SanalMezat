@@ -1,0 +1,66 @@
+<!-- Müzik Kutusu — Destansı. Story: wound up, it plays a tune written in no music book; the last two notes are always missing,
+     listeners finish them in their heads. Detail: the brass comb with two teeth snapped off at the end. -->
+<defs>
+  <clipPath id="inside"><path d="M250 520 L770 500 L790 640 L240 664 Z"/></clipPath>
+</defs>
+<!-- lid open back, inlaid star of lighter woods -->
+<g filter="url(#edge)">
+  <path d="M250 520 L240 260 L760 236 L770 500 Z" fill="#5a3820" filter="url(#gouache)"/>
+  <path d="M280 500 L272 286 L732 266 L740 482 Z" fill="#6b4426"/>
+  <g transform="translate(506 380)">
+    <path d="M0 -80 L18 -18 L80 0 L18 18 L0 80 L-18 18 L-80 0 L-18 -18 Z" fill="#d9b88a"/>
+    <path d="M0 -80 L18 -18 L0 0 Z M80 0 L18 18 L0 0 Z M0 80 L-18 18 L0 0 Z M-80 0 L-18 -18 L0 0 Z" fill="#a87a52"/>
+  </g>
+  <path d="M290 296 L720 278" stroke="#a87a52" stroke-width="8" filter="url(#dry-h)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M250 520 L240 260 L760 236 L770 500" stroke-width="12"/>
+  <path d="M280 500 L272 286 L732 266 L740 482 Z" stroke-width="4"/>
+</g>
+<!-- mechanism inside: pinned brass cylinder and the steel comb -->
+<g clip-path="url(#inside)">
+  <rect x="230" y="490" width="580" height="190" fill="#5a1a22"/>
+  <g filter="url(#edge)">
+    <rect x="320" y="540" width="300" height="56" rx="26" fill="#c9a044"/>
+    <path d="M330 552 L610 552" stroke="#fff0b0" stroke-width="6"/>
+    <g fill="#5e4518">
+      <circle cx="350" cy="574" r="3.5"/><circle cx="372" cy="566" r="3.5"/><circle cx="398" cy="582" r="3.5"/><circle cx="420" cy="560" r="3.5"/>
+      <circle cx="446" cy="576" r="3.5"/><circle cx="470" cy="568" r="3.5"/><circle cx="498" cy="584" r="3.5"/><circle cx="520" cy="562" r="3.5"/>
+      <circle cx="548" cy="578" r="3.5"/><circle cx="572" cy="570" r="3.5"/><circle cx="596" cy="580" r="3.5"/>
+    </g>
+  </g>
+  <!-- comb: teeth getting shorter left to right; last two broken -->
+  <g fill="#b9c0c7" stroke="#1A1A2E" stroke-width="3" filter="url(#edge)">
+    <path d="M340 600 L620 600 L620 640 L340 640 Z"/>
+  </g>
+  <g stroke="#b9c0c7" stroke-width="12" filter="url(#edge)">
+    <path d="M352 600 L352 556 M376 600 L376 558 M400 600 L400 560 M424 600 L424 562 M448 600 L448 564 M472 600 L472 566
+             M496 600 L496 568 M520 600 L520 570 M544 600 L544 572 M568 600 L568 574"/>
+    <path d="M592 600 L592 590 M612 600 L612 592"/>
+  </g>
+  <!-- governor fan on the right -->
+  <g transform="translate(700 570)" filter="url(#edge)">
+    <path d="M-30 -6 L30 6 M-30 6 L30 -6" stroke="#c9a044" stroke-width="10"/>
+    <circle r="8" fill="#5e4518"/>
+  </g>
+</g>
+<!-- the front of the box -->
+<g filter="url(#edge)"><path d="M240 664 L790 640 L796 740 L246 768 Z" fill="#5a3820" filter="url(#gouache)"/>
+  <path d="M260 690 L780 666" stroke="#8a5a34" stroke-width="10" filter="url(#dry-h)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M250 520 L770 500 L790 640 L240 664 Z" stroke-width="9"/>
+  <path d="M240 664 L246 768 L796 740 L790 640" stroke-width="14"/>
+  <path d="M250 520 L240 664" stroke-width="11"/>
+</g>
+<!-- winding key on the side -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M796 700 L850 700" stroke="#1A1A2E" stroke-width="18"/>
+  <path d="M850 670 C880 660 890 740 850 730 C830 722 830 676 850 670 Z" stroke="#1A1A2E" stroke-width="10"/>
+</g>
+<path d="M850 670 C880 660 890 740 850 730 C830 722 830 676 850 670 Z" fill="#c9a044" filter="url(#edge)"/>
+<!-- two notes drifting up, faint, the rest of the tune nowhere -->
+<g fill="#F1E6D0" opacity=".55" filter="url(#ink-fine)">
+  <path d="M600 200 L600 140 L630 130 L630 190" stroke="#F1E6D0" stroke-width="5" fill="none"/>
+  <ellipse cx="592" cy="200" rx="12" ry="9"/><ellipse cx="622" cy="190" rx="12" ry="9"/>
+</g>

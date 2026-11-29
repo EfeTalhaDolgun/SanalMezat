@@ -1,0 +1,51 @@
+<!-- Gramofon İğneleri — Nadir. Story: twenty needles in a tin, the label names a single record; the record was never found,
+     none of the needles were used. -->
+<defs>
+  <clipPath id="tin"><path d="M260 420 L760 400 L780 640 L280 670 Z"/></clipPath>
+  <clipPath id="lid"><path d="M260 420 L760 400 L730 230 L250 250 Z"/></clipPath>
+  <g id="needle"><path d="M0 0 L5 0 L3 96 L2 104 L1 96 Z"/></g>
+</defs>
+<g transform="rotate(-4 512 512)">
+  <!-- lid, hinged open, its printed label -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#lid)" filter="url(#gouache)">
+      <rect x="240" y="220" width="540" height="210" fill="#c9a044"/>
+      <path d="M600 230 L740 226 L760 410 L620 414 Z" fill="#8a6a2a" opacity=".85"/>
+      <!-- label: a dog listening at a horn? no - an original mark: a gramophone horn shaped like a tulip -->
+      <path d="M330 270 L660 258 L676 390 L344 402 Z" fill="#8f1d1d"/>
+      <path d="M400 360 C420 300 470 290 500 300 C520 280 560 290 560 320 C540 340 500 350 470 340 L440 370 Z" fill="#E8D27A"/>
+      <path d="M470 340 L470 380 M450 380 L490 380" stroke="#E8D27A" stroke-width="6"/>
+      <text x="600" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#F1E6D0">Yalnız</text>
+      <text x="600" y="350" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="#F1E6D0">bu plak için</text>
+      <path d="M270 260 C400 250 520 244 640 240" stroke="#f3d98a" stroke-width="10" fill="none" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <path d="M260 420 L250 250 L730 230 L760 400" fill="none" stroke="#1A1A2E" stroke-width="11" stroke-linejoin="round" filter="url(#ink)"/>
+  <!-- inside: twenty needles in a felt bed, all bright and unused -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#tin)" filter="url(#gouache)">
+      <rect x="250" y="390" width="540" height="290" fill="#5a1a22"/>
+      <path d="M260 420 L760 400 L762 440 L264 460 Z" fill="#3a0e15"/>
+    </g>
+  </g>
+  <g fill="#d6dbe0" stroke="#1A1A2E" stroke-width="2.5">
+    <use href="#needle" transform="translate(330 470) rotate(-80)"/><use href="#needle" transform="translate(330 494) rotate(-80)"/>
+    <use href="#needle" transform="translate(332 518) rotate(-80)"/><use href="#needle" transform="translate(334 542) rotate(-80)"/>
+    <use href="#needle" transform="translate(336 566) rotate(-80)"/><use href="#needle" transform="translate(338 590) rotate(-80)"/>
+    <use href="#needle" transform="translate(340 614) rotate(-80)"/>
+    <use href="#needle" transform="translate(470 464) rotate(-80)"/><use href="#needle" transform="translate(472 488) rotate(-80)"/>
+    <use href="#needle" transform="translate(474 512) rotate(-80)"/><use href="#needle" transform="translate(476 536) rotate(-80)"/>
+    <use href="#needle" transform="translate(478 560) rotate(-80)"/><use href="#needle" transform="translate(480 584) rotate(-80)"/>
+    <use href="#needle" transform="translate(482 608) rotate(-80)"/>
+    <use href="#needle" transform="translate(610 458) rotate(-80)"/><use href="#needle" transform="translate(612 482) rotate(-80)"/>
+    <use href="#needle" transform="translate(614 506) rotate(-80)"/><use href="#needle" transform="translate(616 530) rotate(-80)"/>
+    <use href="#needle" transform="translate(618 554) rotate(-80)"/><use href="#needle" transform="translate(620 578) rotate(-80)"/>
+  </g>
+  <!-- front wall -->
+  <g filter="url(#edge)"><path d="M280 670 L780 640 L784 700 L284 732 Z" fill="#a8822e" filter="url(#gouache)"/></g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M260 420 L760 400 L780 640 L280 670 Z" stroke-width="9"/>
+    <path d="M280 670 L284 732 L784 700 L780 640" stroke-width="13"/>
+    <path d="M260 420 L280 670" stroke-width="11"/>
+  </g>
+</g>

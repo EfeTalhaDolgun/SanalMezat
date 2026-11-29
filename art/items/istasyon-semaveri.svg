@@ -1,0 +1,71 @@
+<!-- İstasyon Semaveri — Destansı. Story: from a small provincial station's buffet; people waiting for trains scratched
+     hundreds of names into the copper; the oldest has "1923" beside it. Epic craft: hammered copper, brass fittings. -->
+<defs>
+  <clipPath id="body">
+    <path d="M330 360 C320 420 300 520 310 620 C320 700 380 740 512 740 C644 740 704 700 714 620 C724 520 704 420 694 360 Z"/>
+  </clipPath>
+</defs>
+<!-- chimney and teapot crown -->
+<g filter="url(#edge)">
+  <path d="M470 180 L554 180 L560 300 L464 300 Z" fill="#a8822e" filter="url(#gouache)"/>
+  <path d="M430 300 L594 300 L620 360 L404 360 Z" fill="#b8642e" filter="url(#gouache)"/>
+  <path d="M480 190 L486 290" stroke="#f3d98a" stroke-width="8" filter="url(#dry-v)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M470 180 L554 180 L560 300 L464 300 Z" stroke-width="10"/><path d="M430 300 L594 300 L620 360 L404 360 Z" stroke-width="10"/>
+</g>
+<!-- handles -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M320 420 C250 420 250 520 312 520 M704 420 C774 420 774 520 712 520" stroke="#1A1A2E" stroke-width="26"/>
+  <path d="M320 420 C250 420 250 520 312 520 M704 420 C774 420 774 520 712 520" stroke="#3a2414" stroke-width="12"/>
+</g>
+<!-- copper body -->
+<g filter="url(#edge)">
+  <g clip-path="url(#body)" filter="url(#gouache)">
+    <rect x="290" y="350" width="440" height="400" fill="#b8642e"/>
+    <!-- hammer marks -->
+    <g fill="#9a4e20" opacity=".7">
+      <ellipse cx="380" cy="420" rx="16" ry="10"/><ellipse cx="440" cy="460" rx="16" ry="10"/><ellipse cx="400" cy="520" rx="16" ry="10"/>
+      <ellipse cx="560" cy="440" rx="16" ry="10"/><ellipse cx="620" cy="500" rx="16" ry="10"/><ellipse cx="500" cy="560" rx="16" ry="10"/>
+      <ellipse cx="370" cy="620" rx="16" ry="10"/><ellipse cx="600" cy="640" rx="16" ry="10"/>
+    </g>
+    <path d="M600 360 C680 440 700 600 650 740 L730 750 L730 350 Z" fill="#5c2a12" opacity=".85"/>
+    <path d="M350 420 C340 500 344 600 370 680" stroke="#f0a86a" stroke-width="26" fill="none" filter="url(#dry-v)"/>
+    <path d="M392 400 C386 440 386 480 390 520" stroke="#ffd0a0" stroke-width="8" fill="none" filter="url(#dry-v)"/>
+    <!-- engraved band -->
+    <path d="M310 600 Q512 640 714 600" stroke="#5c2a12" stroke-width="6" fill="none"/>
+    <path d="M310 620 Q512 660 714 620" stroke="#5c2a12" stroke-width="6" fill="none"/>
+  </g>
+</g>
+<!-- the scratched names, all over, at every angle -->
+<g filter="url(#ink-fine)" fill="#ffd8b0" font-family="Segoe Print, Comic Sans MS, cursive" opacity=".9">
+  <text x="420" y="430" font-size="22" transform="rotate(-8 420 430)">Ayten</text>
+  <text x="520" y="470" font-size="18" transform="rotate(6 520 470)">M.K.</text>
+  <text x="380" y="500" font-size="20" transform="rotate(4 380 500)">Hasan 61</text>
+  <text x="490" y="540" font-size="24" transform="rotate(-4 490 540)">Nermin</text>
+  <text x="400" y="580" font-size="18" transform="rotate(-12 400 580)">Rıza</text>
+  <text x="580" y="580" font-size="16" transform="rotate(10 580 580)">S + T</text>
+  <text x="420" y="690" font-size="22" transform="rotate(2 420 690)">Kemal</text>
+  <text x="520" y="700" font-size="18" transform="rotate(-6 520 700)">1923 · Halil</text>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M330 360 C320 420 300 520 310 620 C320 700 380 740 512 740" stroke-width="12"/>
+  <path d="M694 360 C704 420 724 520 714 620 C704 700 644 740 512 740" stroke-width="15"/>
+</g>
+<!-- brass tap -->
+<g filter="url(#edge)">
+  <path d="M500 640 L560 640 L560 660 L620 680 L620 700 L560 690 L556 720 L504 720 Z" fill="#c9a044"/>
+  <circle cx="530" cy="630" r="16" fill="#c9a044"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="8" stroke-linejoin="round">
+  <path d="M500 640 L560 640 L560 660 L620 680 L620 700 L560 690 L556 720 L504 720 Z"/><circle cx="530" cy="630" r="16"/>
+</g>
+<!-- tray and feet -->
+<g filter="url(#edge)">
+  <path d="M380 740 L644 740 L680 800 L344 800 Z" fill="#a8822e" filter="url(#gouache)"/>
+  <path d="M260 800 L764 800 L780 840 L244 840 Z" fill="#b8642e" filter="url(#gouache)"/>
+  <path d="M280 812 L740 812" stroke="#f0a86a" stroke-width="8" filter="url(#dry-h)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M380 740 L644 740 L680 800 L344 800 Z" stroke-width="10"/><path d="M260 800 L764 800 L780 840 L244 840 Z" stroke-width="12"/>
+</g>

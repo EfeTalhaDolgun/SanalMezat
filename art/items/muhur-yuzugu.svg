@@ -1,0 +1,40 @@
+<!-- Mühür Yüzüğü — Nadir. Story: silver, with a fish biting its own tail; no family claims the crest, yet it keeps turning up
+     on old letter seals. Shown beside a red wax impression of the same crest. -->
+<defs>
+  <clipPath id="face"><ellipse cx="440" cy="400" rx="130" ry="112"/></clipPath>
+  <g id="fish">
+    <path d="M-60 0 C-60 -50 0 -70 40 -40 C60 -26 66 -6 60 10 C50 40 10 58 -20 50 C-46 44 -60 24 -60 0 Z" fill="none" stroke-width="9"/>
+    <path d="M60 10 L80 -10 L84 22 Z"/>
+    <circle cx="36" cy="-20" r="6"/>
+    <path d="M-20 -30 q10 10 0 20 M0 -40 q10 12 0 24 M20 -36 q8 10 0 20" fill="none" stroke-width="4"/>
+  </g>
+</defs>
+<!-- band -->
+<g filter="url(#ink)" fill="none">
+  <ellipse cx="460" cy="600" rx="150" ry="170" stroke="#1A1A2E" stroke-width="76"/>
+  <ellipse cx="460" cy="600" rx="150" ry="170" stroke="#b9c0c7" stroke-width="50"/>
+</g>
+<path d="M330 560 C330 480 380 440 430 432" stroke="#ffffff" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+<path d="M590 640 C580 720 530 760 470 772" stroke="#5c6470" stroke-width="18" fill="none" filter="url(#dry-v)"/>
+<!-- signet face -->
+<g filter="url(#edge)">
+  <ellipse cx="440" cy="400" rx="150" ry="130" fill="#9aa2ab" filter="url(#gouache)"/>
+  <g clip-path="url(#face)">
+    <rect x="300" y="280" width="280" height="240" fill="#c9ced3"/>
+    <path d="M500 290 C580 340 580 460 520 510 L580 520 L580 280 Z" fill="#7d858f" opacity=".8"/>
+  </g>
+</g>
+<g stroke="#3a4048" fill="#3a4048" filter="url(#ink-fine)"><use href="#fish" transform="translate(440 404) scale(1.2)"/></g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E">
+  <ellipse cx="440" cy="400" rx="150" ry="130" stroke-width="12"/>
+  <ellipse cx="440" cy="400" rx="130" ry="112" stroke-width="5"/>
+</g>
+<!-- the wax impression -->
+<g filter="url(#edge)">
+  <path d="M640 640 C640 590 700 560 760 566 C820 572 860 620 852 680 C846 740 790 776 730 770 C670 764 640 700 640 640 Z" fill="#8f1d1d" filter="url(#gouache)"/>
+  <ellipse cx="748" cy="668" rx="74" ry="64" fill="#a4271f"/>
+</g>
+<g stroke="#5e1010" fill="#5e1010" filter="url(#ink-fine)"><use href="#fish" transform="translate(748 670) scale(.72) scale(-1 1)"/></g>
+<path d="M690 630 C700 610 720 600 742 598" stroke="#d9645a" stroke-width="7" fill="none" filter="url(#dry-v)"/>
+<path d="M640 640 C640 590 700 560 760 566 C820 572 860 620 852 680 C846 740 790 776 730 770 C670 764 640 700 640 640 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>

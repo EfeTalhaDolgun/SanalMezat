@@ -1,0 +1,41 @@
+<!-- Gazete Gemi — Sıradan. Story: folded from the sports page; a derby that ended 3-2 is readable on its deck. -->
+<defs>
+  <clipPath id="sail"><path d="M512 170 L700 520 L324 520 Z"/></clipPath>
+  <clipPath id="hull"><path d="M200 520 L824 520 L712 720 L312 720 Z"/></clipPath>
+  <!-- newsprint: columns of grey "text" -->
+  <pattern id="print" width="64" height="18" patternUnits="userSpaceOnUse">
+    <rect width="64" height="18" fill="#e4ded0"/>
+    <path d="M4 9 L28 9 M34 9 L60 9" stroke="#8d897f" stroke-width="5" stroke-dasharray="7 3 12 3 5 3"/>
+  </pattern>
+</defs>
+<g transform="rotate(-4 512 512)">
+  <!-- sail (front flap) -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#sail)" filter="url(#gouache)">
+      <rect x="300" y="160" width="420" height="380" fill="url(#print)"/>
+      <path d="M512 170 L700 520 L512 520 Z" fill="#7d786c" opacity=".45"/>
+      <!-- a headline and a photo block -->
+      <rect x="430" y="330" width="150" height="22" fill="#2a2a2e"/>
+      <rect x="420" y="372" width="96" height="70" fill="#6e6b63"/>
+      <path d="M430 430 c14 -20 30 -30 40 -10 c10 -16 24 -18 36 4" stroke="#2a2a2e" stroke-width="5" fill="none"/>
+    </g>
+  </g>
+  <!-- hull -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#hull)" filter="url(#gouache)">
+      <rect x="190" y="510" width="650" height="220" fill="url(#print)"/>
+      <path d="M560 520 L824 520 L712 720 L560 720 Z" fill="#7d786c" opacity=".45"/>
+      <!-- the score, big and bold -->
+      <text x="470" y="650" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="110" fill="#1e1e22"
+            transform="rotate(2 470 650)">3-2</text>
+      <path d="M260 540 L760 540" stroke="#1e1e22" stroke-width="10"/>
+    </g>
+  </g>
+  <!-- water stain creeping up from the bottom -->
+  <path d="M320 700 C380 680 420 700 470 690 C540 676 600 700 700 690 L712 720 L312 720 Z" fill="#b8a98a" opacity=".55" filter="url(#edge)"/>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M512 170 L700 520 L324 520 Z" stroke-width="11"/>
+    <path d="M200 520 L824 520 L712 720 L312 720 Z" stroke-width="13"/>
+    <path d="M512 170 L512 520" stroke-width="5"/>
+  </g>
+</g>

@@ -1,0 +1,54 @@
+<!-- Kadife Kutulu Satranç — Destansı. Story: ivory pieces, velvet slots; in the white king's place sits a coat button;
+     whoever won the last game pocketed the king as a keepsake. Shown: open box, the button in the king's slot. -->
+<defs>
+  <clipPath id="tray"><path d="M180 420 L844 400 L870 760 L160 790 Z"/></clipPath>
+  <g id="pawn"><path d="M-14 30 C-14 10 -8 0 -6 -6 C-14 -10 -14 -24 0 -26 C14 -24 14 -10 6 -6 C8 0 14 10 14 30 Z"/></g>
+  <g id="rook"><path d="M-16 32 L-14 -10 L-18 -10 L-18 -28 L-10 -28 L-10 -20 L-4 -20 L-4 -28 L4 -28 L4 -20 L10 -20 L10 -28 L18 -28 L18 -10 L14 -10 L16 32 Z"/></g>
+  <g id="bishop"><path d="M-16 32 C-14 10 -10 0 -8 -6 C-16 -16 -10 -36 0 -42 C10 -36 16 -16 8 -6 C10 0 14 10 16 32 Z M0 -46 a4 4 0 1 1 0.1 0"/></g>
+  <g id="queen"><path d="M-18 34 C-16 10 -10 -4 -10 -14 L-18 -36 L-8 -24 L0 -42 L8 -24 L18 -36 L10 -14 C10 -4 16 10 18 34 Z"/></g>
+</defs>
+<!-- lid, standing open behind, quilted velvet inside -->
+<g filter="url(#edge)">
+  <path d="M190 420 L170 160 L830 140 L834 400 Z" fill="#3e2414" filter="url(#gouache)"/>
+  <path d="M220 400 L204 190 L800 172 L804 384 Z" fill="#5a1a22"/>
+  <g stroke="#3a0e15" stroke-width="4"><path d="M206 260 L802 242 M210 330 L804 314 M320 186 L326 396 M460 182 L466 392 M600 178 L604 388 M720 174 L726 386"/></g>
+  <path d="M240 210 L780 194" stroke="#a8505c" stroke-width="10" filter="url(#dry-h)"/>
+</g>
+<path d="M190 420 L170 160 L830 140 L834 400" fill="none" stroke="#1A1A2E" stroke-width="12" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- tray with green velvet slots -->
+<g filter="url(#edge)">
+  <g clip-path="url(#tray)" filter="url(#gouache)">
+    <rect x="150" y="390" width="730" height="410" fill="#3e2414"/>
+    <path d="M210 450 L820 432 L838 730 L196 756 Z" fill="#2F4A3A"/>
+    <path d="M220 470 L800 452" stroke="#5e8a72" stroke-width="12" filter="url(#dry-h)"/>
+  </g>
+</g>
+<!-- the pieces lying in their slots -->
+<g filter="url(#edge)" fill="#ece0c4" stroke="#1A1A2E" stroke-width="5">
+  <use href="#rook" transform="translate(270 540) rotate(90) scale(1.55)"/><use href="#bishop" transform="translate(360 540) rotate(90) scale(1.55)"/>
+  <use href="#queen" transform="translate(470 534) rotate(90) scale(1.55)"/>
+  <use href="#bishop" transform="translate(690 528) rotate(90) scale(1.55)"/><use href="#rook" transform="translate(770 524) rotate(90) scale(1.55)"/>
+  <use href="#pawn" transform="translate(260 660) rotate(90) scale(1.55)"/><use href="#pawn" transform="translate(330 656) rotate(90) scale(1.55)"/>
+  <use href="#pawn" transform="translate(400 654) rotate(90) scale(1.55)"/><use href="#pawn" transform="translate(470 652) rotate(90) scale(1.55)"/>
+  <use href="#pawn" transform="translate(540 650) rotate(90) scale(1.55)"/><use href="#pawn" transform="translate(610 648) rotate(90) scale(1.55)"/>
+  <use href="#pawn" transform="translate(680 646) rotate(90) scale(1.55)"/><use href="#pawn" transform="translate(750 644) rotate(90) scale(1.55)"/>
+</g>
+<!-- the king's slot: a big brown coat button instead -->
+<g filter="url(#edge)">
+  <circle cx="580" cy="532" r="38" fill="#6b3f22"/>
+  <circle cx="580" cy="532" r="28" fill="none" stroke="#43260f" stroke-width="4"/>
+  <g fill="#2B1D14"><circle cx="570" cy="522" r="5"/><circle cx="590" cy="522" r="5"/><circle cx="570" cy="542" r="5"/><circle cx="590" cy="542" r="5"/></g>
+  <path d="M570 522 L590 542 M590 522 L570 542" stroke="#d9c28f" stroke-width="3"/>
+</g>
+<circle cx="580" cy="532" r="38" fill="none" stroke="#1A1A2E" stroke-width="7" filter="url(#ink)"/>
+<!-- ivory highlights -->
+<g stroke="#ffffff" stroke-width="4" opacity=".8"><path d="M244 528 L296 528 M334 530 L392 530 M436 524 L500 524 M660 518 L716 518"/></g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M180 420 L844 400 L870 760 L160 790 Z" stroke-width="14"/>
+  <path d="M210 450 L820 432 L838 730 L196 756 Z" stroke-width="5"/>
+</g>
+<!-- brass corner and clasp: epic gets the metal -->
+<g fill="#c9a044" stroke="#1A1A2E" stroke-width="6">
+  <path d="M160 790 L210 788 L196 744 Z"/><path d="M870 760 L820 762 L838 716 Z"/>
+  <rect x="490" y="776" width="50" height="30" rx="5"/>
+</g>

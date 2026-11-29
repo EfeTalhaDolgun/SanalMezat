@@ -1,0 +1,31 @@
+<!-- Boş Çerçeve — Sıradan. Story: walnut frame, glass intact; instead of a photo, a pencilled note: "buraya biz gelecektik". -->
+<g transform="rotate(5 512 512)">
+  <!-- frame -->
+  <g filter="url(#edge)">
+    <path d="M250 200 L774 200 L774 824 L250 824 Z M320 270 L320 754 L704 754 L704 270 Z" fill="#5a3820" fill-rule="evenodd" filter="url(#gouache)"/>
+    <path d="M250 200 L774 200 L704 270 L320 270 Z" fill="#7d5232"/>
+    <path d="M250 200 L320 270 L320 754 L250 824 Z" fill="#6b4426"/>
+    <path d="M774 200 L774 824 L704 754 L704 270 Z" fill="#3e2414"/>
+    <path d="M270 220 L740 220" stroke="#a87a52" stroke-width="8" filter="url(#dry-h)"/>
+    <path d="M300 790 L740 790" stroke="#2a170a" stroke-width="10" filter="url(#dry-h)"/>
+  </g>
+  <!-- the paper inside, and the glass over it -->
+  <g filter="url(#edge)">
+    <rect x="320" y="270" width="384" height="484" fill="#E6DCC6" filter="url(#gouache)"/>
+    <path d="M320 270 L704 270 L704 300 L320 300 Z" fill="#cdbb94" opacity=".6"/>
+  </g>
+  <g transform="rotate(-3 512 520)" filter="url(#ink-fine)">
+    <text x="512" y="500" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="40" fill="#5c5a58">buraya</text>
+    <text x="512" y="560" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="40" fill="#5c5a58">biz</text>
+    <text x="512" y="620" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="40" fill="#5c5a58">gelecektik</text>
+  </g>
+  <path d="M340 290 L460 290 L340 420 Z" fill="#ffffff" opacity=".3"/>
+  <path d="M520 290 L560 290 L340 560 L340 510 Z" fill="#ffffff" opacity=".18"/>
+  <!-- a pale rectangle where a photo once rested? no: only pin holes where someone tried -->
+  <g fill="#8A6A3D"><circle cx="380" cy="330" r="3"/><circle cx="644" cy="330" r="3"/></g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M250 200 L774 200 L774 824 L250 824 Z" stroke-width="13"/>
+    <path d="M320 270 L704 270 L704 754 L320 754 Z" stroke-width="9"/>
+    <path d="M250 200 L320 270 M774 200 L704 270 M774 824 L704 754 M250 824 L320 754" stroke-width="6"/>
+  </g>
+</g>

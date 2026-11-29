@@ -1,0 +1,7 @@
+<!-- size: 940x880 -->
+<!-- The display case's glass, laid over the item: two faint reflections and a dust line on the bottom rail. -->
+<path d="M84 90 L856 80 L862 720 L88 728 Z" fill="#cfe0e6" opacity=".06"/>
+<path d="M100 100 L300 98 L100 420 Z" fill="#ffffff" opacity=".13"/>
+<path d="M360 96 L420 95 L100 620 L100 520 Z" fill="#ffffff" opacity=".08"/>
+<path d="M846 420 L850 700 L680 706 Z" fill="#ffffff" opacity=".06"/>
+<path d="M96 712 C300 708 600 704 850 702" stroke="#E6DCC6" stroke-width="5" opacity=".25" filter="url(#dry-h)"/>

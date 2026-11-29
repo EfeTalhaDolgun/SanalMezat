@@ -1,0 +1,48 @@
+<!-- Pirinç Dürbün — Nadir. Story: wherever it's left at night, by morning it is turned toward the same balcony across the way;
+     that balcony has been empty for years. Shown as a small brass spyglass, extended, on its folding stand. -->
+<defs>
+  <clipPath id="tube1"><path d="M220 520 L460 430 L486 500 L246 590 Z"/></clipPath>
+  <clipPath id="tube2"><path d="M450 440 L640 368 L660 420 L470 492 Z"/></clipPath>
+  <clipPath id="tube3"><path d="M630 372 L790 312 L812 380 L652 440 Z"/></clipPath>
+</defs>
+<!-- tripod legs -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M520 470 L380 820 M520 470 L520 840 M520 470 L660 810" stroke="#1A1A2E" stroke-width="22"/>
+  <path d="M520 470 L380 820 M520 470 L520 840 M520 470 L660 810" stroke="#6b4426" stroke-width="10"/>
+</g>
+<!-- eyepiece tube (widest, brass) -->
+<g filter="url(#edge)">
+  <g clip-path="url(#tube3)" filter="url(#gouache)">
+    <rect x="620" y="300" width="200" height="150" fill="#a07a34"/>
+    <path d="M640 420 L812 360 L812 440 L640 440 Z" fill="#5e4518" opacity=".85"/>
+    <path d="M640 380 L790 324" stroke="#f3d98a" stroke-width="10" filter="url(#dry-h)"/>
+  </g>
+  <g clip-path="url(#tube2)" filter="url(#gouache)">
+    <rect x="440" y="360" width="230" height="140" fill="#b8903f"/>
+    <path d="M460 470 L660 396 L660 500 L460 500 Z" fill="#6e5420" opacity=".85"/>
+    <path d="M460 450 L630 386" stroke="#f3d98a" stroke-width="8" filter="url(#dry-h)"/>
+  </g>
+  <!-- objective barrel, wrapped in worn leather -->
+  <g clip-path="url(#tube1)" filter="url(#gouache)">
+    <rect x="210" y="420" width="290" height="180" fill="#6b3f22"/>
+    <path d="M240 570 L480 480 L500 600 L240 600 Z" fill="#43260f" opacity=".85"/>
+    <path d="M240 530 L450 452" stroke="#a87a52" stroke-width="10" filter="url(#dry-h)"/>
+  </g>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M220 520 L460 430 L486 500 L246 590 Z" stroke-width="12"/>
+  <path d="M450 440 L640 368 L660 420 L470 492" stroke-width="10"/>
+  <path d="M630 372 L790 312 L812 380 L652 440" stroke-width="10"/>
+</g>
+<!-- objective lens catching the light -->
+<g filter="url(#edge)">
+  <ellipse cx="232" cy="556" rx="22" ry="46" transform="rotate(-20 232 556)" fill="#8fb8c8"/>
+  <path d="M226 528 q8 10 4 28" stroke="#ffffff" stroke-width="6" fill="none"/>
+</g>
+<ellipse cx="232" cy="556" rx="22" ry="46" transform="rotate(-20 232 556)" fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>
+<!-- brass rings -->
+<g fill="#c9a044" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)">
+  <path d="M440 436 L466 428 L494 504 L468 512 Z"/><path d="M626 372 L648 364 L668 424 L646 432 Z"/><path d="M786 312 L810 304 L834 374 L810 382 Z"/>
+</g>
+<!-- a small scratched arrow on the eyepiece ring, pointing the way it always ends up facing -->
+<path d="M712 350 l30 -10 m-8 -8 l8 8 l-6 10" stroke="#3a280c" stroke-width="4" fill="none" filter="url(#ink-fine)"/>

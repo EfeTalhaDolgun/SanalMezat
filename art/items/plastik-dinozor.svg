@@ -1,0 +1,56 @@
+<!-- Plastik Dinozor — Sıradan. Story: green, right arm snapped off, milk-tooth marks on the tail; its owner became a dentist.
+     Details: mould seam along the body, a stump where the arm was, bite dents on the tail. -->
+<defs>
+  <clipPath id="dino">
+    <path d="M214 318 C220 262 270 232 330 236 L420 244 C452 248 470 270 466 300 L460 330
+             C500 360 540 380 600 392 C700 410 790 440 860 500 C890 526 884 556 850 548
+             C780 532 720 520 668 528 C650 560 640 600 642 640 L652 760 C654 784 640 796 616 796 L560 796
+             C540 796 540 776 560 770 L592 762 L580 660 C560 640 530 632 500 640 L520 760
+             C524 784 508 796 488 796 L432 796 C410 796 412 776 432 770 L462 762 L440 620
+             C400 580 380 520 384 460 C384 420 372 392 340 384 L250 380 C226 378 210 356 214 318 Z"/>
+  </clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#dino)" filter="url(#gouache)">
+    <rect x="200" y="220" width="700" height="600" fill="#4F7A3A"/>
+    <!-- belly and the side away from the light -->
+    <path d="M380 470 C400 580 470 640 560 640 C640 640 700 560 700 520 L900 560 L900 820 L200 820 L200 470 Z" fill="#355428" opacity=".9"/>
+    <!-- plastic sheen: hard, small, bright -->
+    <path d="M280 254 C320 246 380 248 420 256" fill="none" stroke="#b6d39a" stroke-width="12" filter="url(#dry-h)"/>
+    <path d="M480 360 C560 392 660 410 760 440" fill="none" stroke="#8fb874" stroke-width="16" filter="url(#dry-h)"/>
+    <path d="M440 380 C430 420 428 460 440 500" fill="none" stroke="#8fb874" stroke-width="10" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- mould seam -->
+<path d="M240 300 C300 290 380 300 450 320 C540 360 640 400 760 446 C800 462 840 486 862 510" fill="none"
+      stroke="#2c4520" stroke-width="3" stroke-dasharray="30 6 4 6" filter="url(#ink-fine)"/>
+<!-- tiny painted-on eye and nostril, paint half rubbed off -->
+<circle cx="300" cy="280" r="11" fill="#E8D27A" stroke="#1A1A2E" stroke-width="4"/>
+<circle cx="302" cy="282" r="4" fill="#1A1A2E"/>
+<path d="M222 300 q6 -4 10 0" stroke="#1A1A2E" stroke-width="4" fill="none"/>
+<!-- jaw line and teeth -->
+<path d="M222 336 C260 346 320 352 380 344" fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink-fine)"/>
+<g fill="#F1E6D0" stroke="#1A1A2E" stroke-width="2.5">
+  <path d="M240 338 l6 12 l6 -10 Z"/><path d="M270 342 l6 12 l6 -10 Z"/><path d="M300 344 l6 12 l6 -10 Z"/><path d="M330 344 l6 12 l6 -10 Z"/>
+</g>
+<!-- the left arm (still there) -->
+<g filter="url(#edge)">
+  <path d="M430 420 C450 440 460 470 446 486 L432 480 L440 470 L424 474 L430 462 C420 450 416 436 430 420 Z" fill="#4F7A3A"/>
+</g>
+<path d="M430 420 C450 440 460 470 446 486 L432 480 L440 470 L424 474 L430 462 C420 450 416 436 430 420 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="6" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- the stump where the right arm snapped -->
+<ellipse cx="470" cy="452" rx="14" ry="10" fill="#7fa362" stroke="#1A1A2E" stroke-width="5" filter="url(#ink)"/>
+<path d="M462 448 l6 4 l-4 4 l8 2" stroke="#355428" stroke-width="2.5" fill="none"/>
+<!-- milk-tooth dents on the tail -->
+<g fill="none" stroke="#2c4520" stroke-width="5" stroke-linecap="round" filter="url(#ink-fine)">
+  <path d="M800 470 q6 8 14 6"/><path d="M820 480 q6 8 14 6"/><path d="M790 520 q8 -6 14 -2"/><path d="M812 528 q8 -6 14 -2"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M214 318 C220 262 270 232 330 236 L420 244 C452 248 470 270 466 300 L460 330
+           C500 360 540 380 600 392 C700 410 790 440 860 500 C890 526 884 556 850 548" stroke-width="11"/>
+  <path d="M850 548 C780 532 720 520 668 528 C650 560 640 600 642 640 L652 760 C654 784 640 796 616 796 L560 796
+           C540 796 540 776 560 770 L592 762 L580 660 C560 640 530 632 500 640 L520 760
+           C524 784 508 796 488 796 L432 796 C410 796 412 776 432 770 L462 762 L440 620
+           C400 580 380 520 384 460 C384 420 372 392 340 384 L250 380 C226 378 210 356 214 318" stroke-width="14"/>
+</g>

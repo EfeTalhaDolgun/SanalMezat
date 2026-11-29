@@ -1,0 +1,46 @@
+<!-- Fener Merceği Parçası — Destansı (fener serisi). Story: from the lighthouse whose keeper's lamp never went out in forty
+     years; broken one storm night; this slice still throws a candle flame to the far side of a room.
+     Shown: a wedge of Fresnel lens, stepped prisms, a beam of light fanning out of it onto the table. -->
+<defs>
+  <clipPath id="glass"><path d="M300 760 L380 260 C520 230 640 250 760 300 L700 780 C560 740 420 740 300 760 Z"/></clipPath>
+</defs>
+<!-- the thrown beam -->
+<path d="M720 520 L1000 400 L1000 700 Z" fill="#f3d98a" opacity=".35" filter="url(#edge)"/>
+<path d="M720 520 L1000 470 M720 520 L1000 560 M720 520 L1000 640" stroke="#fff3c0" stroke-width="4" opacity=".6"/>
+<!-- candle stub feeding it (small, behind) -->
+<g filter="url(#edge)">
+  <rect x="150" y="560" width="70" height="140" fill="#E6DCC6"/>
+  <path d="M185 560 C170 520 178 490 185 470 C192 490 200 520 185 560 Z" fill="#E8D27A"/>
+</g>
+<rect x="150" y="560" width="70" height="140" fill="none" stroke="#1A1A2E" stroke-width="8" filter="url(#ink)"/>
+<!-- glass slice -->
+<g filter="url(#edge)">
+  <g clip-path="url(#glass)">
+    <rect x="290" y="230" width="480" height="560" fill="#b8d8d0" opacity=".55"/>
+    <!-- concentric prism steps -->
+    <g fill="none" stroke-width="18">
+      <path d="M300 300 C460 290 600 310 740 360" stroke="#e8f6f2"/>
+      <path d="M300 380 C460 370 600 390 730 440" stroke="#8fb8b0"/>
+      <path d="M300 460 C460 450 600 470 720 520" stroke="#e8f6f2"/>
+      <path d="M300 540 C460 530 600 550 712 600" stroke="#8fb8b0"/>
+      <path d="M300 620 C460 610 600 630 704 680" stroke="#e8f6f2"/>
+      <path d="M300 700 C460 690 600 710 700 760" stroke="#8fb8b0"/>
+    </g>
+    <!-- the light inside the glass, gathered toward the right -->
+    <path d="M420 300 L720 520 L420 760 Z" fill="#f3d98a" opacity=".4"/>
+    <path d="M620 260 C680 400 690 600 650 780 L760 780 L760 260 Z" fill="#2c4a44" opacity=".35"/>
+  </g>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M300 760 L380 260 C520 230 640 250 760 300 L700 780 C560 740 420 740 300 760 Z" stroke-width="13"/>
+  <g stroke-width="4" opacity=".8">
+    <path d="M300 340 C460 330 600 350 736 400"/><path d="M300 420 C460 410 600 430 726 480"/><path d="M300 500 C460 490 600 510 716 560"/>
+    <path d="M300 580 C460 570 600 590 708 640"/><path d="M300 660 C460 650 600 670 702 720"/>
+  </g>
+</g>
+<!-- the storm break: jagged edge with tiny chips, and the brass frame fragment still riveted on top -->
+<path d="M380 260 L400 236 L430 250 L452 230 L480 248 L510 232 L540 246" fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink-fine)"/>
+<g filter="url(#edge)"><path d="M560 240 L760 296 L770 270 L566 214 Z" fill="#a8822e" filter="url(#gouache)"/></g>
+<path d="M560 240 L760 296 L770 270 L566 214 Z" fill="none" stroke="#1A1A2E" stroke-width="8" filter="url(#ink)"/>
+<g fill="#5e4518"><circle cx="600" cy="236" r="6"/><circle cx="690" cy="262" r="6"/></g>
+<path d="M330 700 C346 600 360 480 384 320" stroke="#ffffff" stroke-width="14" opacity=".8" fill="none" filter="url(#dry-v)"/>

@@ -1,0 +1,45 @@
+<!-- "En İyi Amca" Kupası — Sıradan. Story: enamel, chipped rim; nobody knows which uncle (three candidates). -->
+<defs>
+  <clipPath id="mug"><path d="M300 300 L640 300 L628 760 Q470 800 312 760 Z"/></clipPath>
+</defs>
+<g transform="rotate(4 512 512)">
+  <!-- handle -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round">
+    <path d="M636 380 C760 370 790 460 770 540 C752 610 700 640 632 640" stroke="#1A1A2E" stroke-width="66"/>
+    <path d="M636 380 C760 370 790 460 770 540 C752 610 700 640 632 640" stroke="#ece6d6" stroke-width="40"/>
+  </g>
+  <path d="M700 392 C752 420 760 480 748 540" fill="none" stroke="#a59e8c" stroke-width="12" filter="url(#dry-v)"/>
+  <!-- body -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#mug)" filter="url(#gouache)">
+      <rect x="290" y="280" width="360" height="500" fill="#ece6d6"/>
+      <path d="M540 300 C580 450 580 620 540 780 L660 780 L660 300 Z" fill="#b9b19c" opacity=".85"/>
+      <path d="M330 320 C320 450 330 620 350 740" fill="none" stroke="#ffffff" stroke-width="22" filter="url(#dry-v)"/>
+      <!-- blue enamel band at the bottom -->
+      <path d="M300 720 L640 720 L640 790 L300 790 Z" fill="#2f4b7c"/>
+      <!-- old coffee line inside the glaze crackle -->
+      <path d="M340 520 l20 10 l10 -8 l18 12" stroke="#a59e8c" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+  <!-- the words, hand-painted, slightly wonky -->
+  <g transform="rotate(-4 470 520)" filter="url(#ink-fine)">
+    <text x="470" y="500" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="58" font-weight="700" fill="#9C4A1F">En İyi</text>
+    <text x="470" y="572" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="64" font-weight="700" fill="#9C4A1F">Amca</text>
+    <path d="M392 588 Q470 604 548 586" stroke="#9C4A1F" stroke-width="5" fill="none"/>
+  </g>
+  <!-- rim: blue enamel edge -->
+  <g filter="url(#edge)">
+    <ellipse cx="470" cy="300" rx="170" ry="36" fill="#3a2a18"/>
+    <path d="M300 300 Q470 260 640 300" fill="none" stroke="#2f4b7c" stroke-width="14"/>
+    <path d="M300 300 Q470 340 640 300" fill="none" stroke="#2f4b7c" stroke-width="14"/>
+  </g>
+  <!-- chips: black iron showing through -->
+  <g fill="#1d1d22">
+    <path d="M360 292 l18 -6 l10 10 l-6 12 l-18 0 Z"/><path d="M580 318 l14 -2 l8 10 l-10 8 l-14 -4 Z"/>
+    <path d="M318 610 l12 -4 l6 10 l-10 8 Z"/><path d="M612 742 l14 -2 l4 12 l-14 4 Z"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 300 L312 760 Q470 800 628 760 L640 300" stroke-width="13"/>
+    <ellipse cx="470" cy="300" rx="170" ry="36" stroke-width="10"/>
+  </g>
+</g>

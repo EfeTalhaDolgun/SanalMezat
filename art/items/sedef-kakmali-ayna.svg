@@ -1,0 +1,49 @@
+<!-- Sedef Kakmalı Ayna — Nadir. Story: your face in front; inside the back cover, an ink drawing of a woman nobody recognises.
+     Shown as a hand mirror, back cover swung open beside it to show the drawing. -->
+<defs>
+  <clipPath id="glass"><ellipse cx="420" cy="420" rx="150" ry="170"/></clipPath>
+  <clipPath id="back"><ellipse cx="680" cy="470" rx="150" ry="170"/></clipPath>
+  <pattern id="pearl" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect width="40" height="40" fill="#4a2c18"/>
+    <path d="M20 4 L36 20 L20 36 L4 20 Z" fill="#e9e2d0"/><path d="M20 10 L30 20 L20 30 L10 20 Z" fill="#b9d3d6"/>
+  </pattern>
+</defs>
+<!-- handle -->
+<g filter="url(#edge)"><path d="M396 580 L444 580 L460 860 C460 880 380 880 380 860 Z" fill="url(#pearl)"/></g>
+<path d="M396 580 L444 580 L460 860 C460 880 380 880 380 860 Z" fill="none" stroke="#1A1A2E" stroke-width="11" filter="url(#ink)"/>
+<!-- frame inlaid with mother-of-pearl -->
+<g filter="url(#edge)"><ellipse cx="420" cy="420" rx="190" ry="210" fill="url(#pearl)"/></g>
+<g clip-path="url(#glass)">
+  <rect x="260" y="240" width="320" height="360" fill="#c9d3d6"/>
+  <path d="M270 480 C340 440 500 440 570 480 L570 600 L270 600 Z" fill="#a9b6ba"/>
+  <path d="M300 300 L380 270 L300 430 Z" fill="#ffffff" opacity=".6"/>
+  <path d="M520 520 L560 470 L556 560 Z" fill="#ffffff" opacity=".35"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E">
+  <ellipse cx="420" cy="420" rx="190" ry="210" stroke-width="13"/>
+  <ellipse cx="420" cy="420" rx="150" ry="170" stroke-width="7"/>
+</g>
+<!-- the back cover, swung open: plain walnut inside, with the drawing -->
+<g filter="url(#edge)">
+  <ellipse cx="680" cy="470" rx="170" ry="190" fill="#6b4426" filter="url(#gouache)"/>
+  <g clip-path="url(#back)">
+    <rect x="530" y="300" width="300" height="340" fill="#E6DCC6"/>
+    <path d="M530 300 L830 300 L830 340 L530 340 Z" fill="#cdbb94" opacity=".6"/>
+  </g>
+</g>
+<!-- the woman: a few confident pen lines -->
+<g fill="none" stroke="#2a2a3a" stroke-width="3.5" stroke-linecap="round" filter="url(#ink-fine)">
+  <path d="M640 380 C620 420 624 480 650 520 C670 548 710 548 726 516 C744 480 740 420 716 390"/>
+  <path d="M640 380 C660 350 700 346 716 390 C700 372 670 372 652 396"/>
+  <path d="M616 400 C600 460 604 540 640 600 M740 410 C758 470 756 550 724 604"/>
+  <path d="M662 450 q8 -4 16 0 M696 450 q8 -4 16 0"/>
+  <path d="M684 470 L680 492 L690 494"/>
+  <path d="M670 512 q14 8 28 0"/>
+  <path d="M640 600 C660 590 700 590 724 604"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E">
+  <ellipse cx="680" cy="470" rx="170" ry="190" stroke-width="12"/>
+  <ellipse cx="680" cy="470" rx="150" ry="170" stroke-width="5"/>
+</g>
+<!-- small brass hinge joining them -->
+<rect x="590" y="290" width="26" height="40" rx="6" fill="#c9a044" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>

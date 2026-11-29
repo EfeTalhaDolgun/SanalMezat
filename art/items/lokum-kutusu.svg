@@ -1,0 +1,48 @@
+<!-- Lokum Kutusu — Sıradan. Story: tin with a faded rose; empty, but the room smells of rose water when it opens.
+     Shown open: lid leaning, one sugar-dusted paper cup left inside, empty. -->
+<defs>
+  <clipPath id="lid"><path d="M270 260 L700 220 L760 470 L330 510 Z"/></clipPath>
+  <clipPath id="tray"><path d="M300 560 L740 540 L780 720 L330 750 Z"/></clipPath>
+</defs>
+<!-- lid, leaning back -->
+<g filter="url(#edge)">
+  <g clip-path="url(#lid)" filter="url(#gouache)">
+    <rect x="260" y="200" width="520" height="320" fill="#d9c28f"/>
+    <path d="M600 230 L770 220 L770 500 L640 500 Z" fill="#a8935e" opacity=".85"/>
+    <!-- faded painted rose -->
+    <g transform="rotate(-6 512 370)">
+      <circle cx="512" cy="370" r="74" fill="#c77a86" opacity=".75"/>
+      <path d="M512 320 C560 330 560 400 512 410 C470 404 466 340 512 334 C540 340 536 380 512 384" fill="none" stroke="#8f3a4a" stroke-width="7"/>
+      <path d="M440 420 C420 450 400 460 380 460 M584 420 C610 450 630 456 650 450" stroke="#4F7A3A" stroke-width="10" fill="none"/>
+      <path d="M380 460 c10 -20 30 -24 40 -14 c-14 6 -24 14 -40 14 Z M650 450 c-10 -20 -30 -24 -40 -12 c14 6 24 12 40 12 Z" fill="#4F7A3A"/>
+    </g>
+    <!-- scrolled border, half rubbed off -->
+    <path d="M300 280 L690 246 M340 486 L736 448" stroke="#9C4A1F" stroke-width="8" stroke-dasharray="40 14 8 14" opacity=".8"/>
+    <path d="M300 300 C380 290 460 280 560 270" stroke="#f3e6c4" stroke-width="12" fill="none" filter="url(#dry-h)"/>
+  </g>
+</g>
+<path d="M270 260 L700 220 L760 470 L330 510 Z" fill="none" stroke="#1A1A2E" stroke-width="11" stroke-linejoin="round" filter="url(#ink)"/>
+<!-- open tray -->
+<g filter="url(#edge)">
+  <g clip-path="url(#tray)" filter="url(#gouache)">
+    <rect x="290" y="530" width="500" height="230" fill="#b8a170"/>
+    <path d="M300 560 L740 540 L748 580 L306 600 Z" fill="#7d6a40"/>
+    <!-- powdered sugar dust in the corners -->
+    <g fill="#F4F0E6" opacity=".85"><circle cx="340" cy="720" r="16"/><circle cx="360" cy="730" r="10"/><circle cx="740" cy="700" r="14"/><circle cx="560" cy="620" r="6"/><circle cx="600" cy="660" r="4"/></g>
+  </g>
+</g>
+<!-- the one empty paper cup -->
+<g filter="url(#edge)">
+  <path d="M480 610 L620 604 L604 690 L496 694 Z" fill="#F1E6D0"/>
+  <path d="M492 620 L500 690 M520 616 L524 692 M548 612 L550 692 M576 610 L574 690 M600 608 L594 688" stroke="#cdbb94" stroke-width="4"/>
+</g>
+<path d="M480 610 L620 604 L604 690 L496 694 Z" fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>
+<!-- front wall of the tray -->
+<g filter="url(#edge)"><path d="M330 750 L780 720 L784 780 L334 812 Z" fill="#a8935e" filter="url(#gouache)"/></g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M300 560 L740 540 L780 720 L330 750 Z" stroke-width="9"/>
+  <path d="M330 750 L334 812 L784 780 L780 720" stroke-width="14"/>
+  <path d="M300 560 L330 750" stroke-width="11"/>
+</g>
+<!-- a curl of scent, painted not drawn -->
+<path d="M560 540 C540 500 590 480 570 440 C556 412 590 396 584 370" fill="none" stroke="#e8c4cc" stroke-width="8" opacity=".6" filter="url(#dry-v)"/>

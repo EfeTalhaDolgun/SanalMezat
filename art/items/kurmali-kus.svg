@@ -1,0 +1,48 @@
+<!-- Kurmalı Kuş — Sıradan. Story: a tin canary that always misses the fourth note; a violinist bought it for exactly that reason.
+     Detail: a bit of pencilled music tied to its foot, the fourth note circled. -->
+<defs>
+  <clipPath id="bird">
+    <path d="M300 520 C300 440 350 380 420 370 C440 310 500 290 550 310 C600 330 610 380 590 420 C650 440 720 470 800 440
+             C780 500 730 540 680 560 C640 600 560 620 480 610 C380 600 300 590 300 520 Z"/>
+  </clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#bird)" filter="url(#gouache)">
+    <rect x="290" y="280" width="530" height="360" fill="#e0b532"/>
+    <path d="M300 540 C340 600 420 610 500 610 C580 616 650 590 690 556 L800 440 L820 640 L290 640 Z" fill="#a37a18" opacity=".85"/>
+    <!-- printed wing on the tin -->
+    <path d="M460 470 C520 440 600 450 660 490 C600 520 520 520 460 470 Z" fill="#c78a1a"/>
+    <path d="M480 470 C530 466 580 474 630 492 M490 484 C540 484 580 492 620 504" stroke="#8a5a10" stroke-width="5" fill="none"/>
+    <path d="M440 380 C480 340 520 330 560 336" stroke="#fff0a8" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+    <!-- seam where the two tin halves are crimped -->
+    <path d="M300 520 C380 540 500 546 690 540" stroke="#7a5a10" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
+  </g>
+</g>
+<!-- beak open mid-song, eye -->
+<path d="M560 320 L640 300 L600 340 L640 352 L588 360 Z" fill="#c87533" stroke="#1A1A2E" stroke-width="6" stroke-linejoin="round" filter="url(#ink)"/>
+<circle cx="536" cy="340" r="11" fill="#1A1A2E"/><circle cx="532" cy="336" r="3.5" fill="#ffffff"/>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M300 520 C300 440 350 380 420 370 C440 310 500 290 550 310 C600 330 610 380 590 420 C650 440 720 470 800 440" stroke-width="11"/>
+  <path d="M800 440 C780 500 730 540 680 560 C640 600 560 620 480 610 C380 600 300 590 300 520" stroke-width="14"/>
+</g>
+<!-- legs, base and the wind-up key -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M460 610 L450 690 M520 612 L526 690" stroke="#1A1A2E" stroke-width="10"/>
+</g>
+<g filter="url(#edge)"><path d="M380 690 L640 690 L660 740 L360 740 Z" fill="#2F4A3A" filter="url(#gouache)"/></g>
+<path d="M380 690 L640 690 L660 740 L360 740 Z" fill="none" stroke="#1A1A2E" stroke-width="10" filter="url(#ink)"/>
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M300 520 L230 520" stroke="#1A1A2E" stroke-width="18"/>
+  <path d="M230 470 C200 470 200 570 230 570 C250 560 250 480 230 470 Z" stroke="#1A1A2E" stroke-width="10"/>
+</g>
+<path d="M230 470 C200 470 200 570 230 570 C250 560 250 480 230 470 Z" fill="#c9a044" filter="url(#edge)"/>
+<!-- the violinist's note: a scrap of staff paper, the fourth note circled -->
+<g transform="rotate(8 620 800)">
+  <rect x="520" y="760" width="230" height="90" fill="#F1E6D0" filter="url(#edge)"/>
+  <g stroke="#5c5a58" stroke-width="2"><path d="M530 780 L740 780 M530 792 L740 792 M530 804 L740 804 M530 816 L740 816 M530 828 L740 828"/></g>
+  <g fill="#1A1A2E"><ellipse cx="560" cy="816" rx="8" ry="6"/><ellipse cx="600" cy="804" rx="8" ry="6"/><ellipse cx="640" cy="798" rx="8" ry="6"/>
+    <ellipse cx="680" cy="810" rx="8" ry="6"/><ellipse cx="720" cy="792" rx="8" ry="6"/></g>
+  <circle cx="680" cy="810" r="20" fill="none" stroke="#b5432a" stroke-width="4" filter="url(#ink-fine)"/>
+  <path d="M520 760 L750 760 L750 850 L520 850 Z" fill="none" stroke="#1A1A2E" stroke-width="5" filter="url(#ink)"/>
+</g>
+<path d="M526 690 C540 720 560 740 560 760" stroke="#b5432a" stroke-width="4" fill="none"/>

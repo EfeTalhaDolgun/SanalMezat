@@ -1,0 +1,48 @@
+<!-- Su Kabağı Matara — Sıradan. Story: a shepherd left it on the plateau; still stoppered with a corn cob, bone-dry inside. -->
+<defs>
+  <clipPath id="gourd">
+    <path d="M470 250 C462 300 450 330 420 360 C380 400 380 460 420 500 C340 540 290 620 300 700
+             C312 800 410 860 512 860 C614 860 712 800 724 700 C734 620 684 540 604 500 C644 460 644 400 604 360
+             C574 330 562 300 554 250 Z"/>
+  </clipPath>
+</defs>
+<!-- carrying cord of plaited wool, wound around the waist -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M420 500 C300 460 250 330 330 220 C390 150 470 160 490 200" stroke="#1A1A2E" stroke-width="22"/>
+  <path d="M420 500 C300 460 250 330 330 220 C390 150 470 160 490 200" stroke="#8f1d1d" stroke-width="10"/>
+</g>
+<g filter="url(#edge)">
+  <g clip-path="url(#gourd)" filter="url(#gouache)">
+    <rect x="280" y="240" width="460" height="640" fill="#c9a462"/>
+    <!-- dried skin: blotches and the shade side -->
+    <path d="M580 260 C640 420 760 560 700 760 C680 820 640 850 600 860 L740 880 L740 240 Z" fill="#8a6a35" opacity=".85"/>
+    <g fill="#a3803e" opacity=".8"><ellipse cx="460" cy="700" rx="40" ry="26"/><ellipse cx="560" cy="610" rx="22" ry="30"/><ellipse cx="430" cy="410" rx="16" ry="22"/></g>
+    <path d="M340 620 C330 680 350 760 400 810" fill="none" stroke="#ecd49a" stroke-width="22" filter="url(#dry-v)"/>
+    <path d="M446 300 C440 340 430 370 420 400" fill="none" stroke="#ecd49a" stroke-width="10" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- cord tied at the waist -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M406 500 C460 530 560 530 618 500" stroke="#1A1A2E" stroke-width="22"/>
+  <path d="M406 500 C460 530 560 530 618 500" stroke="#8f1d1d" stroke-width="10"/>
+  <path d="M618 500 C650 520 660 560 640 590 M618 500 C660 500 690 530 690 560" stroke="#1A1A2E" stroke-width="16"/>
+  <path d="M618 500 C650 520 660 560 640 590 M618 500 C660 500 690 530 690 560" stroke="#8f1d1d" stroke-width="7"/>
+</g>
+<g stroke="#c9564a" stroke-width="2.5" filter="url(#ink-fine)">
+  <path d="M440 512 l8 6 M470 520 l8 6 M500 522 l8 6 M530 520 l8 6 M560 516 l8 6 M590 508 l8 6"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M470 250 C462 300 450 330 420 360 C380 400 380 460 420 500 C340 540 290 620 300 700 C312 800 410 860 512 860" stroke-width="12"/>
+  <path d="M554 250 C562 300 574 330 604 360 C644 400 644 460 604 500 C684 540 734 620 724 700 C712 800 614 860 512 860" stroke-width="15"/>
+</g>
+<!-- corn-cob stopper -->
+<g filter="url(#edge)">
+  <path d="M474 160 C470 200 470 240 476 262 L550 262 C556 240 556 200 552 160 C540 140 488 140 474 160 Z" fill="#d9b25a" filter="url(#gouache)"/>
+  <g fill="#b08a3c">
+    <circle cx="490" cy="180" r="6"/><circle cx="512" cy="176" r="6"/><circle cx="534" cy="180" r="6"/>
+    <circle cx="492" cy="204" r="6"/><circle cx="514" cy="200" r="6"/><circle cx="536" cy="204" r="6"/>
+    <circle cx="494" cy="228" r="6"/><circle cx="516" cy="226" r="6"/><circle cx="538" cy="228" r="6"/>
+  </g>
+</g>
+<path d="M474 160 C470 200 470 240 476 262 L550 262 C556 240 556 200 552 160 C540 140 488 140 474 160 Z" fill="none"
+      stroke="#1A1A2E" stroke-width="10" filter="url(#ink)"/>

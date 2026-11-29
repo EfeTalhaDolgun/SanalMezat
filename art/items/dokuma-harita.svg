@@ -1,0 +1,49 @@
+<!-- Dokuma Harita — Destansı. Story: from a woman weaver's loom; a red thread draws the road to a village now under a dam's
+     water; the road ends at a fountain. Shown: small kilim-woven map, fringed, with the red road and a blue lake swallowing
+     the lower half, the fountain motif at the end of the road. -->
+<defs>
+  <clipPath id="rug"><path d="M220 250 L800 230 L816 770 L210 790 Z"/></clipPath>
+  <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse">
+    <rect width="8" height="8" fill="#d9c28f"/><path d="M0 2 L8 2 M0 6 L8 6" stroke="#c9b07a" stroke-width="1.5"/>
+  </pattern>
+</defs>
+<g transform="rotate(4 512 512)">
+  <!-- fringes -->
+  <g stroke="#E6DCC6" stroke-width="5" filter="url(#ink-fine)">
+    <path d="M240 248 l-4 -40 M270 246 l0 -42 M300 245 l2 -40 M330 244 l-2 -42 M360 243 l2 -40 M390 242 l0 -44 M420 241 l-3 -40 M450 240 l2 -42 M480 239 l0 -40 M510 238 l2 -42 M540 237 l-2 -40 M570 236 l0 -42 M600 235 l3 -40 M630 234 l-2 -42 M660 233 l0 -40 M690 232 l2 -42 M720 231 l-2 -40 M750 230 l0 -42 M780 230 l2 -40"/>
+    <path d="M230 792 l-4 40 M260 791 l0 42 M290 790 l2 40 M320 789 l-2 42 M350 788 l2 40 M380 787 l0 44 M410 786 l-3 40 M440 785 l2 42 M470 784 l0 40 M500 783 l2 42 M530 782 l-2 40 M560 781 l0 42 M590 780 l3 40 M620 779 l-2 42 M650 778 l0 40 M680 777 l2 42 M710 776 l-2 40 M740 775 l0 42 M770 774 l2 40 M800 773 l-2 42"/>
+  </g>
+  <g filter="url(#edge)">
+    <g clip-path="url(#rug)" filter="url(#gouache)">
+      <rect x="200" y="220" width="630" height="580" fill="url(#weave)"/>
+      <!-- border: a repeating kilim motif -->
+      <g fill="#8f1d1d">
+        <path d="M220 250 L800 230 L802 280 L222 300 Z"/><path d="M210 740 L814 720 L816 770 L210 790 Z"/>
+        <path d="M220 250 L270 248 L262 790 L210 790 Z"/><path d="M752 232 L800 230 L816 770 L768 772 Z"/>
+      </g>
+      <g fill="#E8D27A">
+        <path d="M300 268 l14 -12 l14 12 l-14 12 Z"/><path d="M400 264 l14 -12 l14 12 l-14 12 Z"/><path d="M500 260 l14 -12 l14 12 l-14 12 Z"/>
+        <path d="M600 256 l14 -12 l14 12 l-14 12 Z"/><path d="M700 252 l14 -12 l14 12 l-14 12 Z"/>
+        <path d="M300 762 l14 -12 l14 12 l-14 12 Z"/><path d="M400 758 l14 -12 l14 12 l-14 12 Z"/><path d="M500 754 l14 -12 l14 12 l-14 12 Z"/>
+        <path d="M600 750 l14 -12 l14 12 l-14 12 Z"/><path d="M700 746 l14 -12 l14 12 l-14 12 Z"/>
+      </g>
+      <!-- the dam lake, stepped like woven colour -->
+      <path d="M270 560 L330 552 L330 540 L420 534 L420 548 L540 540 L540 528 L640 520 L640 534 L760 526 L768 740 L270 760 Z" fill="#2f4b7c"/>
+      <path d="M300 600 L380 596 M460 620 L560 612 M620 590 L720 584 M340 680 L440 674" stroke="#6fa0c0" stroke-width="6"/>
+      <!-- hills and a few tiny houses above the water -->
+      <path d="M270 500 L340 420 L400 480 L470 400 L540 470 L600 410 L680 480 L760 430 L760 520 L270 540 Z" fill="#4F7A3A"/>
+      <g fill="#E6DCC6"><path d="M330 470 l20 -16 l20 16 l0 18 l-40 0 Z"/><path d="M620 450 l20 -16 l20 16 l0 18 l-40 0 Z"/></g>
+      <!-- the red thread road: from the hills down into the lake -->
+      <path d="M300 330 L340 360 L330 400 L380 430 L420 470 L440 520 L470 570 L500 620" stroke="#a4271f" stroke-width="10" fill="none" stroke-dasharray="14 4"/>
+      <!-- the fountain motif where the road ends, under water -->
+      <g transform="translate(510 650)" fill="#E8D27A" stroke="#1A1A2E" stroke-width="3">
+        <path d="M-24 20 L24 20 L18 0 L-18 0 Z"/><path d="M-8 0 L8 0 L6 -20 L-6 -20 Z"/><path d="M-16 -20 L16 -20 L0 -34 Z"/>
+      </g>
+      <path d="M560 300 L700 300" stroke="#E8D27A" stroke-width="6"/>
+      <path d="M240 320 C300 300 420 290 560 286" stroke="#f3e6c4" stroke-width="10" fill="none" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <path d="M220 250 L800 230 L816 770 L210 790 Z" fill="none" stroke="#1A1A2E" stroke-width="12" stroke-linejoin="round" filter="url(#ink)"/>
+  <!-- the weaver's loose end of red thread, never cut -->
+  <path d="M500 620 C540 700 600 760 640 800 C670 830 700 840 740 880" stroke="#a4271f" stroke-width="5" fill="none" filter="url(#ink-fine)"/>
+</g>

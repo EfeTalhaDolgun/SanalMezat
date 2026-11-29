@@ -1,0 +1,64 @@
+<!-- Kalem Ucu Kutusu — Sıradan. Story: twelve pencil leads, all twelve broken; a teacher's initials N. K. on the lid. -->
+<defs>
+  <clipPath id="inside"><path d="M286 520 L716 494 L752 632 L322 664 Z"/></clipPath>
+  <clipPath id="lid"><path d="M286 520 L716 494 L700 292 L282 318 Z"/></clipPath>
+</defs>
+<g transform="rotate(-3 512 512)">
+  <!-- lid, opened back -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#lid)" filter="url(#gouache)">
+      <rect x="270" y="280" width="460" height="250" fill="#2F4A3A"/>
+      <path d="M560 290 L720 290 L720 520 L600 520 Z" fill="#1d3026" opacity=".9"/>
+      <!-- enamel chipped off at the edges -->
+      <path d="M282 318 L330 314 L320 340 L286 360 Z" fill="#9aa3a8"/>
+      <path d="M690 296 L700 292 L704 340 L684 330 Z" fill="#9aa3a8"/>
+      <path d="M300 330 L690 306" stroke="#4a6e58" stroke-width="12" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <!-- paper label with initials -->
+  <g transform="rotate(-4 494 410)">
+    <rect x="380" y="352" width="230" height="110" fill="#E6DCC6" filter="url(#edge)"/>
+    <rect x="380" y="352" width="230" height="110" fill="none" stroke="#8A6A3D" stroke-width="3" filter="url(#ink-fine)"/>
+    <path d="M392 372 L598 372" stroke="#b9ad92" stroke-width="2"/>
+    <text x="494" y="436" text-anchor="middle" font-family="Segoe Print, Comic Sans MS, cursive" font-size="54"
+          fill="#2f4b7c" filter="url(#ink-fine)">N. K.</text>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="11" stroke-linejoin="round">
+    <path d="M286 520 L282 318 L700 292 L716 494"/>
+  </g>
+
+  <!-- inside of the box -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#inside)" filter="url(#gouache)">
+      <rect x="280" y="480" width="480" height="200" fill="#c3c9cc"/>
+      <path d="M280 480 L760 480 L760 530 L280 560 Z" fill="#7d858a" opacity=".8"/>
+    </g>
+  </g>
+  <!-- twelve broken leads -->
+  <g filter="url(#ink-fine)" stroke-linecap="round">
+    <g stroke="#1A1A2E" stroke-width="14">
+      <path d="M340 604 L452 566"/><path d="M470 590 L536 614"/><path d="M352 640 L420 626"/><path d="M446 642 L612 600"/>
+      <path d="M322 556 L376 582"/><path d="M404 552 L520 546"/><path d="M560 560 L690 534"/><path d="M576 600 L640 580"/>
+      <path d="M664 600 L720 566"/><path d="M650 640 L732 618"/><path d="M392 660 L470 648"/><path d="M520 630 L556 650"/>
+    </g>
+    <g stroke="#5c6066" stroke-width="7">
+      <path d="M340 604 L452 566"/><path d="M470 590 L536 614"/><path d="M352 640 L420 626"/><path d="M446 642 L612 600"/>
+      <path d="M322 556 L376 582"/><path d="M404 552 L520 546"/><path d="M560 560 L690 534"/><path d="M576 600 L640 580"/>
+      <path d="M664 600 L720 566"/><path d="M650 640 L732 618"/><path d="M392 660 L470 648"/><path d="M520 630 L556 650"/>
+    </g>
+    <g stroke="#c9ced3" stroke-width="2">
+      <path d="M346 600 L440 568"/><path d="M452 638 L600 600"/><path d="M566 557 L684 534"/>
+    </g>
+  </g>
+  <!-- front wall -->
+  <g filter="url(#edge)">
+    <path d="M322 664 L752 632 L756 700 L326 734 Z" fill="#2F4A3A" filter="url(#gouache)"/>
+    <path d="M330 690 L748 660" stroke="#4a6e58" stroke-width="10" filter="url(#dry-h)"/>
+    <path d="M326 708 L380 704 L372 734 L326 734 Z" fill="#9aa3a8"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M286 520 L716 494 L752 632 L322 664 Z" stroke-width="9"/>
+    <path d="M322 664 L326 734 L756 700 L752 632" stroke-width="13"/>
+    <path d="M286 520 L322 664" stroke-width="11"/>
+  </g>
+</g>

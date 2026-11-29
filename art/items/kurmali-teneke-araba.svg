@@ -1,0 +1,52 @@
+<!-- Kurmalı Teneke Araba — Sıradan. Story: wind it up and it only goes backwards; came out of the factory that way. -->
+<defs>
+  <clipPath id="body">
+    <path d="M190 560 C190 520 210 500 250 496 L330 490 C360 420 410 370 480 364 L640 360 C700 362 740 400 770 470
+             L820 480 C850 486 862 510 860 540 L856 610 C854 630 840 640 820 640 L210 650 C196 650 190 640 190 620 Z"/>
+  </clipPath>
+</defs>
+<g transform="rotate(-3 512 512)">
+  <!-- wheels behind -->
+  <g filter="url(#edge)">
+    <circle cx="330" cy="650" r="74" fill="#2a2a30"/><circle cx="720" cy="646" r="74" fill="#2a2a30"/>
+    <circle cx="330" cy="650" r="34" fill="#c9ced3"/><circle cx="720" cy="646" r="34" fill="#c9ced3"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="10">
+    <circle cx="330" cy="650" r="74"/><circle cx="720" cy="646" r="74"/>
+  </g>
+  <g filter="url(#edge)">
+    <g clip-path="url(#body)" filter="url(#gouache)">
+      <rect x="180" y="350" width="700" height="310" fill="#b5432a"/>
+      <!-- lower body in shadow -->
+      <path d="M180 580 L880 570 L880 660 L180 660 Z" fill="#7a2a18" opacity=".9"/>
+      <!-- windows (printed on the tin) -->
+      <path d="M380 486 C400 430 440 400 490 398 L560 396 L560 486 Z" fill="#cfe0e6"/>
+      <path d="M590 396 L640 396 C690 398 720 430 740 486 L590 486 Z" fill="#cfe0e6"/>
+      <path d="M400 470 C420 430 446 414 480 410" stroke="#ffffff" stroke-width="8" fill="none" filter="url(#dry-v)"/>
+      <!-- a printed racing number and stripe -->
+      <path d="M190 540 L860 528 L860 552 L190 564 Z" fill="#E8D27A"/>
+      <circle cx="660" cy="580" r="36" fill="#F1E6D0"/>
+      <text x="660" y="596" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="44" fill="#1A1A2E">7</text>
+      <!-- paint rubbed off, bare tin underneath -->
+      <path d="M210 600 C250 590 280 610 300 640 L210 650 Z" fill="#b9bec6"/>
+      <path d="M820 600 l30 -10 l6 20 l-30 10 Z" fill="#b9bec6"/>
+      <path d="M260 500 C320 470 420 440 600 430" stroke="#e57a5c" stroke-width="14" fill="none" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <!-- the dent on the roof -->
+  <path d="M520 370 q30 22 64 6" fill="none" stroke="#5c1e10" stroke-width="7" filter="url(#ink-fine)"/>
+  <path d="M520 378 q30 18 60 6" fill="none" stroke="#e57a5c" stroke-width="3" filter="url(#ink-fine)"/>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M190 560 C190 520 210 500 250 496 L330 490 C360 420 410 370 480 364 L640 360 C700 362 740 400 770 470
+             L820 480 C850 486 862 510 860 540 L856 610 C854 630 840 640 820 640 L210 650 C196 650 190 640 190 620 Z" stroke-width="13"/>
+    <path d="M380 486 L740 486 M560 396 L560 486 M590 396 L590 486" stroke-width="6"/>
+  </g>
+  <!-- wind-up key in the side -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M470 560 L470 610" stroke="#1A1A2E" stroke-width="22"/>
+    <path d="M430 610 C410 640 430 680 470 660 C510 680 530 640 510 610 C500 600 480 606 470 612 C460 606 440 600 430 610 Z" stroke="#1A1A2E" stroke-width="12"/>
+  </g>
+  <path d="M430 610 C410 640 430 680 470 660 C510 680 530 640 510 610 C500 600 480 606 470 612 C460 606 440 600 430 610 Z" fill="#c9a044" filter="url(#edge)"/>
+  <!-- front light -->
+  <circle cx="836" cy="520" r="14" fill="#E8D27A" stroke="#1A1A2E" stroke-width="5"/>
+</g>

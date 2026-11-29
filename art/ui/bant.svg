@@ -1,0 +1,10 @@
+<!-- size: 520x110 -->
+<!-- Masking tape strip: translucent yellow, torn ends, a lifted corner. The game writes on it in Kalam. -->
+<g filter="url(#edge)">
+  <path d="M18 22 L30 14 L24 30 L36 26 L496 18 L506 28 L498 36 L510 44 L500 56 L508 68 L496 80 L504 92 L40 96 L28 88 L36 76 L22 66 L32 54 L20 42 L30 34 Z"
+        fill="#E8D27A" opacity=".93" filter="url(#gouache)"/>
+  <path d="M40 30 C200 26 360 24 490 28" stroke="#f7e8a8" stroke-width="10" fill="none" opacity=".8" filter="url(#dry-h)"/>
+  <path d="M40 86 C200 88 360 86 490 82" stroke="#c9b25a" stroke-width="8" fill="none" opacity=".6" filter="url(#dry-h)"/>
+  <!-- the lifted corner casts a hard little shadow -->
+  <path d="M496 80 L504 92 L470 94 Z" fill="#b89f4a"/>
+</g>

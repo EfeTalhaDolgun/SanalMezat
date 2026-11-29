@@ -1,0 +1,39 @@
+<!-- Yamuk Fincan Tabağı — Sıradan. Story: a potter's apprentice's first piece out of the kiln; no cup will sit on it,
+     the master couldn't bring himself to throw it away. Detail: a cup tipped over on it, and a thumbprint in the glaze. -->
+<defs>
+  <clipPath id="plate"><path d="M200 560 C210 470 360 410 520 416 C690 420 830 480 820 570 C812 650 680 700 510 700 C340 700 192 650 200 560 Z"/></clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#plate)" filter="url(#gouache)">
+    <rect x="190" y="400" width="640" height="310" fill="#5f8f7a"/>
+    <!-- uneven glaze: pooled darker in the well, thin and brown at the lip -->
+    <path d="M320 560 C340 510 430 490 520 492 C620 494 700 520 704 566 C700 610 610 636 510 634 C410 632 312 610 320 560 Z" fill="#3f6b58"/>
+    <path d="M200 560 C210 470 360 410 520 416 C690 420 830 480 820 570" stroke="#9C4A1F" stroke-width="18" fill="none" opacity=".6"/>
+    <path d="M260 520 C320 470 420 446 520 442" stroke="#b8d6c8" stroke-width="14" fill="none" filter="url(#dry-h)"/>
+    <!-- the apprentice's thumbprint -->
+    <g fill="none" stroke="#2c4a3d" stroke-width="2.5" transform="translate(640 650) rotate(-20)">
+      <ellipse rx="26" ry="18"/><ellipse rx="19" ry="12"/><ellipse rx="12" ry="7"/><ellipse rx="5" ry="3"/>
+    </g>
+  </g>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M200 560 C210 470 360 410 520 416 C690 420 830 480 820 570" stroke-width="11"/>
+  <path d="M820 570 C812 650 680 700 510 700 C340 700 192 650 200 560" stroke-width="14"/>
+  <path d="M320 560 C340 510 430 490 520 492 C620 494 700 520 704 566" stroke-width="5"/>
+</g>
+<!-- the cup that won't stay on: tipped on its side -->
+<g transform="translate(470 470) rotate(-72)">
+  <g filter="url(#edge)">
+    <path d="M-80 -60 L80 -60 L66 70 Q0 96 -66 70 Z" fill="#E6DCC6" filter="url(#gouache)"/>
+    <path d="M30 -60 L80 -60 L66 70 Q40 84 20 86 Z" fill="#b9ad92"/>
+    <ellipse cx="0" cy="-60" rx="80" ry="22" fill="#5a3a24"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M-80 -60 L-66 70 Q0 96 66 70 L80 -60" stroke-width="10"/>
+    <ellipse cx="0" cy="-60" rx="80" ry="22" stroke-width="8"/>
+    <path d="M78 -20 C130 -20 130 40 70 40" stroke-width="22"/>
+  </g>
+  <path d="M78 -20 C130 -20 130 40 70 40" fill="none" stroke="#E6DCC6" stroke-width="9"/>
+</g>
+<!-- coffee grounds spilled from the cup -->
+<path d="M420 560 C440 540 470 548 490 540 C500 556 480 572 450 576 C430 578 414 572 420 560 Z" fill="#3a2414" opacity=".85" filter="url(#edge)"/>

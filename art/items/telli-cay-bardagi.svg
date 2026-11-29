@@ -1,0 +1,105 @@
+<!-- Telli Çay Bardağı — Sıradan. Story detail: handle broken three times, each break wrapped in wire. -->
+<defs>
+  <clipPath id="glass">
+    <path d="M300 190 C310 300 350 420 358 520 C365 600 300 640 310 720 C315 800 340 850 345 862 Q470 890 595 862 C600 850 625 800 630 720 C640 640 575 600 582 520 C590 420 630 300 640 190 Q470 226 300 190 Z"/>
+  </clipPath>
+  <clipPath id="tea">
+    <path d="M308 252 C318 330 352 430 358 520 C365 600 302 640 312 720 C318 790 342 822 350 832 Q470 850 590 832 C598 822 622 790 628 720 C638 640 575 600 582 520 C588 430 622 330 632 252 Q470 290 308 252 Z"/>
+  </clipPath>
+  <clipPath id="handle">
+    <path d="M622 292 C735 270 798 335 798 452 C798 568 735 648 606 656 L604 606 C700 600 748 545 748 455 C748 372 708 330 624 340 Z"/>
+  </clipPath>
+</defs>
+
+<!-- ===== handle (behind the glass edge) ===== -->
+<g filter="url(#edge)">
+  <g clip-path="url(#handle)" filter="url(#gouache)">
+    <rect x="590" y="260" width="230" height="420" fill="#d6cfb2" opacity=".85"/>
+    <path d="M760 330 C800 420 790 540 730 620 L820 640 L820 300 Z" fill="#a89c78" opacity=".7"/>
+    <path d="M640 312 C720 300 770 350 778 430" fill="none" stroke="#f4eedb" stroke-width="10" filter="url(#dry-v)"/>
+  </g>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M622 292 C735 270 798 335 798 452 C798 568 735 648 606 656" stroke-width="11"/>
+  <path d="M624 340 C708 330 748 372 748 455 C748 545 700 600 604 606" stroke-width="8"/>
+</g>
+<!-- the three old breaks, dark hairlines under the wire -->
+<g filter="url(#ink-fine)" fill="none" stroke="#3b3a3a" stroke-width="3">
+  <path d="M707 300 l-6 14 l8 8 l-5 14"/>
+  <path d="M752 452 l14 -4 l6 8 l18 -3"/>
+  <path d="M676 606 l-4 14 l7 9 l-3 18"/>
+</g>
+
+<!-- ===== tea ===== -->
+<g filter="url(#edge)">
+  <g clip-path="url(#tea)" filter="url(#gouache)">
+    <rect x="280" y="230" width="380" height="640" fill="#8a3412"/>
+    <!-- light coming through from the left -->
+    <path d="M330 280 C360 380 395 470 392 540 C388 610 340 650 345 740 L300 760 L300 260 Z" fill="#c2672a" opacity=".85"/>
+    <path d="M360 300 C380 380 405 450 405 520" fill="none" stroke="#e39a4c" stroke-width="18" filter="url(#dry-v)"/>
+    <!-- deep shadow, right and bottom -->
+    <path d="M560 260 C590 380 560 470 560 540 C562 620 620 660 612 760 C606 810 560 840 520 850 L680 870 L680 240 Z" fill="#4a1a08" opacity=".9"/>
+    <path d="M330 780 Q470 830 610 780 L620 860 L320 860 Z" fill="#5c200a" opacity=".8"/>
+  </g>
+</g>
+<!-- tea surface -->
+<g filter="url(#edge)">
+  <ellipse cx="470" cy="256" rx="162" ry="30" fill="#b45a22" filter="url(#gouache)"/>
+  <path d="M350 258 Q440 276 560 266" fill="none" stroke="#d98a45" stroke-width="7" filter="url(#dry-h)"/>
+</g>
+
+<!-- spoon: stem above the tea, and its broken (refracted) continuation below the surface -->
+<g filter="url(#edge)">
+  <path d="M446 300 L410 420" stroke="#2a1006" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <ellipse cx="404" cy="440" rx="22" ry="30" transform="rotate(18 404 440)" fill="#2a1006" opacity=".45"/>
+</g>
+<g filter="url(#ink)" stroke-linecap="round">
+  <path d="M452 262 L560 92" stroke="#1A1A2E" stroke-width="20"/>
+  <path d="M452 262 L560 92" stroke="#b9bec6" stroke-width="9"/>
+  <path d="M556 96 l14 -10" stroke="#1A1A2E" stroke-width="22"/>
+  <path d="M556 96 l14 -10" stroke="#9aa0a8" stroke-width="10"/>
+</g>
+<path d="M470 236 L548 112" stroke="#f3f5f7" stroke-width="3" filter="url(#ink-fine)"/>
+
+<!-- ===== glass above the tea and the thick base ===== -->
+<g clip-path="url(#glass)">
+  <path d="M296 186 L644 186 L636 262 Q470 292 304 262 Z" fill="#e8e0c8" opacity=".38" filter="url(#gouache)"/>
+  <path d="M330 832 Q470 852 610 832 L612 880 L330 880 Z" fill="#d9cfae" opacity=".55" filter="url(#gouache)"/>
+  <!-- glass catches the light: dry-brush streaks, left -->
+  <path d="M332 210 C342 300 370 410 378 470" fill="none" stroke="#fbf6e8" stroke-width="22" filter="url(#dry-v)"/>
+  <path d="M340 660 C332 700 336 760 352 800" fill="none" stroke="#fbf6e8" stroke-width="14" filter="url(#dry-v)"/>
+  <path d="M600 640 C612 690 610 740 598 790" fill="none" stroke="#f0d2a8" stroke-width="7" opacity=".8" filter="url(#dry-v)"/>
+</g>
+
+<!-- ===== outline ===== -->
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M300 190 C310 300 350 420 358 520 C365 600 300 640 310 720 C315 800 340 850 345 862" stroke-width="12"/>
+  <path d="M640 190 C630 300 590 420 582 520 C575 600 640 640 630 720 C625 800 600 850 595 862" stroke-width="14"/>
+  <path d="M345 862 Q470 892 595 862" stroke-width="13"/>
+  <ellipse cx="470" cy="190" rx="170" ry="34" stroke-width="9"/>
+  <path d="M352 832 Q470 852 590 832" stroke-width="5" opacity=".7"/>
+</g>
+<path d="M318 182 Q470 160 622 184" fill="none" stroke="#fbf6e8" stroke-width="4" opacity=".8" filter="url(#ink-fine)"/>
+
+<!-- ===== wire wraps over the breaks ===== -->
+<g filter="url(#ink-fine)" fill="none" stroke-linecap="round">
+  <g stroke="#1A1A2E" stroke-width="9">
+    <path d="M688 284 l6 62 M701 283 l5 62 M714 285 l4 60 M727 290 l2 58"/>
+    <path d="M744 434 l60 6 M744 448 l60 5 M744 462 l60 4 M745 476 l58 2"/>
+    <path d="M655 598 l-2 64 M668 597 l-1 62 M681 594 l1 60 M694 590 l3 58"/>
+  </g>
+  <g stroke="#9ea3a9" stroke-width="4.5">
+    <path d="M688 284 l6 62 M701 283 l5 62 M714 285 l4 60 M727 290 l2 58"/>
+    <path d="M744 434 l60 6 M744 448 l60 5 M744 462 l60 4 M745 476 l58 2"/>
+    <path d="M655 598 l-2 64 M668 597 l-1 62 M681 594 l1 60 M694 590 l3 58"/>
+  </g>
+  <g stroke="#d9dde2" stroke-width="1.8">
+    <path d="M689 290 l3 20 M702 289 l3 20 M715 291 l2 18"/>
+    <path d="M760 436 l20 2 M760 450 l20 2"/>
+  </g>
+  <!-- twisted wire ends sticking out -->
+  <path d="M729 290 c10 -14 22 -12 26 -26" stroke="#1A1A2E" stroke-width="8"/>
+  <path d="M729 290 c10 -14 22 -12 26 -26" stroke="#9ea3a9" stroke-width="3.5"/>
+  <path d="M803 478 c16 4 20 16 34 14" stroke="#1A1A2E" stroke-width="8"/>
+  <path d="M803 478 c16 4 20 16 34 14" stroke="#9ea3a9" stroke-width="3.5"/>
+</g>

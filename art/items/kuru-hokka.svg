@@ -1,0 +1,37 @@
+<!-- Kuru Hokka — Sıradan. Story: the ink long dried; at the bottom a dozy fly, stuck in the blue. -->
+<defs>
+  <clipPath id="glass"><path d="M310 440 C300 520 300 640 330 720 Q512 790 694 720 C724 640 724 520 714 440 Q512 400 310 440 Z"/></clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#glass)">
+    <rect x="290" y="400" width="440" height="400" fill="#cfe0d8" opacity=".35"/>
+    <!-- dried ink: a cracked blue crust at the bottom, tide-marks up the walls -->
+    <path d="M320 660 Q512 700 704 660 L704 760 L320 760 Z" fill="#1f3460"/>
+    <path d="M320 600 Q512 630 704 600" stroke="#2f4b7c" stroke-width="10" fill="none" opacity=".6"/>
+    <path d="M320 560 Q512 588 704 560" stroke="#2f4b7c" stroke-width="5" fill="none" opacity=".4"/>
+    <g stroke="#0f1a33" stroke-width="3" fill="none"><path d="M380 690 l30 10 l20 -6 M500 700 l20 -12 l26 10 M600 690 l30 8"/></g>
+    <!-- the fly, half sunk -->
+    <g transform="translate(520 676) rotate(-12)">
+      <ellipse cx="0" cy="0" rx="22" ry="12" fill="#1a1a1e"/>
+      <circle cx="-22" cy="-2" r="9" fill="#1a1a1e"/><circle cx="-26" cy="-6" r="3" fill="#8f1d1d"/>
+      <ellipse cx="4" cy="-14" rx="18" ry="8" fill="#d6e0e6" opacity=".8" transform="rotate(-20)"/>
+      <path d="M-10 8 l-8 14 M0 10 l-2 16 M10 8 l6 14" stroke="#1a1a1e" stroke-width="3"/>
+    </g>
+    <path d="M340 470 C330 540 334 620 350 690" stroke="#ffffff" stroke-width="22" opacity=".7" fill="none" filter="url(#dry-v)"/>
+    <path d="M640 470 C660 560 660 640 640 720 L720 720 L720 460 Z" fill="#0f1a16" opacity=".25"/>
+  </g>
+</g>
+<!-- thick glass neck and the pen rest grooves -->
+<g filter="url(#edge)">
+  <path d="M420 380 L604 380 L620 450 L404 450 Z" fill="#cfe0d8" opacity=".55"/>
+  <ellipse cx="512" cy="380" rx="92" ry="22" fill="#1f3460"/>
+  <ellipse cx="512" cy="376" rx="64" ry="14" fill="#0f1a33"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M310 440 C300 520 300 640 330 720 Q512 790 694 720 C724 640 724 520 714 440" stroke-width="13"/>
+  <path d="M310 440 Q400 420 420 450 M714 440 Q624 420 604 450" stroke-width="10"/>
+  <path d="M420 380 L404 450 M604 380 L620 450" stroke-width="9"/>
+  <ellipse cx="512" cy="380" rx="92" ry="22" stroke-width="10"/>
+</g>
+<!-- old ink run down the outside -->
+<path d="M430 392 C428 420 436 440 430 470 C440 478 446 460 444 440 Z" fill="#2f4b7c" filter="url(#edge)"/>

@@ -1,0 +1,78 @@
+<!-- Gümüş Cep Saati — Destansı (saatçi serisi). Story: "1931" and "1987" written inside the lid in two different hands;
+     the watch never stopped in the fifty-six years between; one link of the chain is gold. Epic craft: engraved case,
+     polished highlights, enamel dial with blued hands. -->
+<defs>
+  <clipPath id="lid"><circle cx="370" cy="420" r="170"/></clipPath>
+  <clipPath id="case"><circle cx="610" cy="560" r="190"/></clipPath>
+  <clipPath id="dial"><circle cx="610" cy="560" r="150"/></clipPath>
+</defs>
+<!-- chain: silver links, one gold -->
+<g filter="url(#ink)" fill="none" stroke-width="7">
+  <g stroke="#1A1A2E">
+    <ellipse cx="610" cy="320" rx="14" ry="22"/><ellipse cx="640" cy="290" rx="22" ry="14"/><ellipse cx="676" cy="268" rx="14" ry="22"/>
+    <ellipse cx="712" cy="250" rx="22" ry="14"/><ellipse cx="750" cy="236" rx="14" ry="22"/><ellipse cx="790" cy="226" rx="22" ry="14"/>
+    <ellipse cx="830" cy="224" rx="14" ry="22"/>
+  </g>
+</g>
+<g fill="none" stroke-width="4">
+  <g stroke="#c9ced3"><ellipse cx="610" cy="320" rx="14" ry="22"/><ellipse cx="640" cy="290" rx="22" ry="14"/><ellipse cx="676" cy="268" rx="14" ry="22"/>
+    <ellipse cx="750" cy="236" rx="14" ry="22"/><ellipse cx="790" cy="226" rx="22" ry="14"/><ellipse cx="830" cy="224" rx="14" ry="22"/></g>
+  <ellipse cx="712" cy="250" rx="22" ry="14" stroke="#e0b532"/>
+</g>
+<!-- bow and crown -->
+<g filter="url(#ink)" fill="none"><path d="M574 380 C570 330 650 330 646 380" stroke="#1A1A2E" stroke-width="22"/><path d="M574 380 C570 330 650 330 646 380" stroke="#b9c0c7" stroke-width="10"/></g>
+<rect x="588" y="352" width="44" height="30" rx="6" fill="#9aa2ab" stroke="#1A1A2E" stroke-width="7" filter="url(#ink)"/>
+
+<!-- open lid with the two dates -->
+<g filter="url(#edge)">
+  <g clip-path="url(#lid)" filter="url(#gouache)">
+    <rect x="190" y="240" width="360" height="360" fill="#b9c0c7"/>
+    <circle cx="370" cy="420" r="140" fill="#d6dbe0"/>
+    <path d="M440 290 C520 360 520 480 450 560 L560 600 L560 240 Z" fill="#7d858f" opacity=".7"/>
+    <path d="M260 360 C280 320 320 290 370 282" stroke="#ffffff" stroke-width="14" fill="none" filter="url(#dry-v)"/>
+  </g>
+</g>
+<g filter="url(#ink-fine)">
+  <text x="352" y="400" text-anchor="middle" font-family="Segoe Script, Segoe Print, cursive" font-size="46" fill="#3a4048" transform="rotate(-6 352 400)">1931</text>
+  <text x="392" y="480" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="40" fill="#3a4048" transform="rotate(4 392 480)">1987</text>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E"><circle cx="370" cy="420" r="170" stroke-width="12"/><circle cx="370" cy="420" r="140" stroke-width="5"/></g>
+
+<!-- case with guilloché engraving -->
+<g filter="url(#edge)">
+  <g clip-path="url(#case)" filter="url(#gouache)">
+    <rect x="410" y="360" width="400" height="400" fill="#b9c0c7"/>
+    <g fill="none" stroke="#8d959f" stroke-width="3">
+      <circle cx="610" cy="560" r="160"/><circle cx="610" cy="560" r="170"/><circle cx="610" cy="560" r="180"/>
+    </g>
+    <path d="M720 400 C800 480 800 640 720 720 L810 760 L810 360 Z" fill="#5c6470" opacity=".8"/>
+    <path d="M450 500 C460 450 500 410 550 396" stroke="#ffffff" stroke-width="18" fill="none" filter="url(#dry-v)"/>
+    <path d="M470 520 C474 500 482 484 494 470" stroke="#ffffff" stroke-width="6" fill="none"/>
+  </g>
+</g>
+<!-- enamel dial -->
+<g filter="url(#edge)">
+  <g clip-path="url(#dial)" filter="url(#gouache)">
+    <rect x="450" y="400" width="320" height="320" fill="#f3ecd8"/>
+    <path d="M680 420 C740 480 744 620 690 690 L770 720 L770 400 Z" fill="#d9cfb2" opacity=".8"/>
+    <circle cx="610" cy="640" r="34" fill="none" stroke="#9a8f74" stroke-width="2"/>
+  </g>
+</g>
+<g font-family="Georgia, serif" font-size="30" fill="#1A1A2E" text-anchor="middle">
+  <text x="610" y="448">XII</text><text x="738" y="572">III</text><text x="610" y="694">VI</text><text x="484" y="572">IX</text>
+</g>
+<g fill="#1A1A2E">
+  <circle cx="675" cy="448" r="4"/><circle cx="722" cy="495" r="4"/><circle cx="722" cy="625" r="4"/><circle cx="675" cy="672" r="4"/>
+  <circle cx="545" cy="672" r="4"/><circle cx="498" cy="625" r="4"/><circle cx="498" cy="495" r="4"/><circle cx="545" cy="448" r="4"/>
+</g>
+<!-- blued hands, running -->
+<g filter="url(#ink-fine)" stroke-linecap="round">
+  <path d="M610 560 L660 486" stroke="#1f3460" stroke-width="10"/>
+  <path d="M610 560 L512 600" stroke="#1f3460" stroke-width="6"/>
+  <path d="M610 640 L626 616" stroke="#8f1d1d" stroke-width="3"/>
+</g>
+<circle cx="610" cy="560" r="9" fill="#1f3460" stroke="#1A1A2E" stroke-width="3"/>
+<path d="M500 470 C520 440 560 422 600 418" stroke="#ffffff" stroke-width="8" opacity=".75" fill="none" filter="url(#dry-v)"/>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E"><circle cx="610" cy="560" r="190" stroke-width="15"/><circle cx="610" cy="560" r="150" stroke-width="7"/></g>
+<!-- hinge between lid and case -->
+<rect x="500" y="430" width="34" height="44" rx="8" fill="#9aa2ab" stroke="#1A1A2E" stroke-width="7" transform="rotate(-40 517 452)" filter="url(#ink)"/>

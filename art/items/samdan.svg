@@ -1,0 +1,45 @@
+<!-- Şamdan — Sıradan. Story: cast iron; wax drips in seven colours, the red at the bottom from a wedding night. -->
+<defs>
+  <clipPath id="iron">
+    <path d="M300 800 C300 760 360 740 440 736 L470 600 C440 590 430 570 444 556 L470 540 L462 380 L562 380 L554 540
+             L580 556 C594 570 584 590 554 600 L584 736 C664 740 724 760 724 800 C724 840 640 852 512 852 C384 852 300 840 300 800 Z"/>
+  </clipPath>
+</defs>
+<g transform="translate(512 600) scale(1.22) translate(-512 -600)">
+<g filter="url(#edge)">
+  <g clip-path="url(#iron)" filter="url(#gouache)">
+    <rect x="290" y="370" width="450" height="490" fill="#3a3a40"/>
+    <path d="M530 380 L600 380 L600 740 L740 760 L740 860 L540 860 Z" fill="#1f1f24" opacity=".9"/>
+    <path d="M474 400 L480 600 M330 790 C380 770 440 764 500 764" stroke="#7d7f88" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+    <!-- rust in the casting pits -->
+    <g fill="#9C4A1F" opacity=".7"><circle cx="360" cy="806" r="7"/><circle cx="640" cy="790" r="5"/><circle cx="520" cy="660" r="6"/></g>
+  </g>
+</g>
+<!-- rim light so the black iron reads on dark wood -->
+<g clip-path="url(#iron)"><path d="M310 800 C312 770 370 752 446 746 L476 600 M452 560 L476 540 L470 390" fill="none" stroke="#a8a49a" stroke-width="14" opacity=".8" filter="url(#dry-v)"/></g>
+<!-- seven colours of wax, run down the stem over the years; the oldest red has pooled on the dish -->
+<g filter="url(#edge)">
+  <path d="M430 740 C400 750 380 772 392 792 C420 800 470 796 500 780 C540 798 600 800 630 784 C640 764 620 748 590 740 Z" fill="#a4271f"/>
+  <path d="M466 380 C462 430 470 470 458 520 C452 548 464 560 470 540 C474 500 480 460 484 420 C488 470 486 520 494 560 C502 574 508 556 506 530 L506 380 Z" fill="#E8D27A"/>
+  <path d="M506 380 C504 420 516 470 512 520 C510 600 520 650 514 700 C522 716 532 700 530 670 C528 600 534 520 530 460 C532 430 540 400 540 380 Z" fill="#5f8f7a"/>
+  <path d="M540 380 C542 420 548 460 546 500 C546 530 556 540 560 520 C562 480 560 430 560 380 Z" fill="#2f4b7c"/>
+  <path d="M462 380 L562 380 L562 396 C540 406 520 398 500 408 C480 400 470 404 462 396 Z" fill="#c87533"/>
+  <path d="M476 560 C472 610 482 650 476 690 C484 704 494 690 492 664 C490 630 494 600 490 570 Z" fill="#E6DCC6"/>
+  <path d="M552 560 C560 610 556 660 566 720 C576 724 578 700 572 660 C568 620 572 590 566 560 Z" fill="#b7a3cc"/>
+</g>
+<g filter="url(#ink-fine)" fill="none" stroke="#1A1A2E" stroke-width="3" opacity=".7">
+  <path d="M458 520 C452 548 464 560 470 540"/><path d="M514 700 C522 716 532 700 530 670"/><path d="M566 720 C576 724 578 700 572 660"/>
+</g>
+<!-- the stub of the last candle, a lilac one, wick burnt black -->
+<g filter="url(#edge)">
+  <path d="M476 300 L548 300 L552 384 L472 384 Z" fill="#b7a3cc"/>
+  <path d="M476 300 Q512 316 548 300 Q512 288 476 300 Z" fill="#d9cce6"/>
+  <path d="M530 304 C536 330 532 360 540 380" stroke="#8f7aaa" stroke-width="8" fill="none"/>
+</g>
+<path d="M512 300 C508 284 516 274 512 262" stroke="#1A1A2E" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M300 800 C300 760 360 740 440 736 L470 600 C440 590 430 570 444 556 L470 540 L462 380" stroke-width="12"/>
+  <path d="M562 380 L554 540 L580 556 C594 570 584 590 554 600 L584 736 C664 740 724 760 724 800 C724 840 640 852 512 852 C384 852 300 840 300 800" stroke-width="15"/>
+  <path d="M476 300 L548 300 L552 384 L472 384 Z" stroke-width="9"/>
+</g>
+</g>

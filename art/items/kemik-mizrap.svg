@@ -1,0 +1,33 @@
+<!-- Kemik Mızrap — Nadir. Story: from an oud master's pocket; whoever holds it starts humming something in hicaz without noticing.
+     Shown with the waxed thread it hung from and a few strands of oud string. -->
+<defs>
+  <clipPath id="pick">
+    <path d="M260 700 C240 660 300 560 420 460 C540 360 660 300 720 300 C770 300 790 330 770 370 C740 430 620 540 500 620 C390 690 290 740 260 700 Z"/>
+  </clipPath>
+</defs>
+<!-- oud strings lying under it -->
+<g stroke="#c9a044" stroke-width="3" fill="none" filter="url(#ink-fine)">
+  <path d="M120 600 C300 560 600 520 900 480"/><path d="M120 630 C300 592 600 552 900 512"/>
+  <path d="M120 660 C300 624 600 584 900 544" stroke="#d6dbe0"/>
+</g>
+<g filter="url(#edge)">
+  <g clip-path="url(#pick)" filter="url(#gouache)">
+    <rect x="230" y="290" width="580" height="460" fill="#ece0c4"/>
+    <!-- bone grain and the creamy yellowing where fingers held it -->
+    <g stroke="#cdbb94" stroke-width="4" fill="none" opacity=".9">
+      <path d="M300 680 C420 600 560 480 740 330"/><path d="M290 660 C410 580 560 460 720 320"/><path d="M320 700 C440 620 580 500 760 350"/>
+    </g>
+    <path d="M500 420 C560 380 620 360 660 360 C600 440 540 500 480 540 Z" fill="#d9c28f" opacity=".85"/>
+    <path d="M460 620 C560 560 680 460 760 380 L800 760 L460 760 Z" fill="#b9a37e" opacity=".55"/>
+    <path d="M330 640 C400 560 480 490 560 430" stroke="#ffffff" stroke-width="14" fill="none" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- the playing tip, worn thin and smooth -->
+<path d="M270 690 C290 670 320 660 350 660" stroke="#f7f1e2" stroke-width="10" fill="none"/>
+<!-- a tiny tughra-like flourish the master carved, not a real one: an invented mark -->
+<path d="M600 410 c-20 20 0 40 20 30 c20 -10 10 -40 -10 -30 c30 -30 60 -10 40 20" stroke="#8A6A3D" stroke-width="4" fill="none" filter="url(#ink-fine)"/>
+<!-- the hole and its waxed thread -->
+<circle cx="716" cy="336" r="12" fill="#2B1D14"/>
+<path d="M716 336 C760 300 800 260 780 210 C770 180 820 160 840 130" stroke="#8f1d1d" stroke-width="5" fill="none" filter="url(#ink-fine)"/>
+<path d="M260 700 C240 660 300 560 420 460 C540 360 660 300 720 300 C770 300 790 330 770 370 C740 430 620 540 500 620 C390 690 290 740 260 700 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="12" filter="url(#ink)"/>

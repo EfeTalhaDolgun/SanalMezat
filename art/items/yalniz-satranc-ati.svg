@@ -1,0 +1,52 @@
+<!-- Yalnız Satranç Atı — Sıradan. Story: black, one ear broken; the rest of the set lost in a move; it still walks in L's. -->
+<defs>
+  <clipPath id="knight">
+    <path d="M360 760 C356 700 380 640 420 600 C440 580 446 560 436 540 C410 540 380 548 356 530 C336 514 338 486 360 470
+             C400 440 430 400 440 350 C448 300 470 250 520 230 L540 196 L560 230 C640 250 680 330 680 440
+             C680 540 640 610 650 680 L660 760 Z"/>
+  </clipPath>
+</defs>
+<!-- felt base -->
+<g filter="url(#edge)">
+  <ellipse cx="510" cy="800" rx="210" ry="44" fill="#2F4A3A" filter="url(#gouache)"/>
+  <path d="M320 800 Q510 850 700 800" stroke="#1d3026" stroke-width="20" fill="none"/>
+</g>
+<g filter="url(#edge)">
+  <path d="M330 730 L690 730 L706 800 Q510 836 314 800 Z" fill="#2a2228" filter="url(#gouache)"/>
+  <path d="M340 744 L680 744" stroke="#6d5f68" stroke-width="10" filter="url(#dry-h)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="12" stroke-linejoin="round">
+  <path d="M330 730 L690 730 L706 800 Q510 836 314 800 Z"/>
+</g>
+<!-- the horse -->
+<g filter="url(#edge)">
+  <g clip-path="url(#knight)" filter="url(#gouache)">
+    <rect x="320" y="180" width="380" height="600" fill="#3a3038"/>
+    <!-- lacquer worn through to the wood on the edges that were held most -->
+    <path d="M436 350 C446 300 470 260 520 240 L524 270 C490 290 470 330 462 380 Z" fill="#7a4a2a"/>
+    <path d="M360 470 C380 456 400 450 420 446 L410 470 C392 474 376 480 368 490 Z" fill="#7a4a2a"/>
+    <path d="M470 270 C460 340 430 420 380 470" fill="none" stroke="#7b6c78" stroke-width="18" filter="url(#dry-v)"/>
+    <path d="M600 260 C660 340 660 520 630 640" fill="none" stroke="#141014" stroke-width="40" opacity=".8"/>
+    <!-- mane, carved ridges -->
+    <g stroke="#4a3e48" stroke-width="7" fill="none">
+      <path d="M580 270 C620 300 640 340 650 380"/><path d="M590 320 C624 350 640 390 646 430"/><path d="M596 380 C626 410 638 450 640 490"/>
+    </g>
+  </g>
+</g>
+<!-- warm rim light from the stall lamp so the black piece reads on dark wood -->
+<g clip-path="url(#knight)">
+  <path d="M370 750 C366 700 388 640 428 604 C450 584 456 560 446 534 M366 484 C406 452 438 410 450 356 C458 310 478 266 520 246"
+        fill="none" stroke="#b9a37e" stroke-width="16" opacity=".85" filter="url(#dry-v)"/>
+</g>
+<!-- eye and nostril -->
+<circle cx="500" cy="330" r="10" fill="#c9bfc6"/><circle cx="502" cy="332" r="5" fill="#1A1A2E"/>
+<path d="M368 494 q10 -6 18 0" stroke="#c9bfc6" stroke-width="5" fill="none"/>
+<!-- the broken ear: a clean break showing pale wood -->
+<path d="M520 230 L540 196 L560 230 Z" fill="#2a2228"/>
+<path d="M528 220 L548 206 L556 222 Z" fill="#c9a273" stroke="#1A1A2E" stroke-width="3"/>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M360 760 C356 700 380 640 420 600 C440 580 446 560 436 540 C410 540 380 548 356 530 C336 514 338 486 360 470
+           C400 440 430 400 440 350 C448 300 470 250 520 230 L528 220" stroke-width="12"/>
+  <path d="M556 222 L560 230 C640 250 680 330 680 440 C680 540 640 610 650 680 L660 760" stroke-width="15"/>
+  <path d="M528 220 L548 206 L556 222" stroke-width="6"/>
+</g>

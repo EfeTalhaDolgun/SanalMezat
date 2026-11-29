@@ -1,0 +1,47 @@
+<!-- Kilitli Günlük — Nadir. Story: the key was never found; left on a desk overnight, by morning a page has been turned.
+     Detail: one page edge sticks out of the locked book, a pressed-down corner, as if turned from inside. -->
+<defs>
+  <clipPath id="cover"><path d="M270 250 L700 230 L740 760 L300 790 Z"/></clipPath>
+</defs>
+<g transform="rotate(-6 512 512)">
+  <!-- page block seen from the side -->
+  <g filter="url(#edge)">
+    <path d="M700 230 L740 760 L770 744 L732 222 Z" fill="#E6DCC6"/>
+    <g stroke="#b9ad92" stroke-width="2"><path d="M708 260 L744 740 M716 250 L752 736 M724 240 L760 730"/></g>
+    <path d="M300 790 L740 760 L770 744 L334 772 Z" fill="#d9cdb0"/>
+  </g>
+  <!-- the one page that won't stay in -->
+  <g filter="url(#edge)"><path d="M736 420 L800 404 L808 470 L742 486 Z" fill="#F1E6D0"/><path d="M790 406 L808 470 L798 460 Z" fill="#cdbb94"/></g>
+  <path d="M736 420 L800 404 L808 470 L742 486" fill="none" stroke="#1A1A2E" stroke-width="5" filter="url(#ink)"/>
+  <!-- leather cover -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#cover)" filter="url(#gouache)">
+      <rect x="260" y="220" width="490" height="580" fill="#2F4A3A"/>
+      <path d="M560 230 L740 230 L740 790 L600 790 Z" fill="#1d3026" opacity=".9"/>
+      <!-- spine wear, corners rubbed through -->
+      <path d="M270 250 L320 248 L340 790 L300 790 Z" fill="#203528"/>
+      <path d="M690 232 L700 230 L706 300 L670 280 Z M720 700 L740 760 L690 764 Z" fill="#9a8a6a"/>
+      <path d="M340 300 C360 420 370 560 380 720" stroke="#5e8a72" stroke-width="16" fill="none" filter="url(#dry-v)"/>
+      <!-- blind-tooled border -->
+      <path d="M350 290 L660 276 L690 720 L380 742 Z" fill="none" stroke="#1a2a20" stroke-width="5"/>
+      <path d="M362 302 L648 288 L676 708 L392 728 Z" fill="none" stroke="#4a6e58" stroke-width="2"/>
+    </g>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M270 250 L700 230 L740 760 L300 790 Z" stroke-width="13"/>
+    <path d="M700 230 L732 222 L770 744 L740 760" stroke-width="9"/>
+  </g>
+  <!-- the brass strap and lock -->
+  <g filter="url(#edge)">
+    <path d="M640 470 L800 462 L804 530 L644 538 Z" fill="#6b3f22"/>
+    <rect x="600" y="446" width="100" height="112" rx="10" fill="#c9a044" filter="url(#gouache)"/>
+    <path d="M640 486 a12 12 0 1 1 20 10 l6 30 l-30 0 l6 -30 a12 12 0 0 1 -2 -10 Z" fill="#2a1d14"/>
+    <path d="M610 460 L690 456" stroke="#f3d98a" stroke-width="6" filter="url(#dry-h)"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M700 466 L800 462 L804 530 L700 534" stroke-width="8"/>
+    <rect x="600" y="446" width="100" height="112" rx="10" stroke-width="9"/>
+  </g>
+  <!-- initials pressed into the leather, unreadable -->
+  <path d="M430 420 c20 -30 40 30 60 0 c16 -24 30 20 50 -4" stroke="#1a2a20" stroke-width="7" fill="none" filter="url(#ink-fine)"/>
+</g>

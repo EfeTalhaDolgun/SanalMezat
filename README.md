@@ -31,43 +31,48 @@ Oyun aynı anda yalnızca bir kez açılabilir; ikinci kopya "zaten açık" uyar
 
 ## Sunucu paneli
 
-| Bölüm            | Ne yapar                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| ✋ Buradayım     | Panelde 15 dk işlem olmazsa oyun **otomatik duraklar** (2 dk önce uyarı). Yayın asla gözetimsiz akmaz.                               |
-| 📢 Ekrana mesaj  | Mesaj yayında "📢 Sunucu" kutusunda görünür; "Spikere okut" işaretliyse spiker de okur.                                              |
-| 🎙 AI spiker      | Sustur / bu cümleyi atla.                                                                                                            |
-| Oyun akışı       | Duraklat/Devam (süreler donar), turu iptal et (kimseden Altın kesilmez).                                                             |
-| Sıradaki tur     | Mezat, Flash (15 sn), Boss (2× fiyat, 90 sn), Sürpriz, Takım Savaşı. Eşya her zaman önce gösterilir.                                 |
-| 🗳 Anket          | 3 aday eşya; izleyiciler `!oy 1/2/3` ile seçer (20 sn). Eşitlikte önceki seçenek kazanır.                                            |
-| Bonus            | Bu yayında teklif veren herkese aynı miktar ücretsiz Altın.                                                                          |
-| 🗑 Veri sil       | Ekrandaki adla ya da `id:KULLANICI_ID` ile oyuncunun tüm verisini siler (onay ister). Aynı adı kullanan birden fazla kişi varsa ID'leri listeler. |
+| Bölüm            | Ne yapar                                                                                                                                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ✋ Buradayım     | Panelde 15 dk işlem olmazsa oyun **otomatik duraklar** (2 dk önce uyarı). Yayın asla gözetimsiz akmaz.                                                                                                                                |
+| 📢 Ekrana mesaj  | Mesaj yayında keten bir kâğıt üstünde "Yayıncıdan not:" diye görünür; "Spikere okut" işaretliyse spiker de okur.                                                                                                                      |
+| 🎙 AI spiker      | Sustur / bu cümleyi atla.                                                                                                                                                                                                             |
+| Oyun akışı       | Duraklat/Devam (süreler donar), turu iptal et (kimseden Altın kesilmez).                                                                                                                                                              |
+| Sıradaki tur     | Mezat, Flash (15 sn), Boss (2× fiyat, 90 sn), Sürpriz, Takım Savaşı. Eşya her zaman önce gösterilir.                                                                                                                                  |
+| 🗳 Anket          | 3 aday eşya; izleyiciler `!oy 1/2/3` ile seçer (20 sn). Eşitlikte önceki seçenek kazanır.                                                                                                                                             |
+| Bonus            | Bu yayında teklif veren herkese aynı miktar ücretsiz Altın.                                                                                                                                                                           |
+| 🗑 Veri sil       | Ekrandaki adla ya da `id:KULLANICI_ID` ile oyuncunun tüm verisini siler (onay ister). Aynı adı kullanan birden fazla kişi varsa ID'leri listeler.                                                                                     |
 | 🧪 Test araçları | "sen" olarak chat'e yazma, test hediyesi, sahte izleyici kalabalığı (TikTok bağlantısı yerine). Test oyuncuları `test:` ID'siyle tutulur, her açılışta ve **🧹 Test verilerini temizle** ile silinir; gerçek izleyicilere dokunulmaz. |
 
 ## İzleyici komutları
 
-| Komut                | Açıklama                                                             |
-| -------------------- | -------------------------------------------------------------------- |
+| Komut                | Açıklama                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `!500`               | 500 Altın teklif ver (minimum artış ve kişi başı bekleme süresi var). `!1.000`, `!1,000`, `!1000 altın` da geçerli |
-| `!bakiye`            | Altın bakiyesi                                                       |
-| `!envanter`          | Koleksiyon özeti                                                     |
-| `!gorevler`          | Günlük görev ilerlemesi                                              |
-| `!kirmizi` / `!mavi` | Takım savaşında takıma katıl (tur başına bir kez)                    |
-| `!oy 2`              | Ankette 2. seçeneğe oy ver                                           |
+| `!bakiye`            | Altın bakiyesi                                                                                                     |
+| `!envanter`          | Koleksiyon özeti                                                                                                   |
+| `!gorevler`          | Günlük görev ilerlemesi                                                                                            |
+| `!kirmizi` / `!mavi` | Takım savaşında takıma katıl (tur başına bir kez)                                                                  |
+| `!oy 2`              | Ankette 2. seçeneğe oy ver                                                                                         |
 
 ## Eşya görselleri
 
-Her eşya kodla çizilir (hazır resim yok, telif riski yok). Şekli türünden (kılıç, muska, pusula…), rengi ve yüzeyi
-adındaki sıfattan gelir: "Mor" mor, "Buzdan" buz gibi parlak, "Alevli" ışıltılı, "Paslı" lekeli. Nadirlik kartın
-çerçevesini, ışığını, ışınlarını, parıltılarını ve giriş animasyonunu belirler (Efsanevi: ekran parlaması ve altın ışınlar).
+Eşyalar elle yazılmış sabit bir listeden gelir (`src/SanalMezat.Core/Items/ItemCatalog.cs`, 60 eşya). Her eşyanın
+kendi hikâyesi ve guaj görünümlü çizimi vardır; çizimler bu projede SVG olarak çizilir (`art/items/<id>.svg`, hazır
+resim yok, telif riski yok) ve `python art/build.py` ile `game/art/items/<id>.png` olarak üretilir. Görsel kuralların
+tamamı [DESIGN.md](DESIGN.md) içinde.
+
+Nadirlik eşyanın sergilendiği yeri, giriş anını ve sesini belirler: Sıradan çıplak tezgâhta, Nadir mühürlü keten
+kartta, Destansı kadife tepside, Efsanevi camlı vitrinde.
 
 Önizleme (veritabanına dokunmaz):
 
 ```powershell
-& "builds\windows\SanalMezat.exe" -- --galeri
 & "builds\windows\SanalMezat.exe" -- --kartlar
+& "builds\windows\SanalMezat.exe" -- --onizleme bakir-pusula --satildi
 ```
 
-`--galeri` tüm eşya türlerini, `--kartlar` dört nadirliğin kartını gösterir.
+`--kartlar` dört nadirliğin kartını, `--onizleme <id>` yayın ekranının tamamını gösterir (`--teklif` teklif
+gelişini, `--satildi` satış anını da oynatır; `--notlar` yayıncı notunu ve "duraklatıldı" kâğıdını gösterir).
 
 ## Oyun kuralları ve ekonomi
 
@@ -88,7 +93,7 @@ Ses yoksa spiker sessize geçer, altyazılar çalışmaya devam eder
 (Windows: Ayarlar → Saat ve dil → Konuşma → Ses ekle → Türkçe).
 
 - Chat mesajları **asla** seslendirilmez; sadece oyun olayları (filtrelenmiş isimlerle) ve yayıncının yazdıkları okunur.
-- Ekranda sürekli "AI Destekli Oyun Spikeri — Canlı Yayıncı Yönetiminde" etiketi vardır.
+- Ekranın altındaki yasal metinde sürekli "AI destekli oyun spikeri, canlı yayıncı yönetiminde." cümlesi vardır.
 - **ElevenLabs eklemek için:** `ISpeechService` (`src/SanalMezat.Core/Announcing/ISpeechService.cs`) arayüzünü uygulayan
   bir sınıf yazıp `Main.cs`'te `GodotSpeechService` yerine verin. API anahtarı **koda yazılmaz**;
   `ELEVENLABS_API_KEY` ortam değişkeninden okunmalıdır. Ticari kullanıma izin veren lisans gerekir.

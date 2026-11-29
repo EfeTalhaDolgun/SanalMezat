@@ -1,0 +1,49 @@
+<!-- Okul Zili — Sıradan. Story: wooden handle, brass body; the caretaker who always rang it two minutes late
+     got a cake from the children when he retired. Detail: a strip of birthday-cake ribbon still tied to the handle. -->
+<defs>
+  <clipPath id="bell"><path d="M410 470 C400 560 380 640 330 720 Q512 770 694 720 C644 640 624 560 614 470 Q512 440 410 470 Z"/></clipPath>
+  <clipPath id="handle"><path d="M470 160 C460 220 462 300 472 380 L552 380 C562 300 564 220 554 160 C540 130 484 130 470 160 Z"/></clipPath>
+</defs>
+<g transform="rotate(14 512 512)">
+  <!-- handle -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#handle)" filter="url(#gouache)">
+      <rect x="450" y="120" width="130" height="280" fill="#8a5a34"/>
+      <path d="M520 130 L570 130 L570 390 L524 390 Z" fill="#5a3820" opacity=".9"/>
+      <path d="M486 170 C482 240 484 310 490 370" stroke="#c49268" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+    </g>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M470 160 C460 220 462 300 472 380 L552 380 C562 300 564 220 554 160 C540 130 484 130 470 160 Z" stroke-width="11"/>
+  </g>
+  <!-- ribbon from the retirement cake -->
+  <g filter="url(#edge)">
+    <path d="M466 250 C500 262 530 262 560 250 L562 276 C530 288 500 288 466 276 Z" fill="#5f8f7a"/>
+    <path d="M556 262 C600 270 620 300 610 340 L590 330 C596 300 584 286 556 280 Z" fill="#5f8f7a"/>
+    <path d="M556 262 C590 240 620 250 640 230 L644 254 C624 274 594 270 560 280 Z" fill="#4d7766"/>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="5">
+    <path d="M466 250 C500 262 530 262 560 250 M466 276 C500 288 530 288 562 276"/>
+    <path d="M556 262 C600 270 620 300 610 340 L590 330 M556 262 C590 240 620 250 640 230 L644 254"/>
+  </g>
+  <!-- collar -->
+  <g filter="url(#edge)"><path d="M440 380 L584 380 L594 440 L430 440 Z" fill="#a07a34" filter="url(#gouache)"/></g>
+  <path d="M440 380 L584 380 L594 440 L430 440 Z" fill="none" stroke="#1A1A2E" stroke-width="10" filter="url(#ink)"/>
+  <!-- brass bell, dull from years in a drawer -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#bell)" filter="url(#gouache)">
+      <rect x="320" y="430" width="390" height="350" fill="#a8823a"/>
+      <path d="M560 450 C580 560 610 650 680 730 L720 760 L720 440 Z" fill="#6e5420" opacity=".9"/>
+      <path d="M430 480 C420 560 400 640 360 710" stroke="#d8b46a" stroke-width="20" fill="none" filter="url(#dry-v)"/>
+      <path d="M400 640 Q512 664 640 640" stroke="#6e5420" stroke-width="7" fill="none"/>
+    </g>
+  </g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+    <path d="M410 470 C400 560 380 640 330 720" stroke-width="12"/>
+    <path d="M614 470 C624 560 644 640 694 720" stroke-width="14"/>
+    <path d="M330 720 Q512 770 694 720" stroke-width="13"/>
+    <path d="M330 720 Q512 690 694 720" stroke-width="8"/>
+  </g>
+  <!-- clapper peeking out -->
+  <circle cx="512" cy="770" r="26" fill="#6e5420" stroke="#1A1A2E" stroke-width="8" filter="url(#ink)"/>
+</g>

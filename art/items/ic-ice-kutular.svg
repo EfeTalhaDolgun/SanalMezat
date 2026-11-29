@@ -1,0 +1,52 @@
+<!-- İç İçe Kutular — Nadir. Story: seven walnut boxes, one inside the other; six have been opened, the seventh's hinge has
+     never creaked. Shown: the opened boxes in a row by size, the seventh still shut, tied with thread. -->
+<defs>
+  <g id="box">
+    <path d="M-50 -24 L-60 -96 L40 -100 L50 -24 Z"/>
+    <path d="M-50 -20 L50 -20 L56 40 L-56 40 Z"/>
+  </g>
+</defs>
+<!-- six opened boxes, largest at the back left, lids tilted open -->
+<g filter="url(#edge)">
+  <g transform="translate(260 520) scale(1.9)" fill="#6b4426"><use href="#box"/></g>
+  <g transform="translate(450 560) scale(1.55)" fill="#7a4e2c"><use href="#box"/></g>
+  <g transform="translate(610 590) scale(1.25)" fill="#6b4426"><use href="#box"/></g>
+  <g transform="translate(730 616) scale(1)" fill="#7a4e2c"><use href="#box"/></g>
+  <g transform="translate(822 636) scale(.78)" fill="#6b4426"><use href="#box"/></g>
+  <g transform="translate(888 650) scale(.6)" fill="#7a4e2c"><use href="#box"/></g>
+</g>
+<!-- dark open mouths -->
+<g fill="#2a170a">
+  <g transform="translate(260 520) scale(1.9)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+  <g transform="translate(450 560) scale(1.55)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+  <g transform="translate(610 590) scale(1.25)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+  <g transform="translate(730 616)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+  <g transform="translate(822 636) scale(.78)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+  <g transform="translate(888 650) scale(.6)"><path d="M-46 -20 L46 -20 L48 -6 L-48 -6 Z"/></g>
+</g>
+<!-- grain on the faces -->
+<g stroke="#a87a52" stroke-width="5" fill="none" filter="url(#dry-h)">
+  <path d="M180 560 L340 560 M380 592 L520 592 M560 622 L664 622"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="5" stroke-linejoin="round">
+  <g transform="translate(260 520) scale(1.9)"><use href="#box"/></g>
+  <g transform="translate(450 560) scale(1.55)"><use href="#box"/></g>
+  <g transform="translate(610 590) scale(1.25)"><use href="#box"/></g>
+  <g transform="translate(730 616) scale(1)" stroke-width="7"><use href="#box"/></g>
+  <g transform="translate(822 636) scale(.78)" stroke-width="8"><use href="#box"/></g>
+  <g transform="translate(888 650) scale(.6)" stroke-width="10"><use href="#box"/></g>
+</g>
+<!-- the seventh, closed, small, tied with red thread, in front -->
+<g transform="translate(560 790)">
+  <g filter="url(#edge)">
+    <path d="M-60 -40 L60 -40 L64 30 L-64 30 Z" fill="#5a3820" filter="url(#gouache)"/>
+    <path d="M-60 -40 L-48 -66 L72 -66 L60 -40 Z" fill="#7d5232"/>
+    <path d="M-40 -56 L50 -58" stroke="#a87a52" stroke-width="6" filter="url(#dry-h)"/>
+  </g>
+  <g stroke="#a4271f" stroke-width="5" fill="none"><path d="M-6 -66 L-4 30 M-64 -6 L64 -8"/><path d="M-4 -8 c-20 -20 -30 0 -10 6 c20 -20 30 0 10 6"/></g>
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="9" stroke-linejoin="round">
+    <path d="M-60 -40 L60 -40 L64 30 L-64 30 Z"/><path d="M-60 -40 L-48 -66 L72 -66 L60 -40"/>
+  </g>
+  <!-- the hinge that never creaked: bright, unworn -->
+  <rect x="58" y="-50" width="12" height="18" fill="#e0c070" stroke="#1A1A2E" stroke-width="3"/>
+</g>

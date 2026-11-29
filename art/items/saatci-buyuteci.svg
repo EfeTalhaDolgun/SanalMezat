@@ -1,0 +1,46 @@
+<!-- Saatçi Büyüteci — Nadir (saatçi serisi). Story: brass-handled; watches put under it slow their tick; the master wore it
+     only while making his last clock. Shown as an eye loupe, lying beside a single tiny gear it is magnifying. -->
+<defs>
+  <clipPath id="lens"><circle cx="560" cy="470" r="150"/></clipPath>
+  <g id="gear">
+    <circle r="40"/>
+    <g><rect x="-8" y="-54" width="16" height="18"/><rect x="-8" y="36" width="16" height="18"/><rect x="-54" y="-8" width="18" height="16"/><rect x="36" y="-8" width="18" height="16"/>
+      <rect x="-8" y="-54" width="16" height="18" transform="rotate(45)"/><rect x="-8" y="36" width="16" height="18" transform="rotate(45)"/>
+      <rect x="-54" y="-8" width="18" height="16" transform="rotate(45)"/><rect x="36" y="-8" width="18" height="16" transform="rotate(45)"/></g>
+  </g>
+</defs>
+<!-- the small gear on the table, seen directly -->
+<use filter="url(#edge)" href="#gear" x="770" y="760" fill="#c9a044" stroke="#1A1A2E" stroke-width="4"/>
+<circle cx="770" cy="760" r="10" fill="#2B1D14"/>
+<!-- handle -->
+<g filter="url(#edge)">
+  <path d="M420 600 L300 760 C290 776 300 800 320 806 C340 812 356 800 362 790 L470 640 Z" fill="#a07a34" filter="url(#gouache)"/>
+  <path d="M420 620 L320 760" stroke="#f3d98a" stroke-width="8" filter="url(#dry-v)"/>
+  <g stroke="#6e5420" stroke-width="5"><path d="M392 640 l24 18 M372 668 l24 18 M352 696 l24 18 M332 724 l24 18"/></g>
+</g>
+<path d="M420 600 L300 760 C290 776 300 800 320 806 C340 812 356 800 362 790 L470 640" fill="none" stroke="#1A1A2E" stroke-width="10" filter="url(#ink)"/>
+<!-- brass rim -->
+<g filter="url(#edge)"><circle cx="560" cy="470" r="186" fill="#a07a34" filter="url(#gouache)"/>
+  <path d="M700 340 A186 186 0 0 1 640 640 A210 210 0 0 0 700 340 Z" fill="#5e4518"/>
+  <path d="M410 400 A160 160 0 0 1 500 300" stroke="#f3d98a" stroke-width="12" fill="none" filter="url(#dry-v)"/>
+</g>
+<!-- through the lens: the gear's teeth hugely magnified, a fingerprint smudge -->
+<g clip-path="url(#lens)">
+  <rect x="400" y="310" width="320" height="320" fill="#EADBB8"/>
+  <use filter="url(#edge)" href="#gear" transform="translate(560 470) scale(3.1) rotate(10)" fill="#c9a044" stroke="#1A1A2E" stroke-width="1.6"/>
+  <g filter="url(#edge)" fill="#EADBB8" stroke="#1A1A2E" stroke-width="4"><circle cx="560" cy="414" r="26"/><circle cx="616" cy="470" r="26"/><circle cx="560" cy="526" r="26"/><circle cx="504" cy="470" r="26"/></g>
+  <circle cx="560" cy="470" r="18" fill="#2B1D14"/>
+  <path d="M470 400 C520 380 600 384 650 420" stroke="#f3d98a" stroke-width="10" fill="none" filter="url(#dry-h)"/>
+
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".35" transform="translate(620 400) rotate(30)">
+    <ellipse rx="40" ry="26"/><ellipse rx="30" ry="18"/><ellipse rx="20" ry="11"/>
+  </g>
+  <path d="M440 400 C450 360 480 336 520 330" stroke="#ffffff" stroke-width="14" opacity=".7" fill="none" filter="url(#dry-v)"/>
+  <path d="M640 600 C680 580 700 540 706 500" stroke="#ffffff" stroke-width="6" opacity=".5" fill="none"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E">
+  <circle cx="560" cy="470" r="186" stroke-width="14"/>
+  <circle cx="560" cy="470" r="150" stroke-width="7"/>
+</g>
+<!-- the master's mark stamped on the rim -->
+<text x="560" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#3a280c" letter-spacing="3">U · S</text>

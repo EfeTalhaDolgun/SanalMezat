@@ -1,0 +1,83 @@
+<!-- Saatçinin Son Saati — Efsanevi (saatçi serisi). Story: the day the master finished it he pulled down his shop's shutter;
+     for a quarter century nobody wound it, it hasn't lost a second; under the dial, in small letters: "yetişti".
+     Legendary craft: walnut bracket clock with gilded mounts, enamel dial, visible pendulum; the winding key still tied
+     to the handle with its original ribbon, never used. -->
+<defs>
+  <clipPath id="case">
+    <path d="M300 860 L300 380 C300 240 400 170 512 170 C624 170 724 240 724 380 L724 860 Z"/>
+  </clipPath>
+  <clipPath id="dial"><circle cx="512" cy="400" r="150"/></clipPath>
+  <clipPath id="window"><path d="M410 640 L614 640 L614 810 L410 810 Z"/></clipPath>
+</defs>
+<!-- carry handle on top, gilded -->
+<g filter="url(#ink)" fill="none"><path d="M430 170 C430 100 594 100 594 170" stroke="#1A1A2E" stroke-width="26"/><path d="M430 170 C430 100 594 100 594 170" stroke="#e0b532" stroke-width="12"/></g>
+<!-- the never-used key, tied to the handle with the original ribbon -->
+<path d="M560 112 C600 140 630 160 640 210" stroke="#5f8f7a" stroke-width="10" fill="none" filter="url(#ink-fine)"/>
+<path d="M548 108 C556 96 572 96 576 110 C566 120 554 120 548 108 Z" fill="#5f8f7a"/>
+<g transform="translate(646 214) rotate(20)">
+  <g filter="url(#edge)"><circle cx="0" cy="0" r="22" fill="#e0b532"/><rect x="-6" y="18" width="12" height="64" fill="#e0b532"/><rect x="-14" y="70" width="28" height="18" fill="#e0b532"/></g>
+  <g fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"><circle cx="0" cy="0" r="22"/><path d="M-6 20 L-6 70 L-14 70 L-14 88 L14 88 L14 70 L6 70 L6 20"/></g>
+  <circle cx="0" cy="0" r="9" fill="#2B1D14"/>
+  <path d="M-12 -10 C-6 -18 4 -18 10 -12" stroke="#fff3c0" stroke-width="4" fill="none"/>
+</g>
+<!-- walnut case -->
+<g filter="url(#edge)">
+  <g clip-path="url(#case)" filter="url(#gouache)">
+    <rect x="290" y="160" width="450" height="710" fill="#5a3820"/>
+    <path d="M620 190 C700 260 724 360 724 480 L724 860 L640 860 Z" fill="#2e1c0f" opacity=".85"/>
+    <path d="M330 360 C330 280 380 220 440 196" stroke="#a87a52" stroke-width="20" fill="none" filter="url(#dry-v)"/>
+    <g stroke="#7a4e2c" stroke-width="5" fill="none" opacity=".8">
+      <path d="M330 600 C340 700 330 780 340 850"/><path d="M360 590 C372 690 362 780 372 850"/>
+    </g>
+  </g>
+</g>
+<!-- gilded mounts: corner scrolls and a crest -->
+<g filter="url(#edge)" fill="#e0b532">
+  <path d="M300 860 L300 800 C330 810 350 840 360 860 Z"/><path d="M724 860 L724 800 C694 810 674 840 664 860 Z"/>
+  <path d="M480 190 C490 160 534 160 544 190 C530 182 494 182 480 190 Z"/>
+  <path d="M316 560 C340 540 360 560 350 580 C344 570 330 566 316 576 Z"/><path d="M708 560 C684 540 664 560 674 580 C680 570 694 566 708 576 Z"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M300 860 L300 380 C300 240 400 170 512 170" stroke-width="13"/>
+  <path d="M512 170 C624 170 724 240 724 380 L724 860" stroke-width="16"/>
+  <path d="M280 860 L744 860 L760 900 L264 900 Z" stroke-width="12"/>
+</g>
+<g filter="url(#edge)"><path d="M280 860 L744 860 L760 900 L264 900 Z" fill="#3e2414"/><path d="M290 870 L740 870" stroke="#e0b532" stroke-width="5"/></g>
+<!-- dial: gilt bezel, white enamel, roman numerals, hands at exact time -->
+<g filter="url(#ink)" fill="none"><circle cx="512" cy="400" r="168" stroke="#1A1A2E" stroke-width="36"/><circle cx="512" cy="400" r="168" stroke="#e0b532" stroke-width="20"/></g>
+<path d="M380 330 A150 150 0 0 1 470 254" stroke="#fff3c0" stroke-width="8" fill="none" filter="url(#dry-v)"/>
+<g filter="url(#edge)">
+  <g clip-path="url(#dial)" filter="url(#gouache)">
+    <rect x="350" y="240" width="330" height="330" fill="#f6efdc"/>
+    <path d="M600 270 C670 340 670 480 610 540 L680 560 L680 240 Z" fill="#ddd2b4" opacity=".8"/>
+    <circle cx="512" cy="400" r="118" fill="none" stroke="#b9ad92" stroke-width="2"/>
+  </g>
+</g>
+<g font-family="Georgia, serif" font-size="30" fill="#1A1A2E" text-anchor="middle">
+  <text x="512" y="290">XII</text><text x="568" y="304">I</text><text x="606" y="342">II</text><text x="622" y="410">III</text>
+  <text x="606" y="476">IV</text><text x="568" y="516">V</text><text x="512" y="530">VI</text><text x="456" y="516">VII</text>
+  <text x="414" y="476">VIII</text><text x="402" y="410">IX</text><text x="414" y="342">X</text><text x="456" y="304">XI</text>
+</g>
+<!-- "yetişti", small, under the dial centre -->
+<text x="512" y="468" text-anchor="middle" font-family="Segoe Script, Segoe Print, cursive" font-size="22" fill="#8a6a3d">yetişti</text>
+<!-- fleur hands in blued steel -->
+<g filter="url(#ink-fine)" stroke-linecap="round">
+  <path d="M512 400 L470 330" stroke="#1f3460" stroke-width="10"/>
+  <path d="M512 400 L590 380" stroke="#1f3460" stroke-width="6"/>
+  <path d="M512 400 L480 470" stroke="#a4271f" stroke-width="2.5"/>
+</g>
+<circle cx="512" cy="400" r="10" fill="#e0b532" stroke="#1A1A2E" stroke-width="3"/>
+<!-- glass over the dial -->
+<path d="M410 320 C430 290 460 272 492 266" stroke="#ffffff" stroke-width="10" opacity=".75" fill="none" filter="url(#dry-v)"/>
+<!-- pendulum window -->
+<g clip-path="url(#window)">
+  <rect x="400" y="630" width="230" height="190" fill="#1d1208"/>
+  <path d="M512 630 L540 760" stroke="#c9a044" stroke-width="6"/>
+  <circle cx="542" cy="770" r="30" fill="#e0b532"/><path d="M528 756 C534 748 546 746 554 752" stroke="#fff3c0" stroke-width="5" fill="none"/>
+  <path d="M410 640 L470 640 L410 720 Z" fill="#ffffff" opacity=".12"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M410 640 L614 640 L614 810 L410 810 Z" stroke-width="9"/>
+  <circle cx="542" cy="770" r="30" stroke-width="6"/>
+</g>
+<g fill="none" stroke="#e0b532" stroke-width="5"><path d="M400 630 L624 630 L624 820 L400 820 Z"/></g>

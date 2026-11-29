@@ -1,0 +1,48 @@
+<!-- Fener Bekçisinin Lambası — Nadir (fener serisi). Story: an oil lamp, glass fogged with salt; burned forty years,
+     the wick never shortened by a centimetre. Shown lit. -->
+<defs>
+  <clipPath id="chimney"><path d="M430 230 C410 290 380 340 380 420 C380 500 410 540 440 560 L584 560 C614 540 644 500 644 420 C644 340 614 290 594 230 Z"/></clipPath>
+  <clipPath id="font"><path d="M330 640 C330 600 420 580 512 580 C604 580 694 600 694 640 C694 720 620 780 512 780 C404 780 330 720 330 640 Z"/></clipPath>
+</defs>
+<!-- carrying handle -->
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M360 620 C300 520 330 200 512 170 C694 200 724 520 664 620" stroke="#1A1A2E" stroke-width="20"/>
+  <path d="M360 620 C300 520 330 200 512 170 C694 200 724 520 664 620" stroke="#3a3a40" stroke-width="9"/>
+</g>
+<!-- the flame and its glow inside the salted glass -->
+<g clip-path="url(#chimney)">
+  <rect x="370" y="220" width="290" height="350" fill="#f3d98a" opacity=".85"/>
+  <ellipse cx="512" cy="450" rx="130" ry="150" fill="#ffe9a8"/>
+  <path d="M512 340 C480 400 486 460 512 490 C538 460 544 400 512 340 Z" fill="#E8D27A"/>
+  <path d="M512 380 C498 420 500 456 512 476 C524 456 526 420 512 380 Z" fill="#fff8e0"/>
+  <path d="M512 490 L512 540" stroke="#1A1A2E" stroke-width="10"/>
+  <!-- salt fog on the glass, thickest at the top -->
+  <path d="M380 230 L644 230 L644 330 C580 300 460 320 380 340 Z" fill="#E6DCC6" opacity=".65" filter="url(#dry-h)"/>
+  <g fill="#ffffff" opacity=".7"><circle cx="420" cy="300" r="6"/><circle cx="600" cy="280" r="5"/><circle cx="560" cy="320" r="4"/><circle cx="460" cy="270" r="3"/></g>
+  <path d="M410 360 C400 420 404 480 420 530" stroke="#ffffff" stroke-width="14" fill="none" filter="url(#dry-v)"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M430 230 C410 290 380 340 380 420 C380 500 410 540 440 560" stroke-width="11"/>
+  <path d="M594 230 C614 290 644 340 644 420 C644 500 614 540 584 560" stroke-width="14"/>
+  <path d="M420 230 L604 230" stroke-width="10"/>
+</g>
+<!-- brass burner collar and wick knob -->
+<g filter="url(#edge)"><path d="M420 550 L604 550 L620 600 L404 600 Z" fill="#a8822e" filter="url(#gouache)"/></g>
+<path d="M420 550 L604 550 L620 600 L404 600 Z" fill="none" stroke="#1A1A2E" stroke-width="10" filter="url(#ink)"/>
+<circle cx="648" cy="586" r="18" fill="#c9a044" stroke="#1A1A2E" stroke-width="7" filter="url(#ink)"/>
+<!-- oil font: green glass, oil level showing -->
+<g filter="url(#edge)">
+  <g clip-path="url(#font)" filter="url(#gouache)">
+    <rect x="320" y="570" width="390" height="220" fill="#2F4A3A"/>
+    <path d="M330 680 C400 700 620 700 694 680 L694 790 L330 790 Z" fill="#7a5a1a" opacity=".85"/>
+    <path d="M560 590 C660 610 690 680 650 760 L700 780 L700 580 Z" fill="#14221a" opacity=".7"/>
+    <path d="M370 640 C390 610 440 596 500 594" stroke="#8fb8a0" stroke-width="14" fill="none" filter="url(#dry-h)"/>
+  </g>
+</g>
+<path d="M330 640 C330 600 420 580 512 580 C604 580 694 600 694 640 C694 720 620 780 512 780 C404 780 330 720 330 640 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="13" filter="url(#ink)"/>
+<!-- a scratched tally of years on the font's base -->
+<g stroke="#b8d0c0" stroke-width="3" filter="url(#ink-fine)">
+  <path d="M440 740 l0 18 M450 740 l0 18 M460 740 l0 18 M470 740 l0 18 M436 754 l40 -12"/>
+  <path d="M500 742 l0 18 M510 742 l0 18 M520 742 l0 18 M530 742 l0 18 M496 756 l40 -12"/>
+</g>

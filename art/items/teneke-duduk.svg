@@ -1,0 +1,61 @@
+<!-- Teneke Düdük — Sıradan. Story: silent, but eleven cats came. Detail: three cat-claw scratches on the tin. -->
+<defs>
+  <clipPath id="chamber"><circle cx="600" cy="540" r="150"/></clipPath>
+  <clipPath id="mouth"><path d="M236 400 L520 392 L520 476 L240 466 Z"/></clipPath>
+</defs>
+<g transform="rotate(-9 512 512)">
+  <!-- string through the ring -->
+  <g filter="url(#ink)" fill="none" stroke-linecap="round">
+    <path d="M722 676 C760 720 730 770 790 800 C840 826 830 870 880 900" stroke="#1A1A2E" stroke-width="20"/>
+    <path d="M722 676 C760 720 730 770 790 800 C840 826 830 870 880 900" stroke="#a5483a" stroke-width="9"/>
+  </g>
+  <path d="M880 900 l14 30 M880 900 l26 18 M880 900 l4 34" stroke="#a5483a" stroke-width="4" filter="url(#ink-fine)"/>
+
+  <!-- chamber -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#chamber)" filter="url(#gouache)">
+      <rect x="440" y="380" width="320" height="320" fill="#9aa3a8"/>
+      <path d="M560 380 C640 470 660 600 600 700 L780 700 L780 380 Z" fill="#646c71" opacity=".9"/>
+      <path d="M450 400 C500 420 520 470 520 540 C520 610 490 660 450 690 Z" fill="#c4ccd0" opacity=".8"/>
+      <!-- rust creeping out from the seam -->
+      <path d="M592 600 C610 640 640 650 660 690 L620 700 C600 670 590 640 592 600 Z" fill="#9C4A1F" opacity=".75"/>
+      <circle cx="560" cy="640" r="8" fill="#9C4A1F" opacity=".6"/>
+    </g>
+  </g>
+  <!-- pressed seam -->
+  <path d="M598 392 C580 470 582 610 604 690" fill="none" stroke="#4a5055" stroke-width="5" filter="url(#ink-fine)"/>
+  <path d="M606 394 C590 470 592 610 612 688" fill="none" stroke="#c4ccd0" stroke-width="2.5" filter="url(#ink-fine)"/>
+  <!-- three claw scratches -->
+  <g stroke="#e4eaed" stroke-width="3" stroke-linecap="round" filter="url(#ink-fine)">
+    <path d="M512 560 l58 34"/><path d="M506 578 l60 32"/><path d="M502 596 l56 30"/>
+  </g>
+  <g stroke="#454b50" stroke-width="2" stroke-linecap="round" filter="url(#ink-fine)">
+    <path d="M514 564 l56 33"/><path d="M508 582 l58 31"/><path d="M504 600 l54 29"/>
+  </g>
+
+  <!-- mouthpiece -->
+  <g filter="url(#edge)">
+    <g clip-path="url(#mouth)" filter="url(#gouache)">
+      <rect x="230" y="380" width="300" height="110" fill="#a7b0b5"/>
+      <path d="M230 448 L530 452 L530 490 L230 490 Z" fill="#6c7479" opacity=".9"/>
+      <path d="M250 404 L500 398" stroke="#d6dde0" stroke-width="12" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <!-- the window -->
+  <path d="M470 392 L530 390 L522 420 L476 420 Z" fill="#20232a" filter="url(#edge)"/>
+
+  <!-- ring -->
+  <g filter="url(#ink)" fill="none">
+    <circle cx="720" cy="666" r="28" stroke="#1A1A2E" stroke-width="22"/>
+    <circle cx="720" cy="666" r="28" stroke="#8a9398" stroke-width="9"/>
+  </g>
+
+  <!-- outline -->
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M236 400 L520 392" stroke-width="11"/>
+    <path d="M240 466 L455 472" stroke-width="13"/>
+    <path d="M236 400 L240 466" stroke-width="11"/>
+    <path d="M520 392 C560 386 610 386 650 398 A150 150 0 1 1 455 472" stroke-width="14"/>
+    <path d="M236 412 C230 430 232 450 240 460" stroke-width="5"/>
+  </g>
+</g>

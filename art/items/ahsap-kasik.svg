@@ -1,0 +1,47 @@
+<!-- Ahşap Kaşık — Sıradan. Story: carved from linden; tooth marks on the handle (a baby's, or a very hungry dog's). -->
+<defs>
+  <clipPath id="spoon">
+    <path d="M318 196 C400 170 470 210 486 290 C498 350 470 396 430 420 C426 424 424 430 428 438
+             L780 780 C800 800 798 828 776 840 C756 852 736 840 724 820 L398 458 C392 452 384 450 376 452
+             C320 470 250 450 220 390 C186 320 230 222 318 196 Z"/>
+  </clipPath>
+  <clipPath id="bowl">
+    <path d="M326 228 C390 210 446 244 456 300 C464 352 430 394 380 410 C330 424 274 400 254 352 C234 300 266 244 326 228 Z"/>
+  </clipPath>
+</defs>
+<g filter="url(#edge)">
+  <g clip-path="url(#spoon)" filter="url(#gouache)">
+    <rect x="180" y="160" width="660" height="700" fill="#c9a273"/>
+    <!-- shaded underside along the handle -->
+    <path d="M440 440 L800 800 L760 860 L400 470 Z" fill="#8f6a40" opacity=".8"/>
+    <!-- grain -->
+    <g fill="none" stroke="#a37c4e" stroke-width="4" opacity=".9">
+      <path d="M260 250 C300 300 340 340 420 430 L760 790"/>
+      <path d="M240 300 C290 350 340 390 410 448 L740 812"/>
+      <path d="M300 214 C350 260 400 320 446 400 L790 770"/>
+    </g>
+    <path d="M220 360 C260 300 300 260 360 240" fill="none" stroke="#e8c99a" stroke-width="18" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- inside of the bowl, stained by years of soup -->
+<g filter="url(#edge)">
+  <g clip-path="url(#bowl)" filter="url(#gouache)">
+    <rect x="240" y="200" width="240" height="230" fill="#a67d4c"/>
+    <path d="M400 220 C470 260 470 360 400 412 L480 430 L480 200 Z" fill="#6e4a28" opacity=".85"/>
+    <ellipse cx="350" cy="330" rx="56" ry="40" fill="#8a5a30" opacity=".5"/>
+    <path d="M284 290 C300 260 330 246 360 244" fill="none" stroke="#e8c99a" stroke-width="10" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- tooth marks on the handle end -->
+<g fill="#5e3e20">
+  <path d="M742 806 q8 -4 12 4 q-6 6 -12 -4 Z"/><path d="M762 788 q8 -4 12 4 q-6 6 -12 -4 Z"/>
+  <path d="M752 830 q8 -2 10 6 q-8 4 -10 -6 Z"/><path d="M778 812 q6 -4 10 4 q-6 6 -10 -4 Z"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M318 196 C400 170 470 210 486 290 C498 350 470 396 430 420 C426 424 424 430 428 438
+           L780 780 C800 800 798 828 776 840 C756 852 736 840 724 820 L398 458 C392 452 384 450 376 452
+           C320 470 250 450 220 390 C186 320 230 222 318 196 Z" stroke-width="12"/>
+  <path d="M326 228 C390 210 446 244 456 300 C464 352 430 394 380 410" stroke-width="6"/>
+  <!-- the bitten edge: small bites out of the outline -->
+  <path d="M786 798 l-8 6 l6 6 M770 778 l-8 6 l8 4" stroke-width="5"/>
+</g>

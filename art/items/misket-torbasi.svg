@@ -1,0 +1,63 @@
+<!-- Misket Torbası — Sıradan. Story: thirty-one marbles, thirty glass; the last one is a painted chickpea. -->
+<defs>
+  <clipPath id="bag">
+    <path d="M330 380 C300 470 260 600 290 700 C320 790 460 820 560 810 C680 798 740 740 730 640
+             C720 540 660 460 640 380 C600 400 380 400 330 380 Z"/>
+  </clipPath>
+</defs>
+<!-- the bag -->
+<g filter="url(#edge)">
+  <g clip-path="url(#bag)" filter="url(#gouache)">
+    <rect x="250" y="360" width="500" height="470" fill="#9a4a32"/>
+    <path d="M600 380 C680 500 720 640 650 800 L760 820 L760 360 Z" fill="#5e2a1a" opacity=".85"/>
+    <g stroke="#b86a4c" stroke-width="5" opacity=".7" fill="none">
+      <path d="M380 420 C360 520 350 620 380 760"/><path d="M470 420 C460 540 470 660 480 800"/><path d="M560 420 C580 540 600 660 600 790"/>
+    </g>
+    <path d="M320 480 C310 560 312 640 330 700" fill="none" stroke="#d08b6c" stroke-width="16" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- the gathered neck and drawstring -->
+<g filter="url(#edge)">
+  <path d="M330 380 C360 340 400 330 420 300 C460 320 560 318 600 300 C616 330 640 350 640 380 C600 400 380 400 330 380 Z" fill="#b05a3e"/>
+  <path d="M360 360 L380 320 M420 360 L430 310 M480 362 L486 316 M540 360 L548 312 M600 360 L610 322" stroke="#5e2a1a" stroke-width="5"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke-linecap="round">
+  <path d="M332 384 C420 410 560 410 640 384" stroke="#1A1A2E" stroke-width="18"/>
+  <path d="M332 384 C420 410 560 410 640 384" stroke="#E6DCC6" stroke-width="7"/>
+  <path d="M640 384 C690 400 700 440 740 450 M640 384 C700 380 720 340 770 350" stroke="#1A1A2E" stroke-width="16"/>
+  <path d="M640 384 C690 400 700 440 740 450 M640 384 C700 380 720 340 770 350" stroke="#E6DCC6" stroke-width="6"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M330 380 C300 470 260 600 290 700 C320 790 460 820 560 810 C680 798 740 740 730 640 C720 540 660 460 640 380" stroke-width="13"/>
+  <path d="M330 380 C360 340 400 330 420 300 C460 320 560 318 600 300 C616 330 640 350 640 380" stroke-width="10"/>
+</g>
+
+<!-- marbles that rolled out -->
+<g id="m">
+  <g filter="url(#edge)">
+    <circle cx="230" cy="800" r="44" fill="#2f4b7c" opacity=".9"/>
+    <path d="M200 790 C220 770 250 800 270 780" stroke="#E8D27A" stroke-width="10" fill="none"/>
+    <circle cx="214" cy="782" r="10" fill="#ffffff" opacity=".9"/>
+  </g>
+  <circle cx="230" cy="800" r="44" fill="none" stroke="#1A1A2E" stroke-width="9" filter="url(#ink)"/>
+</g>
+<g filter="url(#edge)">
+  <circle cx="810" cy="770" r="40" fill="#4F7A3A" opacity=".9"/>
+  <path d="M784 770 C800 750 826 790 840 764" stroke="#F1E6D0" stroke-width="9" fill="none"/>
+  <circle cx="796" cy="754" r="9" fill="#ffffff" opacity=".9"/>
+  <circle cx="660" cy="862" r="36" fill="#b5432a" opacity=".9"/>
+  <path d="M636 860 C650 846 676 874 690 852" stroke="#E8D27A" stroke-width="8" fill="none"/>
+  <circle cx="648" cy="848" r="8" fill="#ffffff" opacity=".9"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-width="9">
+  <circle cx="810" cy="770" r="40"/><circle cx="660" cy="862" r="36"/>
+</g>
+<!-- the chickpea: matte, lumpy, painted blue with the paint flaking -->
+<g filter="url(#edge)">
+  <path d="M410 840 C412 812 440 800 462 806 C486 812 496 836 488 858 C478 882 448 888 428 876 C414 868 408 856 410 840 Z" fill="#d9c28f" filter="url(#gouache)"/>
+  <path d="M418 836 C426 820 446 814 464 820 C470 840 450 852 430 858 Z" fill="#3d5a8c"/>
+  <path d="M470 862 c6 -4 12 -2 14 4 c-6 6 -12 4 -14 -4 Z" fill="#3d5a8c"/>
+  <path d="M452 808 C458 816 460 826 456 834" stroke="#1A1A2E" stroke-width="3" fill="none"/>
+</g>
+<path d="M410 840 C412 812 440 800 462 806 C486 812 496 836 488 858 C478 882 448 888 428 876 C414 868 408 856 410 840 Z"
+      fill="none" stroke="#1A1A2E" stroke-width="8" filter="url(#ink)"/>

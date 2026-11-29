@@ -1,0 +1,58 @@
+<!-- Tek Eldiven — Sıradan. Story: left hand, leather, patched thumb; its pair stayed on a ferry. -->
+<defs>
+  <clipPath id="glove">
+    <path d="M356 520 C350 450 352 380 360 330 C364 300 410 300 414 330 L418 410
+             C418 300 420 250 430 236 C440 216 474 216 480 240 L486 400
+             C488 280 490 210 500 196 C512 178 544 180 548 204 L552 400
+             C556 300 560 256 570 244 C582 228 610 232 612 256 L612 470
+             C640 440 680 410 712 414 C744 420 744 450 724 474 C690 520 660 580 640 640
+             L636 760 L360 770 Z"/>
+  </clipPath>
+</defs>
+<g transform="rotate(-8 512 512)">
+  <g filter="url(#edge)">
+    <g clip-path="url(#glove)" filter="url(#gouache)">
+      <rect x="330" y="170" width="440" height="620" fill="#7a4a2a"/>
+      <!-- lit back of the hand -->
+      <path d="M360 330 C400 360 470 400 520 470 C560 520 560 600 520 680 L360 700 Z" fill="#95603a" opacity=".85"/>
+      <!-- shadow side and between fingers -->
+      <path d="M560 250 L620 250 L640 640 L636 780 L560 780 C600 640 590 470 560 250 Z" fill="#4a2a16" opacity=".85"/>
+      <path d="M415 330 L420 430 M482 250 L488 420 M550 220 L554 420" stroke="#4a2a16" stroke-width="16" opacity=".7"/>
+      <!-- worn knuckles, scumbled lighter -->
+      <path d="M380 440 Q450 420 600 450" fill="none" stroke="#b07d55" stroke-width="22" filter="url(#dry-h)"/>
+    </g>
+  </g>
+  <!-- the patch on the thumb: another leather, big uneven stitches -->
+  <g transform="rotate(-28 676 470)">
+    <rect x="636" y="430" width="84" height="72" fill="#b08d57" filter="url(#edge)"/>
+    <g stroke="#E6DCC6" stroke-width="5" stroke-linecap="round" filter="url(#ink-fine)">
+      <path d="M640 440 l-10 -8 M660 434 l-6 -12 M684 432 l2 -12 M706 434 l8 -10 M722 456 l12 -2 M722 482 l12 4
+               M704 500 l6 12 M678 502 l0 12 M652 500 l-6 12 M636 478 l-12 4 M636 456 l-12 -2"/>
+    </g>
+    <rect x="636" y="430" width="84" height="72" fill="none" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>
+  </g>
+  <!-- seams along the fingers -->
+  <g fill="none" stroke="#d8c49a" stroke-width="3.5" stroke-dasharray="10 9" filter="url(#ink-fine)">
+    <path d="M386 320 L392 520"/><path d="M455 236 L460 520"/><path d="M524 206 L526 520"/><path d="M590 250 L590 520"/>
+  </g>
+  <!-- knuckle creases -->
+  <g fill="none" stroke="#2e180b" stroke-width="5" stroke-linecap="round" filter="url(#ink-fine)">
+    <path d="M372 404 q16 -8 30 0"/><path d="M440 372 q18 -8 34 0"/><path d="M506 356 q18 -8 34 0"/><path d="M574 380 q16 -6 30 2"/>
+  </g>
+  <!-- cuff with a snap -->
+  <g filter="url(#edge)">
+    <path d="M356 740 L640 728 L652 830 L344 842 Z" fill="#5e3820" filter="url(#gouache)"/>
+    <path d="M360 760 L640 748" stroke="#7d5232" stroke-width="10" filter="url(#dry-h)"/>
+  </g>
+  <circle cx="600" cy="786" r="16" fill="#9aa0a8" stroke="#1A1A2E" stroke-width="6" filter="url(#ink)"/>
+  <circle cx="596" cy="782" r="5" fill="#dfe3e7"/>
+  <!-- outline -->
+  <g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M356 740 C350 450 352 380 360 330 C364 300 410 300 414 330 L418 410
+             C418 300 420 250 430 236 C440 216 474 216 480 240 L486 400
+             C488 280 490 210 500 196 C512 178 544 180 548 204 L552 400" stroke-width="11"/>
+    <path d="M552 400 C556 300 560 256 570 244 C582 228 610 232 612 256 L612 470
+             C640 440 680 410 712 414 C744 420 744 450 724 474 C690 520 660 580 640 640 L640 730" stroke-width="14"/>
+    <path d="M356 740 L640 728 L652 830 L344 842 Z" stroke-width="12"/>
+  </g>
+</g>

@@ -1,0 +1,85 @@
+<!-- Pirinç Kapı Tokmağı — Sıradan. Story: the door is long gone; lion-headed, still scowling.
+     Detail: a splinter of the old door still bolted behind it. -->
+<defs>
+  <clipPath id="mane">
+    <path d="M512 196 C548 196 552 214 578 210 C604 206 616 226 636 236 C660 248 652 270 670 286 C690 304 676 326 686 350
+             C694 376 676 392 680 418 C682 446 656 452 648 474 C638 498 612 496 594 512 C576 528 548 520 512 528
+             C476 520 448 528 430 512 C412 496 386 498 376 474 C368 452 342 446 344 418 C348 392 330 376 338 350
+             C348 326 334 304 354 286 C372 270 364 248 388 236 C408 226 420 206 446 210 C472 214 476 196 512 196 Z"/>
+  </clipPath>
+  <clipPath id="face"><ellipse cx="512" cy="372" rx="104" ry="114"/></clipPath>
+</defs>
+
+<!-- door splinter -->
+<g filter="url(#edge)">
+  <path d="M212 262 L262 246 L808 230 L840 270 L804 300 L842 336 L800 372 L830 410 L224 430 L190 396 L232 360 L186 320 L230 290 Z" fill="#6b4426" filter="url(#gouache)"/>
+  <path d="M240 280 L800 262 M220 334 L820 318 M240 398 L810 384" stroke="#4a2c18" stroke-width="7" filter="url(#dry-h)"/>
+</g>
+<path d="M212 262 L262 246 L808 230 L840 270 L804 300 L842 336 L800 372 L830 410 L224 430 L190 396 L232 360 L186 320 L230 290 Z" fill="none"
+      stroke="#1A1A2E" stroke-width="10" stroke-linejoin="round" filter="url(#ink)"/>
+
+<!-- ring (behind the jaw at top, in front at the bottom) -->
+<g filter="url(#ink)" fill="none">
+  <circle cx="512" cy="640" r="156" stroke="#1A1A2E" stroke-width="58"/>
+  <circle cx="512" cy="640" r="156" stroke="#a07a34" stroke-width="34"/>
+</g>
+<path d="M392 560 A156 156 0 0 0 420 760" fill="none" stroke="#d9b465" stroke-width="10" filter="url(#dry-v)"/>
+<path d="M640 720 A156 156 0 0 1 560 790" fill="none" stroke="#5e4518" stroke-width="16" filter="url(#dry-v)"/>
+<!-- the ring is worn bright where knuckles hit it -->
+<path d="M470 794 Q512 802 556 794" fill="none" stroke="#efd48a" stroke-width="12" filter="url(#dry-h)"/>
+
+<!-- mane -->
+<g filter="url(#edge)">
+  <g clip-path="url(#mane)" filter="url(#gouache)">
+    <rect x="320" y="180" width="380" height="360" fill="#a07a34"/>
+    <path d="M560 190 C650 260 690 380 640 520 L720 540 L720 180 Z" fill="#6e5420" opacity=".85"/>
+    <g stroke="#6e5420" stroke-width="8" opacity=".8" fill="none">
+      <path d="M512 210 L512 250 M570 222 L556 262 M630 252 L600 284 M668 310 L630 330 M680 380 L640 386
+               M660 450 L622 436 M600 500 L580 468 M454 222 L468 262 M394 252 L424 284 M356 310 L394 330
+               M344 380 L384 386 M364 450 L402 436 M424 500 L444 468"/>
+    </g>
+  </g>
+</g>
+<!-- face -->
+<g filter="url(#edge)">
+  <g clip-path="url(#face)" filter="url(#gouache)">
+    <rect x="400" y="250" width="230" height="240" fill="#b8903f"/>
+    <path d="M540 256 C600 320 600 420 556 490 L640 490 L640 256 Z" fill="#7d6024" opacity=".85"/>
+    <path d="M430 300 C420 350 426 410 450 450" fill="none" stroke="#e0c070" stroke-width="16" filter="url(#dry-v)"/>
+  </g>
+</g>
+<!-- lion: ears, heavy scowling brows, broad nose, whiskered muzzle biting the ring -->
+<g filter="url(#edge)">
+  <path d="M420 290 C410 250 440 236 462 262 Z" fill="#7d6024"/>
+  <path d="M604 290 C614 250 584 236 562 262 Z" fill="#6e5420"/>
+  <ellipse cx="486" cy="440" rx="40" ry="30" fill="#c9a050"/>
+  <ellipse cx="538" cy="440" rx="40" ry="30" fill="#a88638"/>
+  <path d="M484 392 Q512 380 540 392 Q536 418 512 428 Q488 418 484 392 Z" fill="#5e4518"/>
+</g>
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M420 290 C410 250 440 236 462 262"/><path d="M604 290 C614 250 584 236 562 262"/>
+  <path d="M432 326 Q470 322 500 352" stroke-width="15"/>
+  <path d="M592 326 Q554 322 524 352" stroke-width="15"/>
+  <path d="M456 356 q14 12 32 8" stroke-width="7"/><path d="M568 356 q-14 12 -32 8" stroke-width="7"/>
+  <path d="M484 392 Q512 380 540 392 Q536 418 512 428 Q488 418 484 392 Z" stroke-width="7"/>
+  <path d="M512 428 L512 446" stroke-width="6"/>
+  <path d="M446 440 C452 468 480 474 512 462 C544 474 572 468 578 440" stroke-width="8"/>
+  <path d="M500 346 L506 372 M524 346 L518 372" stroke-width="4"/>
+</g>
+<g fill="#3a2a10"><circle cx="472" cy="436" r="3.5"/><circle cx="486" cy="448" r="3.5"/><circle cx="468" cy="452" r="3.5"/>
+  <circle cx="552" cy="436" r="3.5"/><circle cx="538" cy="448" r="3.5"/><circle cx="556" cy="452" r="3.5"/></g>
+<circle cx="476" cy="362" r="6" fill="#1A1A2E"/><circle cx="548" cy="362" r="6" fill="#1A1A2E"/>
+<!-- outlines -->
+<g filter="url(#ink)" fill="none" stroke="#1A1A2E" stroke-linejoin="round">
+  <path d="M512 196 C548 196 552 214 578 210 C604 206 616 226 636 236 C660 248 652 270 670 286 C690 304 676 326 686 350
+           C694 376 676 392 680 418 C682 446 656 452 648 474 C638 498 612 496 594 512 C576 528 548 520 512 528
+           C476 520 448 528 430 512 C412 496 386 498 376 474 C368 452 342 446 344 418 C348 392 330 376 338 350
+           C348 326 334 304 354 286 C372 270 364 248 388 236 C408 226 420 206 446 210 C472 214 476 196 512 196 Z" stroke-width="12"/>
+  <ellipse cx="512" cy="372" rx="104" ry="114" stroke-width="9"/>
+</g>
+<!-- the ring passes through the jaw -->
+<g filter="url(#ink)" fill="none">
+  <path d="M440 500 Q512 470 584 500" stroke="#1A1A2E" stroke-width="58" stroke-linecap="round"/>
+  <path d="M440 500 Q512 470 584 500" stroke="#a07a34" stroke-width="34" stroke-linecap="round"/>
+</g>
+<path d="M454 492 Q512 468 570 492" fill="none" stroke="#d9b465" stroke-width="8" filter="url(#dry-h)"/>

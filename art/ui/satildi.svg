@@ -1,0 +1,17 @@
+<!-- size: 620x420 -->
+<!-- "Satıldı": a big blob of red sealing wax pressed over the item, wax squeezed out at the edges.
+     The game writes SATILDI, the winner and the price on it. -->
+<path d="M60 120 C70 60 140 30 230 36 C300 20 400 24 470 46 C550 60 590 120 580 190 C600 250 576 330 500 366 C430 400 330 396 260 388
+         C180 398 100 380 70 320 C36 270 40 180 60 120 Z" fill="#0d0805" opacity=".5" transform="translate(10 14)"/>
+<g filter="url(#edge)">
+  <path d="M60 120 C70 60 140 30 230 36 C300 20 400 24 470 46 C550 60 590 120 580 190 C600 250 576 330 500 366 C430 400 330 396 260 388
+           C180 398 100 380 70 320 C36 270 40 180 60 120 Z" fill="#8f1d1d" filter="url(#gouache)"/>
+  <!-- squeezed-out lips of wax -->
+  <path d="M574 220 C600 236 612 262 600 278 C588 270 578 250 572 236 Z M70 300 C46 310 36 336 48 350 C60 342 68 322 74 312 Z" fill="#8f1d1d"/>
+  <!-- the pressed field, a shade brighter, with a raised border -->
+  <path d="M100 120 C110 82 180 66 300 66 C420 62 510 80 530 130 C548 190 544 280 510 320 C470 356 380 360 300 356 C200 360 120 346 100 300 C84 250 88 170 100 120 Z" fill="#a4271f"/>
+  <path d="M100 120 C110 82 180 66 300 66 C420 62 510 80 530 130 C548 190 544 280 510 320 C470 356 380 360 300 356 C200 360 120 346 100 300 C84 250 88 170 100 120 Z" fill="none" stroke="#5e1010" stroke-width="8"/>
+  <path d="M120 110 C170 84 240 76 320 76" stroke="#e07a6a" stroke-width="12" fill="none" opacity=".75" filter="url(#dry-h)"/>
+</g>
+<path d="M60 120 C70 60 140 30 230 36 C300 20 400 24 470 46 C550 60 590 120 580 190 C600 250 576 330 500 366 C430 400 330 396 260 388
+         C180 398 100 380 70 320 C36 270 40 180 60 120 Z" fill="none" stroke="#3a0a0a" stroke-width="7" filter="url(#ink)"/>
