@@ -126,9 +126,36 @@ Oyun şu an **sahte izleyici simülatörüyle** çalışır. TikTok LIVE veriler
 yöntemlerle erişilecek (TikTok LIVE Interactive Games başvurusu: https://cp-game.tiktok.com/interactive-game-registration).
 Resmi olmayan chat/hediye kütüphaneleri TikTok Kullanım Koşulları'na aykırıdır ve kullanılmaz.
 
-İzin alındığında: `ILiveEventSource` (`src/SanalMezat.Core/Live/LiveEvents.cs`) arayüzünü uygulayan bir adapter yazıp
-`Main.cs`'te `SimulatedLiveEventSource` yerine verin. GameCore'a dokunmak gerekmez. Adapter olayları herhangi bir
-thread'den gönderebilir; oyun bunları ana thread'de sıraya alır.
+### Adapter nasıl yazılır
+
+İzin alındığında oyun mantığına (`GameSession`, mezat, ekonomi) dokunmak gerekmez. Yapılacak iş, TikTok'tan gelen
+veriyi oyunun platformdan bağımsız olaylarına çevirmektir.
+
+1. Yeni bir proje açın (ör. `src/SanalMezat.TikTok`). Bu proje `SanalMezat.Core`'a referans verir, `game/SanalMezat.Game.csproj`
+   de bu projeye referans verir.
+2. `ILiveEventSource` arayüzünü (`src/SanalMezat.Core/Live/LiveEvents.cs`) uygulayın. TikTok'tan gelen her chat mesajı
+   `ChatMessageEvent`, her hediye `GiftEvent` olarak `EventReceived` ile gönderilir. Teklifler ve komutlar (`!500`, `!bakiye`…)
+   chat metninden oyun tarafından çözülür; adapter sadece metni olduğu gibi iletir.
+3. `Main.cs`'te (`_Ready` içinde `_source` kurulan yer) adapter'ı da başlatın ve olaylarını **aynı kuyruğa** verin:
+   `tiktok.EventReceived += e => _incoming.Enqueue(e);`. Kapanışta (`_ExitTree`) `StopAsync()` çağırın.
+
+`SimulatedLiveEventSource`'u **silmeyin, değiştirmeyin de**: Sunucu Paneli'ndeki test araçları ("sen" olarak yazma,
+test hediyesi, kalabalık) ona özel metotları kullanır (`InjectChat`, `InjectGift`, `CrowdEnabled`, `SetMinimumNextBid`).
+İkisi yan yana çalışır; kalabalık kapalıyken simülatör sadece paneldeki test mesajlarını gönderir.
+
+### Kurallar (oyun bunlara güvenir)
+
+| Alan          | Kural                                                                                                                                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `EventId`     | Her TikTok olayı için benzersiz ve **sabit**. Aynı olay iki kez gelirse aynı ID ile gelmeli: oyun son 2048 ID'yi hatırlar ve tekrarı yok sayar (çift teklif olmaz).                            |
+| `UserId`      | TikTok'un değişmeyen kullanıcı ID'si; **kullanıcı adı değil** (ad değişir, Altın ve koleksiyon ID'ye bağlıdır). `test:` ile başlayamaz; o ön ek test oyuncularınındır ve her açılışta silinir. |
+| `DisplayName` | Ekranda görünen ad. Filtreyi oyun uygular (uygunsuz adlar maskelenir); adapter ham adı verir.                                                                                                  |
+| Thread        | `EventReceived` herhangi bir thread'den çağrılabilir; oyun olayları ana thread'de işler. Adapter'da Godot API'si kullanmayın.                                                                  |
+| Hediye        | `GiftEvent` sadece teşekkür üretir. Hediyeye, like'a, takibe veya paylaşıma Altın, avantaj ya da yeni olay türü **bağlanmaz** (bkz. Oyun kuralları ve ekonomi).                                |
+| Gizli bilgi   | TikTok'un verdiği app key / secret / token **koda ve repoya yazılmaz**; ortam değişkeninden okunur (ör. `TIKTOK_APP_SECRET`).                                                                  |
+
+Adapter'ı test etmek için `SimulatedLiveEventSource`'a ve `tests/SanalMezat.Core.Tests` içindeki `GameSession` testlerine
+bakın; TikTok verisinden `LiveEvent` üreten çeviri kodu için de aynı projeye test ekleyin.
 
 ## Proje yapısı
 
