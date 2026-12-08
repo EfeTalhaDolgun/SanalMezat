@@ -4,6 +4,8 @@ TikTok LIVE için interaktif sanal koleksiyon oyunu. Ekrana tamamen orijinal, sa
 izleyiciler ücretsiz oyun içi **Altın** ile chat'ten teklif verir, en yüksek geçerli teklifi veren eşyayı
 koleksiyonuna alır. Godot 4.7 (C#) ile Windows EXE olarak çalışır.
 
+![Nadirlik kartları: Sıradan, Nadir, Destansı, Efsanevi](docs/nadirlik-kartlari.jpg)
+
 > Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur.
 > TikTok hediyeleri oyun sonucunu etkilemez. Yayın gerçek bir yayıncı tarafından yönetilir ve AI oyun spikeri kullanılır.
 
@@ -182,3 +184,7 @@ game/                        Godot projesi: yayın ekranı, sunucu paneli, OS TT
 ```
 
 `builds/windows/` klasörünün tamamı (EXE + `.pck` + `data_SanalMezat.Game_windows_x86_64`) birlikte dağıtılmalıdır.
+
+## Lisans
+
+Kod [MIT](LICENSE) lisanslıdır. Fontlar `game/fonts` içindeki OFL lisanslarıyla dağıtılır.
