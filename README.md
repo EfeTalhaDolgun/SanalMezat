@@ -1,10 +1,35 @@
 # Sanal Mezat
 
+[![Tests](https://github.com/EfeTalhaDolgun/SanalMezat/actions/workflows/tests.yml/badge.svg)](https://github.com/EfeTalhaDolgun/SanalMezat/actions/workflows/tests.yml)
+![.NET 8](https://img.shields.io/badge/.NET-8-512BD4)
+![Godot 4.7](https://img.shields.io/badge/Godot-4.7-478CBF)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 TikTok LIVE için interaktif sanal koleksiyon oyunu. Ekrana tamamen orijinal, sanal bir eşya gelir;
 izleyiciler ücretsiz oyun içi **Altın** ile chat'ten teklif verir, en yüksek geçerli teklifi veren eşyayı
 koleksiyonuna alır. Godot 4.7 (C#) ile Windows EXE olarak çalışır.
 
 ![Nadirlik kartları: Sıradan, Nadir, Destansı, Efsanevi](docs/nadirlik-kartlari.jpg)
+
+> **Durum:** Oyun sahte izleyici simülatörüyle uçtan uca çalışıyor ve testli; henüz gerçek bir canlı yayında kullanılmadı.
+> TikTok bağlantısı resmi API izni bekliyor (bkz. [TikTok bağlantısı](#tiktok-bağlantısı-beklemede)).
+
+<details>
+<summary><b>English summary</b></summary>
+
+**Sanal Mezat** ("Virtual Auction") is an interactive collectible game for TikTok LIVE. A hand-drawn, fully original
+virtual item appears on screen and viewers bid in chat with free in-game gold; the highest valid bid wins the item.
+There is no gambling, no loot boxes and no real-money value — gifts never affect the outcome.
+
+- **Stack:** Godot 4.7 (C#) for the stream screen and host panel, a platform-independent .NET 8 core, SQLite persistence
+- **Game logic:** auctions with anti-snipe, flash/boss/team-battle rounds, viewer polls, daily quests and achievements
+- **Safety:** content filter with leetspeak/homoglyph normalisation, host-presence auto-pause, per-player data deletion
+- **Reliability:** database backup on start, single-instance lock, a failed round is voided instead of corrupting data
+- **Tests:** xUnit suite covering the core rules; in-memory and SQLite stores pass the same contract tests
+- **Status:** runs end-to-end against a simulated crowd; not yet used on a real live stream. The TikTok adapter waits for
+  official API access, and the event interface for it is documented below.
+
+</details>
 
 > Bu tamamen ücretsiz bir sanal koleksiyon oyunudur. Oyun içi Altın ve eşyaların parasal değeri yoktur.
 > TikTok hediyeleri oyun sonucunu etkilemez. Yayın gerçek bir yayıncı tarafından yönetilir ve AI oyun spikeri kullanılır.
